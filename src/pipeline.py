@@ -1,6 +1,7 @@
 """Command-line interface for orchestrating the project workflow.
 
-Supports Protocol v1 data preparation (`prepare-data`, `build-snapshots`) while
+Supports Protocol v1 data preparation (`prepare-data`, `build-snapshots`), the
+Validation baseline benchmark (`benchmark-baselines`, Development snapshot only) while
 preserving legacy Stage 2/3 commands (`etl`, `train_als`, `serve_api`) untouched.
 """
 
@@ -114,6 +115,18 @@ def build_parser() -> argparse.ArgumentParser:
         help="Overwrite existing snapshot directories if present",
     )
 
+    benchmark_parser = subparsers.add_parser(
+        "benchmark-baselines",
+        help="Run the M1.2 Validation baseline benchmark on dev_train_to_val (Development snapshot only)",
+    )
+    benchmark_parser.add_argument(
+        "--protocol-dir", type=str, default=None, help="Protocol v1 data directory (default cfg.protocol_data_dir)"
+    )
+    benchmark_parser.add_argument(
+        "--runs-root", type=str, default=None, help="Run output root (default cfg.protocol_artifacts_dir/runs)"
+    )
+    benchmark_parser.add_argument("--no-mlflow", action="store_true", help="Skip MLflow logging (JSON only)")
+
     # --- Legacy commands (preserved unchanged for historical compatibility) ---
     etl_parser = subparsers.add_parser("etl", help="[Legacy] Run Stage 2 ETL & feature engineering")
     etl_parser.add_argument(
@@ -219,6 +232,17 @@ def main(argv: list[str] | None = None) -> int:
             snapshot_ids=args.snapshots,
             force=bool(args.force),
         )
+        return 0
+
+    if args.command == "benchmark-baselines":
+        from src.evaluation.baseline_benchmark import DEV_SNAPSHOT_ID, run_validation_baselines
+        from src.evaluation.snapshots import load_evaluation_snapshot
+
+        protocol_dir = Path(args.protocol_dir) if args.protocol_dir else cfg.protocol_data_dir
+        runs_root = Path(args.runs_root) if args.runs_root else cfg.protocol_artifacts_dir / "runs"
+        snapshot = load_evaluation_snapshot(protocol_dir / "snapshots" / DEV_SNAPSHOT_ID)
+        summary = run_validation_baselines(snapshot, runs_root, log_to_mlflow=not args.no_mlflow)
+        logger.info(f"Baseline benchmark complete | summary run: {summary['summary_dir']}")
         return 0
 
     if args.command == "etl":
