@@ -1,7 +1,8 @@
 """Command-line interface for orchestrating the project workflow.
 
 Supports Protocol v1 data preparation (`prepare-data`, `build-snapshots`), the
-Validation baseline benchmark (`benchmark-baselines`, Development snapshot only) while
+Validation baseline benchmark (`benchmark-baselines`) and the M2a ALS benchmark
+(`train-als` in Docker/Spark, `benchmark-als` in NumPy), Development snapshot only, while
 preserving legacy Stage 2/3 commands (`etl`, `train_als`, `serve_api`) untouched.
 """
 
@@ -127,6 +128,29 @@ def build_parser() -> argparse.ArgumentParser:
     )
     benchmark_parser.add_argument("--no-mlflow", action="store_true", help="Skip MLflow logging (JSON only)")
 
+    train_als_proto = subparsers.add_parser(
+        "train-als",
+        help="M2a stage 1 (Spark/Docker): train ALS on dev_train_to_val HISTORY only and export verified factors",
+    )
+    train_als_proto.add_argument("--protocol-dir", type=str, default=None)
+    train_als_proto.add_argument("--factors-root", type=str, default=None, help="default cfg.protocol_artifacts_dir/factors")
+    train_als_proto.add_argument("--benchmark-id", type=str, default=None, help="reuse an id to add configurations to a benchmark")
+    train_als_proto.add_argument("--config-ids", nargs="+", default=None, help="declared config ids (default: whole grid)")
+    train_als_proto.add_argument("--pilot", action="store_true", help="train only the declared pilot configurations")
+
+    bench_als = subparsers.add_parser(
+        "benchmark-als",
+        help="M2a stage 2 (NumPy): evaluate exported ALS factors on Validation (dev_train_to_val only)",
+    )
+    bench_als.add_argument("--benchmark-id", type=str, required=True)
+    bench_als.add_argument("--protocol-dir", type=str, default=None)
+    bench_als.add_argument("--runs-root", type=str, default=None)
+    bench_als.add_argument("--factors-root", type=str, default=None)
+    bench_als.add_argument("--config-ids", nargs="+", default=None)
+    bench_als.add_argument("--pilot", action="store_true")
+    bench_als.add_argument("--summarize", action="store_true", help="write the consolidated summary run for the benchmark id")
+    bench_als.add_argument("--no-mlflow", action="store_true")
+
     # --- Legacy commands (preserved unchanged for historical compatibility) ---
     etl_parser = subparsers.add_parser("etl", help="[Legacy] Run Stage 2 ETL & feature engineering")
     etl_parser.add_argument(
@@ -243,6 +267,45 @@ def main(argv: list[str] | None = None) -> int:
         snapshot = load_evaluation_snapshot(protocol_dir / "snapshots" / DEV_SNAPSHOT_ID)
         summary = run_validation_baselines(snapshot, runs_root, log_to_mlflow=not args.no_mlflow)
         logger.info(f"Baseline benchmark complete | summary run: {summary['summary_dir']}")
+        return 0
+
+    if args.command == "train-als":
+        from src.evaluation.als_benchmark import new_benchmark_id
+        from src.models.als_protocol import PILOT_CONFIG_IDS, run_training
+
+        protocol_dir = Path(args.protocol_dir) if args.protocol_dir else cfg.protocol_data_dir
+        factors_root = Path(args.factors_root) if args.factors_root else cfg.protocol_artifacts_dir / "factors"
+        benchmark_id = args.benchmark_id or new_benchmark_id()
+        ids = list(PILOT_CONFIG_IDS) if args.pilot else args.config_ids
+        logger.info(f"M2a train-als | benchmark_id={benchmark_id} | configs={ids or 'whole declared grid'}")
+        results = run_training(protocol_dir, factors_root, benchmark_id, ids, repo_root=_PROJECT_ROOT)
+        logger.info(f"benchmark_id={benchmark_id} | ok={sum(r['status'] == 'ok' for r in results)} | "
+                    f"failed={sum(r['status'] != 'ok' for r in results)}")
+        return 0 if all(r["status"] == "ok" for r in results) else 1
+
+    if args.command == "benchmark-als":
+        from src.evaluation.als_benchmark import (
+            CANONICAL_BASELINE_SUMMARY_ID, evaluate_benchmark, load_baseline_references, summarize_benchmark,
+        )
+        from src.evaluation.baseline_benchmark import DEV_SNAPSHOT_ID
+        from src.evaluation.snapshots import load_evaluation_snapshot
+        from src.models.als_protocol import PILOT_CONFIG_IDS
+
+        protocol_dir = Path(args.protocol_dir) if args.protocol_dir else cfg.protocol_data_dir
+        runs_root = Path(args.runs_root) if args.runs_root else cfg.protocol_artifacts_dir / "runs"
+        factors_root = Path(args.factors_root) if args.factors_root else cfg.protocol_artifacts_dir / "factors"
+        snapshot = load_evaluation_snapshot(protocol_dir / "snapshots" / DEV_SNAPSHOT_ID)
+        ids = list(PILOT_CONFIG_IDS) if args.pilot else args.config_ids
+        if not args.summarize or ids:
+            out = evaluate_benchmark(snapshot, runs_root, factors_root, args.benchmark_id, ids,
+                                     log_to_mlflow=not args.no_mlflow, repo_root=_PROJECT_ROOT)
+            logger.info(f"evaluated {len(out['results'])} configuration(s) for {args.benchmark_id}")
+        if args.summarize:
+            refs = load_baseline_references(runs_root, snapshot.snapshot_id, CANONICAL_BASELINE_SUMMARY_ID)
+            res = summarize_benchmark(snapshot, runs_root, factors_root, args.benchmark_id, refs,
+                                      log_to_mlflow=not args.no_mlflow, repo_root=_PROJECT_ROOT,
+                                      declaration_path=_PROJECT_ROOT / "docs/local/m2a/search_space_declaration.json")
+            logger.info(f"M2a summary run: {res['summary_dir']}")
         return 0
 
     if args.command == "etl":
