@@ -525,6 +525,39 @@ def _compute_seen_overlap_mask(
     return seen_mask
 
 
+def analytical_precision_references(
+    rel_counts: np.ndarray,
+    cand_counts: np.ndarray,
+    k_values: Sequence[int] = EVAL_K_VALUES,
+) -> Dict[str, float]:
+    """Oracle and analytical expected-Random Precision@K, macro-averaged over users.
+
+    Single definition shared by snapshot diagnostics and the evaluation metrics
+    (Protocol Section 8):
+      oracle:           mean( min(K, |R_u|) / K )
+      expected random:  mean( min(K, |C_u|) * |R_u| / (K * |C_u|) )
+    Empty cohorts yield 0.0 (callers that need "undefined" must check support first).
+    """
+    rel = np.asarray(rel_counts, dtype=np.int64)
+    cand = np.asarray(cand_counts, dtype=np.int64)
+    oracle: Dict[str, float] = {}
+    expected_random: Dict[str, float] = {}
+    for k in k_values:
+        if len(rel) == 0:
+            oracle[f"oracle_precision_at_{k}"] = 0.0
+            expected_random[f"expected_random_precision_at_{k}"] = 0.0
+        else:
+            oracle[f"oracle_precision_at_{k}"] = float(np.mean(np.minimum(k, rel) / float(k)))
+            expected_random[f"expected_random_precision_at_{k}"] = float(
+                np.mean(
+                    np.minimum(k, cand).astype(np.float64)
+                    * rel.astype(np.float64)
+                    / (float(k) * cand.astype(np.float64))
+                )
+            )
+    return {**oracle, **expected_random}
+
+
 def _build_and_save_cohort_csr(
     cohort_name: str,
     cohort_df: pd.DataFrame,
@@ -578,32 +611,13 @@ def _build_and_save_cohort_csr(
     )
 
     rel_counts = np.diff(indptr).astype(np.int64)
-    oracle_p: Dict[str, float] = {}
-    expected_rand_p: Dict[str, float] = {}
-    for k in EVAL_K_VALUES:
-        if n_cohort == 0:
-            oracle_p[f"oracle_precision_at_{k}"] = 0.0
-            expected_rand_p[f"expected_random_precision_at_{k}"] = 0.0
-        else:
-            oracle_p[f"oracle_precision_at_{k}"] = float(
-                np.mean(np.minimum(k, rel_counts) / float(k))
-            )
-            # Protocol Section 8 exact formula: min(K, |C_u|) * |R_u| / (K * |C_u|)
-            expected_rand_p[f"expected_random_precision_at_{k}"] = float(
-                np.mean(
-                    np.minimum(k, cand_counts).astype(np.float64)
-                    * rel_counts.astype(np.float64)
-                    / (float(k) * cand_counts.astype(np.float64))
-                )
-            )
 
     summary: Dict[str, Any] = {
         "cohort_name": cohort_name,
         "num_users": n_cohort,
         "total_relevant_targets": int(rel_counts.sum()) if n_cohort > 0 else 0,
         "relevant_targets_per_user": _quantiles_summary(rel_counts),
-        **oracle_p,
-        **expected_rand_p,
+        **analytical_precision_references(rel_counts, cand_counts),
     }
     if cohort_name in ("rule_a", "rule_b"):
         ab_arr = np.array(activity_bins, dtype=str)
@@ -1119,7 +1133,12 @@ def build_snapshots_from_split(
     return results
 
 
+#: Public alias: vectorized check of (user_idx, item_idx) pairs against the seen-item CSR.
+compute_seen_overlap_mask = _compute_seen_overlap_mask
+
 __all__ = [
+    "analytical_precision_references",
+    "compute_seen_overlap_mask",
     "ACTIVITY_BINS",
     "DEFAULT_DATASET_ID",
     "DEFAULT_SPLIT_ID",
