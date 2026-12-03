@@ -1,7 +1,7 @@
 """Command-line interface for orchestrating the project workflow.
 
-Stage 2: ETL is implemented (PySpark preprocessing and popularity stats).
-Subcommands for training/evaluation/deployment remain placeholders for now.
+Supports Protocol v1 data preparation (`prepare-data`, `build-snapshots`) while
+preserving legacy Stage 2/3 commands (`etl`, `train_als`, `serve_api`) untouched.
 """
 
 from __future__ import annotations
@@ -17,12 +17,8 @@ if str(_PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(_PROJECT_ROOT))
 
 from src.utils.config import get_config
-from src.utils.logging import setup_logging, logger
 from src.utils.data import download_file
-from src.etl.spark_preprocess import preprocess_reviews
-from src.etl.feature_engineering import compute_popularity, save_popularity
-from src.models.als import train_als
-import uvicorn
+from src.utils.logging import logger, setup_logging
 
 
 def _handle_etl(_: argparse.Namespace) -> int:
@@ -47,14 +43,79 @@ def _handle_deploy(_: argparse.Namespace) -> int:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description=(
-            "Amazon Recommender System — pipeline orchestrator (Stage 2: ETL ready)"
-        )
+        description="Amazon Recommender System — pipeline orchestrator"
     )
 
     subparsers = parser.add_subparsers(dest="command", required=True)
 
-    etl_parser = subparsers.add_parser("etl", help="Run ETL & feature engineering")
+    # --- Protocol v1 (M1.1a) commands ---
+    prepare_parser = subparsers.add_parser(
+        "prepare-data",
+        help="Validate raw reviews contract, write canonical table and G1 temporal splits (Spark)",
+    )
+    prepare_parser.add_argument(
+        "--input",
+        type=str,
+        default=None,
+        help="Path to raw reviews file (JSON/JSON.GZ/CSV/TSV). Defaults to RAW_REVIEWS_PATH in config",
+    )
+    prepare_parser.add_argument(
+        "--output-dir",
+        type=str,
+        default=None,
+        help="Output directory for protocol_v1 data. Defaults to cfg.protocol_data_dir",
+    )
+    prepare_parser.add_argument(
+        "--split",
+        type=str,
+        default="g1",
+        choices=["g1"],
+        help="Temporal split identifier (approved protocol: g1)",
+    )
+    prepare_parser.add_argument(
+        "--dataset-id",
+        type=str,
+        default="amazon_electronics_5core",
+        help="Canonical dataset identifier recorded in manifests",
+    )
+    prepare_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite existing protocol_v1 canonical/split outputs if present",
+    )
+
+    snapshots_parser = subparsers.add_parser(
+        "build-snapshots",
+        help="Build isolated history and evaluation snapshots from materialized G1 splits",
+    )
+    snapshots_parser.add_argument(
+        "--protocol-dir",
+        type=str,
+        default=None,
+        help="Protocol v1 data directory. Defaults to cfg.protocol_data_dir",
+    )
+    snapshots_parser.add_argument(
+        "--split",
+        type=str,
+        default="g1",
+        choices=["g1"],
+        help="Temporal split identifier (approved protocol: g1)",
+    )
+    snapshots_parser.add_argument(
+        "--snapshots",
+        nargs="+",
+        default=["dev_train_to_val", "final_trainval_to_test"],
+        choices=["dev_train_to_val", "final_trainval_to_test"],
+        help="Snapshot IDs to build",
+    )
+    snapshots_parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite existing snapshot directories if present",
+    )
+
+    # --- Legacy commands (preserved unchanged for historical compatibility) ---
+    etl_parser = subparsers.add_parser("etl", help="[Legacy] Run Stage 2 ETL & feature engineering")
     etl_parser.add_argument(
         "--input",
         type=str,
@@ -72,7 +133,7 @@ def build_parser() -> argparse.ArgumentParser:
     train_parser = subparsers.add_parser("train", help="Train recommendation models")
     train_parser.set_defaults(func=_handle_train)
 
-    train_als_parser = subparsers.add_parser("train_als", help="Train ALS model")
+    train_als_parser = subparsers.add_parser("train_als", help="[Legacy] Train ALS model")
     train_als_parser.add_argument("--rank", type=int, default=50)
     train_als_parser.add_argument("--reg", type=float, default=0.1)
     train_als_parser.add_argument("--alpha", type=float, default=1.0)
@@ -95,6 +156,7 @@ def build_parser() -> argparse.ArgumentParser:
     serve_parser.add_argument("--host", type=str, default="0.0.0.0")
     serve_parser.add_argument("--port", type=int, default=8000)
     serve_parser.set_defaults(func=_handle_deploy)
+
     eval_parser = subparsers.add_parser("eval", help="Evaluate trained models")
     eval_parser.set_defaults(func=_handle_eval)
 
@@ -112,14 +174,63 @@ def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
 
+    if args.command == "prepare-data":
+        from src.etl.protocol_data import prepare_protocol_data
+
+        input_path = Path(args.input) if args.input else cfg.raw_reviews_path
+        output_dir = Path(args.output_dir) if args.output_dir else cfg.protocol_data_dir
+
+        if not input_path.exists():
+            logger.info(
+                f"Input file not found at {input_path}. Attempting download from configured URL."
+            )
+            download_file(cfg.raw_reviews_url, input_path)
+
+        logger.info(
+            f"Starting Protocol v1 prepare-data: input={input_path}, output_dir={output_dir}, "
+            f"split={args.split}, force={args.force}"
+        )
+        result = prepare_protocol_data(
+            input_path=input_path,
+            output_dir=output_dir,
+            split_id=args.split,
+            dataset_id=args.dataset_id,
+            force=bool(args.force),
+        )
+        parts = result.split_manifest["partitions"]
+        logger.info(
+            f"Protocol v1 data preparation complete | "
+            f"total={result.split_manifest['total_rows']:,} | "
+            f"train={parts['train']['rows']:,} | val={parts['val']['rows']:,} | test={parts['test']['rows']:,}"
+        )
+        return 0
+
+    if args.command == "build-snapshots":
+        from src.evaluation.snapshots import build_snapshots_from_split
+
+        protocol_dir = Path(args.protocol_dir) if args.protocol_dir else cfg.protocol_data_dir
+        logger.info(
+            f"Building Protocol v1 snapshots: protocol_dir={protocol_dir}, "
+            f"split={args.split}, snapshots={args.snapshots}, force={args.force}"
+        )
+        build_snapshots_from_split(
+            protocol_dir=protocol_dir,
+            split_id=args.split,
+            snapshot_ids=args.snapshots,
+            force=bool(args.force),
+        )
+        return 0
+
     if args.command == "etl":
-        # Resolve config and parameters
+        from pyspark.sql import SparkSession
+        from src.etl.feature_engineering import compute_popularity, save_popularity
+        from src.etl.spark_preprocess import preprocess_reviews
+
         input_path = Path(args.input) if args.input else cfg.raw_reviews_path
         min_interactions = (
             args.min_interactions if args.min_interactions is not None else cfg.min_interactions
         )
 
-        # Auto-download dataset if not present locally
         if not input_path.exists():
             logger.info(
                 f"Input file not found at {input_path}. Attempting download from configured URL."
@@ -132,9 +243,6 @@ def main(argv: list[str] | None = None) -> int:
         outputs = preprocess_reviews(
             input_path=input_path, output_dir=cfg.data_processed_dir, min_interactions=min_interactions
         )
-
-        # Compute popularity from interactions parquet
-        from pyspark.sql import SparkSession
 
         spark = SparkSession.builder.getOrCreate()
         try:
@@ -149,6 +257,7 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "train_als":
         from pyspark.sql import SparkSession
+        from src.models.als import train_als
 
         spark = SparkSession.builder.getOrCreate()
         try:
@@ -177,11 +286,11 @@ def main(argv: list[str] | None = None) -> int:
             spark.stop()
 
         return 0
+
     if args.command == "serve_api":
+        import uvicorn
+
         logger.info("Starting serving API on FastAPI (http://localhost:8000/docs)")
-        # Import the app object with fallbacks for both invocation styles:
-        # - `python -m src.pipeline serve_api` (package import works)
-        # - `python src/pipeline.py serve_api` (use local module import)
         try:
             from src.serving.api import app as fastapi_app  # type: ignore
         except ModuleNotFoundError:
@@ -190,7 +299,7 @@ def main(argv: list[str] | None = None) -> int:
             except ModuleNotFoundError:
                 import sys as _sys
                 from pathlib import Path as _Path
-                # Ensure project root on sys.path so `src` is importable
+
                 _sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
                 from src.serving.api import app as fastapi_app  # type: ignore
         uvicorn.run(fastapi_app, host=args.host, port=args.port, reload=False)

@@ -45,6 +45,9 @@ class Config:
     min_interactions: int
     raw_reviews_url: str
     artifacts_dir: Path
+    protocol_version: str = "v1.0"
+    protocol_data_dir: Path = Path("data/processed/protocol_v1")
+    protocol_artifacts_dir: Path = Path("artifacts/protocol_v1")
 
 
 def _resolve_project_root() -> Path:
@@ -94,6 +97,13 @@ def get_config(env_file: Optional[Path] = None) -> Config:
         "https://snap.stanford.edu/data/amazon/productGraph/categoryFiles/reviews_Electronics_5.json.gz",
     )
     artifacts_dir = project_root / "artifacts"
+    protocol_version = "v1.0"
+    protocol_data_dir = Path(
+        os.getenv("PROTOCOL_DATA_DIR", str(data_processed_dir / "protocol_v1"))
+    )
+    protocol_artifacts_dir = Path(
+        os.getenv("PROTOCOL_ARTIFACTS_DIR", str(artifacts_dir / "protocol_v1"))
+    )
 
     return Config(
         project_root=project_root,
@@ -106,6 +116,9 @@ def get_config(env_file: Optional[Path] = None) -> Config:
         min_interactions=min_interactions,
         raw_reviews_url=raw_reviews_url,
         artifacts_dir=artifacts_dir,
+        protocol_version=protocol_version,
+        protocol_data_dir=protocol_data_dir,
+        protocol_artifacts_dir=protocol_artifacts_dir,
     )
 
 
