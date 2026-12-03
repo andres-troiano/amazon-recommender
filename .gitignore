@@ -15,11 +15,13 @@ pip-wheel-metadata/
 venv/
 env/
 
-# Tooling caches
+# Tooling & test caches
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
 .cache/
+.coverage
+htmlcov/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -28,19 +30,23 @@ env/
 .DS_Store
 .idea/
 .vscode/
-.python-version
 
-# Environment files
+# Environment files & credentials
 .env
 .env.*
 !.env.example
 
-# Logs
+# Logs & temporary files
 logs/
 *.log
+*.tmp
+
+# Internal working docs / audits (gitignored by convention)
+docs/local/
 
 # MLflow local runs
 mlruns/
+mlartifacts/
 
 # Data artifacts (keep folder README)
 data/raw/**
@@ -49,7 +55,5 @@ data/processed/**
 # Model / experiment artifacts
 artifacts/**
 
-# Docker compose overrides (local only)
-docker-compose.override.yml
-
+# Legacy planning notes
 stage*.md

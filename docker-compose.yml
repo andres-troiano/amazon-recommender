@@ -13,17 +13,18 @@ services:
       - "5000:5000"
       - "8000:8000"
     environment:
-      # --- Python runtime ---
+      # --- Python runtime (container venv outside /app bind mount) ---
       PYTHONDONTWRITEBYTECODE: 1
       PYTHONUNBUFFERED: 1
+      UV_PROJECT_ENVIRONMENT: /opt/venv
 
-      # --- Java (required by PySpark) ---
-      JAVA_HOME: /usr/lib/jvm/java-21-openjdk-amd64
-      PATH: "/usr/lib/jvm/java-21-openjdk-amd64/bin:/usr/local/bin:/usr/bin:/bin"
+      # --- Java (required by PySpark; symlinked arch-agnostically in Dockerfile) ---
+      JAVA_HOME: /usr/lib/jvm/java-21-openjdk
+      PATH: "/opt/venv/bin:/usr/lib/jvm/java-21-openjdk/bin:/usr/local/bin:/usr/bin:/bin"
 
       # --- Spark runtime ---
-      PYSPARK_PYTHON: python
-      PYSPARK_DRIVER_PYTHON: python
+      PYSPARK_PYTHON: /opt/venv/bin/python
+      PYSPARK_DRIVER_PYTHON: /opt/venv/bin/python
 
       # Optional performance tweaks
       SPARK_DRIVER_MEMORY: 2g

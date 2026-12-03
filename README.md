@@ -37,20 +37,25 @@ amazon-recommender/
 │   │   ├── config.py
 │   │   └── logging.py
 │   └── pipeline.py
+├── docs/
+│   ├── milestone_reports/
+│   └── local/                 # gitignored internal working reports
 ├── notebooks/
 │   └── README.md
+├── .python-version
 ├── docker-compose.yml
 ├── Dockerfile
-├── requirements.txt
 ├── Makefile
+├── pyproject.toml
+├── uv.lock
 └── README.md
 ```
 
 ## Getting Started
 
 ### Prerequisites
-- Docker and Docker Compose
-- (Optional) Python 3.10+ if running locally without Docker
+- Docker and Docker Compose (recommended; bundles Java 21 for PySpark)
+- (Optional) [uv](https://docs.astral.sh/uv/) and **Java 17/21** (`JAVA_HOME` configured) if running PySpark locally without Docker
 
 ### Quickstart (Docker)
 ```bash
@@ -60,25 +65,29 @@ docker compose up -d
 docker exec -it amazon-recommender-app bash
 ```
 
-### Local (No Docker)
+### Local (No Docker, using uv)
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+uv sync
 ```
 
-Note: `requirements.txt` is configured with the CPU-only PyTorch wheel; no CUDA/GPU is required.
+This creates `.venv` using the Python version pinned in `.python-version` (`3.11`) and installs locked runtime and development dependencies from `pyproject.toml` and `uv.lock`.
+
+> **Note on PySpark:** `pyspark` is installed via `uv`, but Spark still requires a local Java 17 or Java 21 runtime (`java` / `JAVA_HOME`). Non-Spark utilities (e.g., configuration, FastAPI schema checks, CLI `--help`) run with Python alone; PySpark jobs require Java or the Docker container.
 
 ## Pipeline CLI
 
 ```bash
-python src/pipeline.py --help
-python src/pipeline.py etl [--input PATH] [--min-interactions N]
-python src/pipeline.py train
-python src/pipeline.py train_als [--rank 50 --reg 0.1 --alpha 1.0 --maxiter 10 --sample-fraction 0.2 --sample-seed 42]
-python src/pipeline.py serve_api [--host 0.0.0.0 --port 8000]
-python src/pipeline.py eval
-python src/pipeline.py deploy
+uv run python src/pipeline.py --help
+# Or via the installed console script / module:
+uv run amazon-recommender --help
+uv run python -m src.pipeline --help
+
+uv run python src/pipeline.py etl [--input PATH] [--min-interactions N]
+uv run python src/pipeline.py train
+uv run python src/pipeline.py train_als [--rank 50 --reg 0.1 --alpha 1.0 --maxiter 10 --sample-fraction 0.2 --sample-seed 42]
+uv run python src/pipeline.py serve_api [--host 0.0.0.0 --port 8000]
+uv run python src/pipeline.py eval
+uv run python src/pipeline.py deploy
 ```
 
 The `etl` command is implemented; other commands may still be placeholders.
@@ -87,7 +96,7 @@ The `etl` command is implemented; other commands may still be placeholders.
 
 Run:
 ```bash
-python src/pipeline.py train_als --rank 50 --reg 0.1 --alpha 1.0 --maxiter 10 --sample-fraction 0.01
+uv run python src/pipeline.py train_als --rank 50 --reg 0.1 --alpha 1.0 --maxiter 10 --sample-fraction 0.01
 ```
 
 Tip: Use `--sample-fraction <0-1]` to train quickly on a subset during development.
@@ -102,7 +111,7 @@ Outputs:
 Launch the UI locally to inspect runs (best + all grid candidates):
 
 ```bash
-mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri ./mlruns
+uv run mlflow ui --host 0.0.0.0 --port 5000 --backend-store-uri ./mlruns
 # then open http://localhost:5000
 ```
 
@@ -115,7 +124,7 @@ Notes:
 
 Run locally:
 ```bash
-python src/pipeline.py serve_api --host 0.0.0.0 --port 8000
+uv run python src/pipeline.py serve_api --host 0.0.0.0 --port 8000
 # Open http://localhost:8000/docs for interactive docs
 ```
 
@@ -141,9 +150,9 @@ docker exec -it amazon-recommender-app \
   --min-interactions 5
 ```
 
-Run locally (no Docker):
+Run locally (no Docker; requires local Java 17/21):
 ```bash
-python src/pipeline.py etl --input data/raw/reviews_electronics.json.gz --min-interactions 5
+uv run python src/pipeline.py etl --input data/raw/reviews_electronics.json.gz --min-interactions 5
 ```
 
 Outputs are written to `data/processed/`:

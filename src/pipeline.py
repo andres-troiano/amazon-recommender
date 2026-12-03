@@ -10,12 +10,18 @@ import argparse
 import sys
 from pathlib import Path
 
-from utils.config import get_config
-from utils.logging import setup_logging, logger
-from utils.data import download_file
-from etl.spark_preprocess import preprocess_reviews
-from etl.feature_engineering import compute_popularity, save_popularity
-from models.als import train_als
+# Support direct script execution (`python src/pipeline.py`), module execution
+# (`python -m src.pipeline`), and installed console script entry points.
+_PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(_PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(_PROJECT_ROOT))
+
+from src.utils.config import get_config
+from src.utils.logging import setup_logging, logger
+from src.utils.data import download_file
+from src.etl.spark_preprocess import preprocess_reviews
+from src.etl.feature_engineering import compute_popularity, save_popularity
+from src.models.als import train_als
 import uvicorn
 
 

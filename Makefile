@@ -1,8 +1,13 @@
+.PHONY: install run test check
+
 install:
-	pip install -r requirements.txt
+	uv sync
 
 run:
-	docker-compose up -d --build
+	docker compose up -d --build
 
-lint:
-	black src
+test:
+	uv run pytest
+
+check:
+	uv run python -m compileall -q src
