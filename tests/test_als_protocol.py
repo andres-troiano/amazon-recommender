@@ -94,6 +94,41 @@ def test_only_the_development_snapshot_is_accepted():
         ap.assert_dev_snapshot("final_trainval_to_test")
 
 
+def test_final_snapshot_training_requires_explicit_opt_in_and_nothing_else_is_opened():
+    final = ap.FINAL_SNAPSHOT_ID
+    assert final == "final_trainval_to_test"
+    ap.assert_training_snapshot(SID)  # Development: always allowed
+    ap.assert_training_snapshot(SID, allow_final=True)
+    ap.assert_training_snapshot(final, allow_final=True)  # M2b refit: explicit opt-in
+    with pytest.raises(ValueError, match="Development snapshot"):
+        ap.assert_training_snapshot(final)  # default stays Development-only (M2a behaviour)
+    for bogus in ("dev", "final", "protocol_v2", ""):
+        with pytest.raises(ValueError, match="Development snapshot"):
+            ap.assert_training_snapshot(bogus, allow_final=True)  # the opt-in admits exactly one extra snapshot
+    with pytest.raises(ValueError, match="Development snapshot"):
+        ap.run_training(Path("."), Path("."), "X", ["als_implicit_r64_reg0.05_a40"], snapshot_id=final)
+
+
+def test_factor_export_for_the_final_snapshot_needs_the_opt_in_and_keeps_all_validation(tiny_snapshot):
+    h = tiny_snapshot.history
+    ids_u, ids_i = np.arange(h.num_users), np.arange(h.num_items)
+    uf, vf = np.ones((h.num_users, 3), np.float32), np.ones((h.num_items, 3), np.float32)
+    final = ap.FINAL_SNAPSHOT_ID
+    with pytest.raises(ValueError, match="Development snapshot"):
+        factors_from_frames(ids_u, uf, ids_i, vf, h, final)
+    art = factors_from_frames(ids_u, uf, ids_i, vf, h, final, allow_final=True)
+    assert art.snapshot_id == final and art.mapping_version == h.mapping_version
+    # the integrity checks are unchanged under the opt-in
+    with pytest.raises(ModelValidationError, match="duplicate"):
+        factors_from_frames(np.array([0, 0, 1, 2, 3]), uf[:5], ids_i, vf, h, final, allow_final=True)
+    nan = uf.copy(); nan[1, 0] = np.nan
+    with pytest.raises(ModelValidationError, match="non-finite"):
+        factors_from_frames(ids_u, nan, ids_i, vf, h, final, allow_final=True)
+    # factors labelled with the Final snapshot are rejected by the engine for any other snapshot
+    with pytest.raises(ModelValidationError, match="snapshot_id"):
+        validate_factors(art, h, SID)
+
+
 # ---------------------------------------------------------------------------------------
 # Training input semantics (history artifacts only)
 # ---------------------------------------------------------------------------------------

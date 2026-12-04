@@ -49,6 +49,7 @@ from src.evaluation.scoring import FactorArtifacts, ModelValidationError, valida
 from src.evaluation.snapshots import HistoryArtifacts, POSITIVE_RATING_THRESHOLD, _collect_git_provenance
 
 DEV_SNAPSHOT_ID = "dev_train_to_val"
+FINAL_SNAPSHOT_ID = "final_trainval_to_test"  # M2b refit of frozen configurations; explicit opt-in only
 GLOBAL_SEED = 42
 MAX_ITER = 10
 FAMILY_EXPLICIT = "als_explicit"
@@ -190,6 +191,16 @@ def config_by_id(config_id: str) -> AlsConfig:
 def assert_dev_snapshot(snapshot_id: str) -> None:
     if snapshot_id != DEV_SNAPSHOT_ID:
         raise ValueError(f"M2a only uses the Development snapshot {DEV_SNAPSHOT_ID!r}, got {snapshot_id!r}")
+
+
+def assert_training_snapshot(snapshot_id: str, allow_final: bool = False) -> None:
+    """Training/export guard. Development by default; the Final snapshot only with `allow_final=True` (M2b refit).
+
+    Training reads history artifacts only in both cases; the opt-in changes which history is used, never what is read.
+    """
+    if allow_final and snapshot_id == FINAL_SNAPSHOT_ID:
+        return
+    assert_dev_snapshot(snapshot_id)
 
 
 # --------------------------------------------------------------------------------------
@@ -373,13 +384,14 @@ def factors_from_frames(
     item_features: np.ndarray,
     history: HistoryArtifacts,
     snapshot_id: str,
+    allow_final: bool = False,
 ) -> FactorArtifacts:
     """Build `FactorArtifacts` from Spark-reported ids and aligned feature rows.
 
     `user_ids[r]` / `item_ids[r]` are Spark's own factor ids, which are our snapshot
     `user_idx` / `item_idx` because we trained on those indices. Any order is accepted.
     """
-    assert_dev_snapshot(snapshot_id)
+    assert_training_snapshot(snapshot_id, allow_final)
     art = FactorArtifacts(
         snapshot_id=snapshot_id,
         mapping_version=history.mapping_version,
@@ -400,10 +412,10 @@ def _frame_to_arrays(df: Any) -> Tuple[np.ndarray, np.ndarray]:
     return ids, feats
 
 
-def export_factors(model: Any, history: HistoryArtifacts, snapshot_id: str) -> FactorArtifacts:
+def export_factors(model: Any, history: HistoryArtifacts, snapshot_id: str, allow_final: bool = False) -> FactorArtifacts:
     uid, uf = _frame_to_arrays(model.userFactors)
     iid, itf = _frame_to_arrays(model.itemFactors)
-    return factors_from_frames(uid, uf, iid, itf, history, snapshot_id)
+    return factors_from_frames(uid, uf, iid, itf, history, snapshot_id, allow_final)
 
 
 def expected_factor_coverage(history: HistoryArtifacts, train: Dict[str, np.ndarray]) -> Dict[str, Any]:
@@ -720,9 +732,10 @@ def train_and_export_one(
     input_cache: Optional[Dict[str, Any]] = None,
     repo_root: Optional[Path] = None,
     protocol_dir: Optional[Path] = None,
+    allow_final: bool = False,
 ) -> Dict[str, Any]:
     """Train one configuration on history only, export + verify factors, write non-overwriting artifacts."""
-    assert_dev_snapshot(snapshot_id)
+    assert_training_snapshot(snapshot_id, allow_final)
     out_dir = Path(factors_root) / snapshot_id / benchmark_id / config.config_id
     out_dir.mkdir(parents=True, exist_ok=False)  # never reuse a directory
     timings: Dict[str, float] = {}
@@ -748,7 +761,7 @@ def train_and_export_one(
     res_after_fit = resource_snapshot(spark)
 
     t0 = time.perf_counter()
-    factors = export_factors(model, history, snapshot_id)
+    factors = export_factors(model, history, snapshot_id, allow_final)
     timings["export"] = time.perf_counter() - t0
 
     t0 = time.perf_counter()
@@ -861,6 +874,7 @@ def run_training(
     snapshot_id: str = DEV_SNAPSHOT_ID,
     repo_root: Optional[Path] = None,
     configs: Optional[Sequence[AlsConfig]] = None,
+    allow_final: bool = False,
 ) -> List[Dict[str, Any]]:
     """Train + export the requested declared configurations, one fresh Spark session each.
 
@@ -875,7 +889,7 @@ def run_training(
 
     from src.evaluation.snapshots import load_history_artifacts
 
-    assert_dev_snapshot(snapshot_id)
+    assert_training_snapshot(snapshot_id, allow_final)
     if configs is not None and config_ids:
         raise ValueError("Pass either explicit `configs` or declared-grid `config_ids`, not both")
     history = load_history_artifacts(Path(protocol_dir) / "snapshots" / snapshot_id / "history")
@@ -894,7 +908,7 @@ def run_training(
             spark.sparkContext.setLogLevel("WARN")
             logger.info(f"[{benchmark_id}] training {cfg.config_id}")
             m = train_and_export_one(spark, cfg, history, snapshot_id, benchmark_id, factors_root,
-                                     repo_root=repo_root, protocol_dir=protocol_dir)
+                                     repo_root=repo_root, protocol_dir=protocol_dir, allow_final=allow_final)
             logger.info(f"[{benchmark_id}] {cfg.config_id} ok: fit {m['timings_sec']['fit']}s export {m['timings_sec']['export']}s")
         except BaseException as exc:  # noqa: BLE001 - recorded, then continue with the next configuration
             if isinstance(exc, KeyboardInterrupt):
@@ -914,6 +928,7 @@ def run_training(
 __all__ = [
     "AlsConfig",
     "DEV_SNAPSHOT_ID",
+    "FINAL_SNAPSHOT_ID",
     "FAMILIES",
     "FAMILY_EXPLICIT",
     "FAMILY_IMPLICIT",
@@ -926,6 +941,7 @@ __all__ = [
     "TRAIN_MANIFEST_FILE",
     "assert_dev_snapshot",
     "assert_params_respected",
+    "assert_training_snapshot",
     "build_als",
     "check_factor_coverage",
     "config_by_id",
