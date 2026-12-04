@@ -77,6 +77,18 @@ def test_config_validation_rejects_inconsistent_alpha_and_nonpositive_values():
         ap.config_by_id("als_explicit_r128_reg0.1")  # outside the declared grid: the grid cannot be expanded
 
 
+def test_config_id_encodes_non_default_iteration_count_and_keeps_m2a_ids(tmp_path):
+    base = AlsConfig(FAMILY_IMPLICIT, 64, 1.0, 40.0)
+    assert base.config_id == "als_implicit_r64_reg1_a40"  # maxIter == 10: same id scheme as M2a
+    long = replace(base, max_iter=30)
+    assert long.config_id == "als_implicit_r64_reg1_a40_it30" and long.config_id != base.config_id
+    assert long.to_dict()["max_iter"] == 30
+    assert all("_it" not in c.config_id for c in ap.declared_grid())  # every M2a id is unchanged
+    # explicit configs and the closed M2a grid are mutually exclusive in run_training
+    with pytest.raises(ValueError, match="either explicit"):
+        ap.run_training(tmp_path, tmp_path, "X", ["als_implicit_r64_reg0.05_a40"], configs=[base])
+
+
 def test_only_the_development_snapshot_is_accepted():
     with pytest.raises(ValueError, match="Development snapshot"):
         ap.assert_dev_snapshot("final_trainval_to_test")

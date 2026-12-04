@@ -117,7 +117,9 @@ class AlsConfig:
     @property
     def config_id(self) -> str:
         base = f"{self.family}_r{self.rank}_reg{self.reg_param:g}"
-        return base if self.alpha is None else f"{base}_a{self.alpha:g}"
+        base = base if self.alpha is None else f"{base}_a{self.alpha:g}"
+        # M2a ids (maxIter == 10) are unchanged; any other iteration count is part of the identity
+        return base if self.max_iter == MAX_ITER else f"{base}_it{self.max_iter}"
 
     def to_dict(self) -> Dict[str, Any]:
         d = asdict(self)
@@ -858,19 +860,31 @@ def run_training(
     config_ids: Optional[Sequence[str]] = None,
     snapshot_id: str = DEV_SNAPSHOT_ID,
     repo_root: Optional[Path] = None,
+    configs: Optional[Sequence[AlsConfig]] = None,
 ) -> List[Dict[str, Any]]:
     """Train + export the requested declared configurations, one fresh Spark session each.
 
     Failures are recorded (never skipped silently) and do not stop the remaining configurations.
     Only `<snapshot>/history/` is read; evaluation artifacts are never opened.
+
+    `configs` (M2a.2) supplies explicit `AlsConfig`s from a separately declared design instead of
+    the frozen M2a grid; the M2a grid itself remains closed (`config_by_id` still rejects ids
+    outside it). Passing both `configs` and `config_ids` is an error.
     """
     from loguru import logger
 
     from src.evaluation.snapshots import load_history_artifacts
 
     assert_dev_snapshot(snapshot_id)
+    if configs is not None and config_ids:
+        raise ValueError("Pass either explicit `configs` or declared-grid `config_ids`, not both")
     history = load_history_artifacts(Path(protocol_dir) / "snapshots" / snapshot_id / "history")
-    wanted = [config_by_id(c) for c in config_ids] if config_ids else declared_grid()
+    if configs is not None:
+        wanted = list(configs)
+        if len({c.config_id for c in wanted}) != len(wanted):
+            raise ValueError("Duplicate configuration ids in the explicit configuration list")
+    else:
+        wanted = [config_by_id(c) for c in config_ids] if config_ids else declared_grid()
     results: List[Dict[str, Any]] = []
     for cfg in wanted:
         t0 = time.perf_counter()
