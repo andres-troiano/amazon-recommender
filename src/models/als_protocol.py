@@ -50,6 +50,9 @@ from src.evaluation.snapshots import HistoryArtifacts, POSITIVE_RATING_THRESHOLD
 
 DEV_SNAPSHOT_ID = "dev_train_to_val"
 FINAL_SNAPSHOT_ID = "final_trainval_to_test"  # M2b refit of frozen configurations; explicit opt-in only
+ML1M_DEV_SNAPSHOT_ID = "ml1m_dev_train_to_val"
+ML1M_FINAL_SNAPSHOT_ID = "ml1m_final_trainval_to_test"
+DEV_SNAPSHOT_IDS = (DEV_SNAPSHOT_ID, ML1M_DEV_SNAPSHOT_ID)
 GLOBAL_SEED = 42
 MAX_ITER = 10
 FAMILY_EXPLICIT = "als_explicit"
@@ -189,8 +192,10 @@ def config_by_id(config_id: str) -> AlsConfig:
 
 
 def assert_dev_snapshot(snapshot_id: str) -> None:
-    if snapshot_id != DEV_SNAPSHOT_ID:
-        raise ValueError(f"M2a only uses the Development snapshot {DEV_SNAPSHOT_ID!r}, got {snapshot_id!r}")
+    if snapshot_id not in DEV_SNAPSHOT_IDS:
+        raise ValueError(
+            f"Only Development snapshots {DEV_SNAPSHOT_IDS!r} are allowed, got {snapshot_id!r}"
+        )
 
 
 def assert_training_snapshot(snapshot_id: str, allow_final: bool = False) -> None:
@@ -201,6 +206,24 @@ def assert_training_snapshot(snapshot_id: str, allow_final: bool = False) -> Non
     if allow_final and snapshot_id == FINAL_SNAPSHOT_ID:
         return
     assert_dev_snapshot(snapshot_id)
+
+
+def assert_als_namespace_isolated(
+    snapshot_id: str, factors_root: Path, protocol_dir: Optional[Path] = None
+) -> None:
+    """Prevent MovieLens ALS runs from reading/writing Electronics paths and vice versa."""
+    f_parts = Path(factors_root).resolve().parts
+    p_parts = Path(protocol_dir).resolve().parts if protocol_dir is not None else ()
+    if snapshot_id == ML1M_DEV_SNAPSHOT_ID:
+        if "protocol_v1" in f_parts or "protocol_v1" in p_parts:
+            raise ValueError(
+                f"Refusing to mix MovieLens snapshot {snapshot_id!r} with protocol_v1 path"
+            )
+    elif snapshot_id in (DEV_SNAPSHOT_ID, FINAL_SNAPSHOT_ID):
+        if "movielens_1m" in f_parts or "movielens_1m" in p_parts:
+            raise ValueError(
+                f"Refusing to mix Electronics snapshot {snapshot_id!r} with movielens_1m path"
+            )
 
 
 # --------------------------------------------------------------------------------------
@@ -736,6 +759,7 @@ def train_and_export_one(
 ) -> Dict[str, Any]:
     """Train one configuration on history only, export + verify factors, write non-overwriting artifacts."""
     assert_training_snapshot(snapshot_id, allow_final)
+    assert_als_namespace_isolated(snapshot_id, factors_root, protocol_dir)
     out_dir = Path(factors_root) / snapshot_id / benchmark_id / config.config_id
     out_dir.mkdir(parents=True, exist_ok=False)  # never reuse a directory
     timings: Dict[str, float] = {}
@@ -890,6 +914,7 @@ def run_training(
     from src.evaluation.snapshots import load_history_artifacts
 
     assert_training_snapshot(snapshot_id, allow_final)
+    assert_als_namespace_isolated(snapshot_id, factors_root, protocol_dir)
     if configs is not None and config_ids:
         raise ValueError("Pass either explicit `configs` or declared-grid `config_ids`, not both")
     history = load_history_artifacts(Path(protocol_dir) / "snapshots" / snapshot_id / "history")
@@ -928,7 +953,10 @@ def run_training(
 __all__ = [
     "AlsConfig",
     "DEV_SNAPSHOT_ID",
+    "DEV_SNAPSHOT_IDS",
     "FINAL_SNAPSHOT_ID",
+    "ML1M_DEV_SNAPSHOT_ID",
+    "ML1M_FINAL_SNAPSHOT_ID",
     "FAMILIES",
     "FAMILY_EXPLICIT",
     "FAMILY_IMPLICIT",
@@ -939,6 +967,7 @@ __all__ = [
     "PILOT_CONFIG_IDS",
     "SPARK_SETTINGS",
     "TRAIN_MANIFEST_FILE",
+    "assert_als_namespace_isolated",
     "assert_dev_snapshot",
     "assert_params_respected",
     "assert_training_snapshot",

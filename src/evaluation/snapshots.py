@@ -61,6 +61,30 @@ SNAPSHOT_SPECS: Dict[str, Dict[str, Any]] = {
     },
 }
 
+ML1M_SPLIT_ID = "ml1m_g1"
+ML1M_DATASET_ID = "movielens_1m"
+ML1M_SNAPSHOT_SPECS: Dict[str, Dict[str, Any]] = {
+    "ml1m_dev_train_to_val": {
+        "history_partitions": ("train",),
+        "eval_partition": "val",
+        "cutoff_unix": 975715200,  # 2000-12-02T00:00:00Z
+        "cutoff_utc": "2000-12-02T00:00:00Z",
+        "stage": "development",
+    },
+    "ml1m_final_trainval_to_test": {
+        "history_partitions": ("train", "val"),
+        "eval_partition": "test",
+        "cutoff_unix": 978134400,  # 2000-12-30T00:00:00Z
+        "cutoff_utc": "2000-12-30T00:00:00Z",
+        "stage": "final",
+    },
+}
+
+SPLIT_SNAPSHOT_SPECS: Dict[str, Dict[str, Dict[str, Any]]] = {
+    DEFAULT_SPLIT_ID: SNAPSHOT_SPECS,
+    ML1M_SPLIT_ID: ML1M_SNAPSHOT_SPECS,
+}
+
 
 @dataclass(frozen=True)
 class HistoryArtifacts:
@@ -1073,34 +1097,61 @@ def _read_parquet_partition(path: Path) -> pd.DataFrame:
     return pq.read_table(str(path), columns=cols).to_pandas()
 
 
+def _assert_snapshot_namespace_isolated(
+    protocol_dir: Path, split_id: str, snapshot_ids: Sequence[str], dataset_id: str
+) -> None:
+    resolved = protocol_dir.resolve()
+    repo_root = Path(__file__).resolve().parents[2]
+    electronics_dir = (repo_root / "data/processed/protocol_v1").resolve()
+    ml1m_dir = (repo_root / "data/processed/movielens_1m").resolve()
+
+    is_ml1m = split_id == ML1M_SPLIT_ID or dataset_id == ML1M_DATASET_ID or any(
+        s.startswith("ml1m_") for s in snapshot_ids
+    )
+    if is_ml1m and ("protocol_v1" in resolved.parts or resolved == electronics_dir or electronics_dir in resolved.parents):
+        raise ValueError(f"Refusing to mix MovieLens snapshot/split into protocol_v1 path: {protocol_dir}")
+    if (resolved == ml1m_dir or ml1m_dir in resolved.parents) and (
+        split_id != ML1M_SPLIT_ID or dataset_id != ML1M_DATASET_ID
+    ):
+        raise ValueError(f"Refusing to write non-MovieLens snapshot ({split_id}, {dataset_id}) into {protocol_dir}")
+
+
 def build_snapshots_from_split(
     protocol_dir: Path,
     split_id: str = DEFAULT_SPLIT_ID,
     snapshot_ids: Optional[Sequence[str]] = None,
     force: bool = False,
+    cutoffs_from_manifest: bool = False,
 ) -> Dict[str, SnapshotBuildResult]:
-    """Build the approved G1 evaluation snapshots from materialized split Parquet partitions."""
-    if split_id != "g1":
-        raise ValueError(f"Unsupported split_id '{split_id}'. Only 'g1' is approved by the protocol.")
+    """Build approved evaluation snapshots from materialized split Parquet partitions."""
+    if split_id not in SPLIT_SNAPSHOT_SPECS:
+        raise ValueError(
+            f"Unsupported split_id '{split_id}'. Approved split IDs: {sorted(SPLIT_SNAPSHOT_SPECS)}"
+        )
 
-    requested = list(snapshot_ids) if snapshot_ids else list(SNAPSHOT_SPECS.keys())
-    unknown = [s for s in requested if s not in SNAPSHOT_SPECS]
+    specs = SPLIT_SNAPSHOT_SPECS[split_id]
+    requested = list(snapshot_ids) if snapshot_ids else list(specs.keys())
+    unknown = [s for s in requested if s not in specs]
     if unknown:
         raise ValueError(
-            f"Unsupported snapshot IDs: {unknown}. Allowed: {list(SNAPSHOT_SPECS.keys())}"
+            f"Unsupported snapshot IDs for split {split_id!r}: {unknown}. Allowed: {list(specs.keys())}"
         )
 
     split_dir = protocol_dir / "splits" / split_id
     split_manifest_path = split_dir / "split_manifest.json"
-    dataset_id = DEFAULT_DATASET_ID
+    default_ds = ML1M_DATASET_ID if split_id == ML1M_SPLIT_ID else DEFAULT_DATASET_ID
+    dataset_id = default_ds
+    split_manifest: Optional[Dict[str, Any]] = None
     if split_manifest_path.exists():
         split_manifest = json.loads(split_manifest_path.read_text())
-        dataset_id = str(split_manifest.get("dataset_id", DEFAULT_DATASET_ID))
+        dataset_id = str(split_manifest.get("dataset_id", default_ds))
+
+    _assert_snapshot_namespace_isolated(protocol_dir, split_id, requested, dataset_id)
 
     # Load required partitions once
     needed_parts = set()
     for sid in requested:
-        spec = SNAPSHOT_SPECS[sid]
+        spec = specs[sid]
         needed_parts.update(spec["history_partitions"])
         needed_parts.add(spec["eval_partition"])
 
@@ -1110,7 +1161,18 @@ def build_snapshots_from_split(
 
     results: Dict[str, SnapshotBuildResult] = {}
     for sid in requested:
-        spec = SNAPSHOT_SPECS[sid]
+        spec = specs[sid]
+        cutoff_unix = int(spec["cutoff_unix"])
+        if split_manifest is not None and "cutoffs" in split_manifest:
+            key = "t1_unix" if spec["stage"] == "development" else "t2_unix"
+            manifest_cutoff = int(split_manifest["cutoffs"][key])
+            if cutoffs_from_manifest:
+                cutoff_unix = manifest_cutoff
+            elif manifest_cutoff != cutoff_unix:
+                raise ValueError(
+                    f"Split manifest cutoff {key}={manifest_cutoff} disagrees with {sid} expected cutoff={cutoff_unix}"
+                )
+
         hist_parts = [loaded_parts[p] for p in spec["history_partitions"]]
         history_df = (
             hist_parts[0]
@@ -1124,7 +1186,7 @@ def build_snapshots_from_split(
             snapshot_id=sid,
             history_df=history_df,
             eval_df=eval_df,
-            cutoff_unix=int(spec["cutoff_unix"]),
+            cutoff_unix=cutoff_unix,
             snapshot_dir=snapshot_dir,
             dataset_id=dataset_id,
             split_id=split_id,
@@ -1148,7 +1210,11 @@ __all__ = [
     "POSITIVE_RATING_THRESHOLD",
     "PROTOCOL_VERSION",
     "RECENT_WINDOW_DAYS",
+    "ML1M_DATASET_ID",
+    "ML1M_SNAPSHOT_SPECS",
+    "ML1M_SPLIT_ID",
     "SNAPSHOT_SPECS",
+    "SPLIT_SNAPSHOT_SPECS",
     "CohortTargets",
     "EvaluationSnapshot",
     "HistoryArtifacts",

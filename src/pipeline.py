@@ -71,14 +71,26 @@ def build_parser() -> argparse.ArgumentParser:
         "--split",
         type=str,
         default="g1",
-        choices=["g1"],
-        help="Temporal split identifier (approved protocol: g1)",
+        choices=["g1", "ml1m_g1"],
+        help="Temporal split identifier (approved: g1 for Electronics, ml1m_g1 for MovieLens 1M)",
     )
     prepare_parser.add_argument(
         "--dataset-id",
         type=str,
         default="amazon_electronics_5core",
         help="Canonical dataset identifier recorded in manifests",
+    )
+    prepare_parser.add_argument(
+        "--t1-unix",
+        type=int,
+        default=None,
+        help="Optional override for Train/Val cutoff Unix timestamp",
+    )
+    prepare_parser.add_argument(
+        "--t2-unix",
+        type=int,
+        default=None,
+        help="Optional override for Val/Test cutoff Unix timestamp",
     )
     prepare_parser.add_argument(
         "--force",
@@ -88,26 +100,31 @@ def build_parser() -> argparse.ArgumentParser:
 
     snapshots_parser = subparsers.add_parser(
         "build-snapshots",
-        help="Build isolated history and evaluation snapshots from materialized G1 splits",
+        help="Build isolated history and evaluation snapshots from materialized temporal splits",
     )
     snapshots_parser.add_argument(
         "--protocol-dir",
         type=str,
         default=None,
-        help="Protocol v1 data directory. Defaults to cfg.protocol_data_dir",
+        help="Protocol data directory. Defaults to cfg.protocol_data_dir",
     )
     snapshots_parser.add_argument(
         "--split",
         type=str,
         default="g1",
-        choices=["g1"],
-        help="Temporal split identifier (approved protocol: g1)",
+        choices=["g1", "ml1m_g1"],
+        help="Temporal split identifier (approved: g1 or ml1m_g1)",
     )
     snapshots_parser.add_argument(
         "--snapshots",
         nargs="+",
         default=["dev_train_to_val", "final_trainval_to_test"],
-        choices=["dev_train_to_val", "final_trainval_to_test"],
+        choices=[
+            "dev_train_to_val",
+            "final_trainval_to_test",
+            "ml1m_dev_train_to_val",
+            "ml1m_final_trainval_to_test",
+        ],
         help="Snapshot IDs to build",
     )
     snapshots_parser.add_argument(
@@ -232,6 +249,8 @@ def main(argv: list[str] | None = None) -> int:
             output_dir=output_dir,
             split_id=args.split,
             dataset_id=args.dataset_id,
+            t1_unix=args.t1_unix,
+            t2_unix=args.t2_unix,
             force=bool(args.force),
         )
         parts = result.split_manifest["partitions"]

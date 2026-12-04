@@ -88,14 +88,30 @@ def new_benchmark_id(smoke: bool = False) -> str:
     return ("SMOKE_" if smoke else "M2A_") + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:8]
 
 
+def assert_benchmark_namespace_isolated(
+    snapshot_id: str, runs_root: Path, factors_root: Optional[Path] = None
+) -> None:
+    r_parts = Path(runs_root).resolve().parts
+    f_parts = Path(factors_root).resolve().parts if factors_root is not None else ()
+    if snapshot_id.startswith("ml1m_") and ("protocol_v1" in r_parts or "protocol_v1" in f_parts):
+        raise ValueError(
+            f"Refusing to mix MovieLens snapshot {snapshot_id!r} with protocol_v1 path"
+        )
+    if snapshot_id == DEV_SNAPSHOT_ID and ("movielens_1m" in r_parts or "movielens_1m" in f_parts):
+        raise ValueError(
+            f"Refusing to mix Electronics snapshot {snapshot_id!r} with movielens_1m path"
+        )
+
+
 # --------------------------------------------------------------------------------------
 # Frozen references (stored M1.2 results, full precision)
 # --------------------------------------------------------------------------------------
 def load_baseline_references(
     runs_root: Path, snapshot_id: str = DEV_SNAPSHOT_ID, summary_id: str = CANONICAL_BASELINE_SUMMARY_ID,
-    check_frozen_values: bool = True,
+    check_frozen_values: bool = True, ranking_only: bool = False,
 ) -> Dict[str, Any]:
-    """Load the canonical M1.2 reference runs (full-precision) and verify the frozen values."""
+    """Load the canonical reference runs (full-precision) and optionally verify Electronics frozen values."""
+    assert_benchmark_namespace_isolated(snapshot_id, runs_root)
     base = Path(runs_root) / snapshot_id
     extra = json.loads((base / "baseline_benchmark" / summary_id / "extra.json").read_text())
     child = extra["child_runs"]
@@ -108,30 +124,31 @@ def load_baseline_references(
     def rating(family: str, run_id: str) -> Dict[str, Any]:
         return json.loads((base / family / run_id / "rating_metrics.json").read_text())
 
-    bias_lambda = float(selection["user_item_bias_configuration"]["lambda"])
-    bias_run = next(r for r in child["user_item_bias"] if float(r["lambda"]) == bias_lambda)
-    refs = {
+    refs: Dict[str, Any] = {
         "baseline_summary_run_id": summary_id,
         "run_ids": {
             "recent_popularity": child["recent_popularity"]["run_id"],
             "historical_popularity": child["historical_popularity"]["run_id"],
-            "global_mean": child["global_mean"]["run_id"],
-            "user_item_bias": bias_run["run_id"],
         },
         "recent_popularity": ranking("recent_popularity"),
         "historical_popularity": ranking("historical_popularity"),
-        "global_mean": rating("global_mean", child["global_mean"]["run_id"]),
-        "user_item_bias": rating("user_item_bias", bias_run["run_id"]),
-        "bias_lambda": bias_lambda,
         "ranking_reference_baseline": selection["ranking_reference_baseline"]["model"],
     }
+    if not ranking_only and "global_mean" in child and "user_item_bias" in child:
+        bias_lambda = float(selection["user_item_bias_configuration"]["lambda"])
+        bias_run = next(r for r in child["user_item_bias"] if float(r["lambda"]) == bias_lambda)
+        refs["run_ids"]["global_mean"] = child["global_mean"]["run_id"]
+        refs["run_ids"]["user_item_bias"] = bias_run["run_id"]
+        refs["global_mean"] = rating("global_mean", child["global_mean"]["run_id"])
+        refs["user_item_bias"] = rating("user_item_bias", bias_run["run_id"])
+        refs["bias_lambda"] = bias_lambda
     if check_frozen_values:
         got = {
             "recent_popularity_rule_b_ndcg_at_10": round(refs["recent_popularity"]["cohorts"]["rule_b"]["metrics"]["ndcg_at_10"], 5),
             "global_mean_rmse": round(refs["global_mean"]["metrics"]["rmse"], 5),
             "user_item_bias_lambda5_rmse": round(refs["user_item_bias"]["metrics"]["rmse"], 5),
         }
-        if got != FROZEN_REFERENCE_ROUNDED or bias_lambda != 5.0 or refs["ranking_reference_baseline"] != "recent_popularity":
+        if got != FROZEN_REFERENCE_ROUNDED or refs.get("bias_lambda") != 5.0 or refs["ranking_reference_baseline"] != "recent_popularity":
             raise ValueError(f"Stored baseline references differ from the frozen values: {got}")
     return refs
 
@@ -291,6 +308,7 @@ def evaluate_trained_config(
 ) -> Dict[str, Any]:
     """Evaluate one exported configuration on Validation and write one non-overwriting run."""
     assert_dev_snapshot(snapshot.snapshot_id)
+    assert_benchmark_namespace_isolated(snapshot.snapshot_id, runs_root, Path(config_dir))
     smoke = run_type == RUN_SMOKE
     manifest_t = json.loads((Path(config_dir) / TRAIN_MANIFEST_FILE).read_text())
     cfg = manifest_t["config"]
@@ -503,9 +521,13 @@ def summarize_benchmark(
     declaration_path: Optional[Path] = None,
     repo_root: Optional[Path] = None,
     grid: Optional[Sequence[AlsConfig]] = None,
+    expected_populations: Optional[Dict[str, int]] = None,
+    families: Sequence[str] = FAMILIES,
+    declaration_sha256: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Consolidate every attempted configuration of a benchmark id into one summary run."""
     assert_dev_snapshot(snapshot.snapshot_id)
+    assert_benchmark_namespace_isolated(snapshot.snapshot_id, runs_root, factors_root)
     grid = list(grid) if grid is not None else declared_grid()
     order_index = {c.config_id: i for i, c in enumerate(grid)}
     base = Path(runs_root) / snapshot.snapshot_id
@@ -545,9 +567,9 @@ def summarize_benchmark(
             e["ndcg_at_10_rule_b"] = e["rule_b"]["ndcg_at_10"]
             e["rmse"] = e.get("rating", {}).get("rmse")
 
-    selections: Dict[str, Any] = {"basis": "Validation only (dev_train_to_val); provisional pending owner review before M2b"}
+    selections: Dict[str, Any] = {"basis": f"Validation only ({snapshot.snapshot_id}); provisional pending review"}
     best_rank_by_family: Dict[str, Any] = {}
-    for fam in FAMILIES:
+    for fam in families:
         fam_entries = [e for e in entries if e["family"] == fam]
         b = select_best(fam_entries, lambda e: e["ndcg_at_10_rule_b"], True, order_index)
         if b is not None:
@@ -555,7 +577,8 @@ def summarize_benchmark(
                 "config_id": b["config_id"], "run_id": b["run_id"], "rule_b_ndcg_at_10": b["ndcg_at_10_rule_b"],
                 "abs_diff_vs_recent_popularity": b["lift_vs_recent_popularity"]["ndcg_at_10_abs_diff"],
                 "rel_lift_vs_recent_popularity": b["lift_vs_recent_popularity"]["ndcg_at_10_rel_lift"],
-                "config": b["config"], "grid_boundary": grid_boundary_flags(b["config"], fam),
+                "config": b["config"],
+                "grid_boundary": grid_boundary_flags(b["config"], fam) if snapshot.snapshot_id == DEV_SNAPSHOT_ID else None,
                 "num_configs_considered": len([e for e in fam_entries if e["status"] == "ok"]),
             }
     selections["ranking_by_family"] = best_rank_by_family
@@ -575,15 +598,26 @@ def summarize_benchmark(
 
     if cold_checks is None:
         cold_checks = {}
-        for fam in FAMILIES:
+        for fam in families:
             cf = Path(factors_root) / snapshot.snapshot_id / benchmark_id / f"cold_fallback_check_{fam}.json"
             if cf.exists():
                 cold_checks[fam] = json.loads(cf.read_text())
-    decl = grid_declaration()
+    decl = grid_declaration() if declaration_sha256 is None else {"declaration_sha256": declaration_sha256}
     decl_file = None
     if declaration_path is not None and Path(declaration_path).exists():
         decl_file = json.loads(Path(declaration_path).read_text()).get("declaration_sha256")
-    pop = population_check(snapshot)
+    pop = population_check(snapshot, expected_populations)
+    ref_summary: Dict[str, Any] = {
+        "baseline_summary_run_id": refs["baseline_summary_run_id"],
+        "run_ids": refs["run_ids"],
+        "recent_popularity_rule_b_ndcg_at_10": refs["recent_popularity"]["cohorts"]["rule_b"]["metrics"]["ndcg_at_10"],
+        "historical_popularity_rule_b_ndcg_at_10": refs["historical_popularity"]["cohorts"]["rule_b"]["metrics"]["ndcg_at_10"],
+    }
+    if "global_mean" in refs:
+        ref_summary["global_mean_rmse"] = refs["global_mean"]["metrics"]["rmse"]
+    if "user_item_bias" in refs:
+        ref_summary["user_item_bias_rmse"] = refs["user_item_bias"]["metrics"]["rmse"]
+        ref_summary["user_item_bias_lambda"] = refs["bias_lambda"]
     summary_extra = {
         "status": "ok",
         "benchmark_id": benchmark_id,
@@ -600,21 +634,14 @@ def summarize_benchmark(
             "declaration_sha256_in_file": decl_file,
             "matches_declaration_file": decl_file == decl["declaration_sha256"] if decl_file else None,
         },
-        "references": {
-            "baseline_summary_run_id": refs["baseline_summary_run_id"], "run_ids": refs["run_ids"],
-            "recent_popularity_rule_b_ndcg_at_10": refs["recent_popularity"]["cohorts"]["rule_b"]["metrics"]["ndcg_at_10"],
-            "historical_popularity_rule_b_ndcg_at_10": refs["historical_popularity"]["cohorts"]["rule_b"]["metrics"]["ndcg_at_10"],
-            "global_mean_rmse": refs["global_mean"]["metrics"]["rmse"],
-            "user_item_bias_rmse": refs["user_item_bias"]["metrics"]["rmse"],
-            "user_item_bias_lambda": refs["bias_lambda"],
-        },
+        "references": ref_summary,
         "population_check": pop,
         "cold_fallback_checks": cold_checks,
         "validation_only": True,
     }
     summary_dir, summary_manifest = write_run(
         runs_root, snapshot, run_type=run_type, benchmark_id=benchmark_id, model_family=ALS_SUMMARY_FAMILY,
-        model_config={"grid_total": len(grid), "families": list(FAMILIES), "declaration_sha256": decl["declaration_sha256"]},
+        model_config={"grid_total": len(grid), "families": list(families), "declaration_sha256": decl["declaration_sha256"]},
         seeds={"global_seed": GLOBAL_SEED}, timings_sec={}, extra=summary_extra, repo_root=repo_root,
     )
     mlflow_id = None
@@ -638,19 +665,32 @@ def evaluate_benchmark(
     tracking_uri: Optional[str] = None,
     baseline_summary_id: str = CANONICAL_BASELINE_SUMMARY_ID,
     repo_root: Optional[Path] = None,
+    expected_populations: Optional[Dict[str, int]] = None,
+    check_frozen_values: Optional[bool] = None,
+    ranking_only: bool = False,
+    configs: Optional[Sequence[AlsConfig]] = None,
 ) -> Dict[str, Any]:
     """Evaluate the requested (default: all trained) configurations of a benchmark id."""
     assert_dev_snapshot(snapshot.snapshot_id)
+    assert_benchmark_namespace_isolated(snapshot.snapshot_id, runs_root, factors_root)
     run_type = RUN_SMOKE if smoke else RUN_BENCHMARK
     experiment = experiment or (MLFLOW_EXPERIMENT if not smoke else "protocol_v1_smoke_test")
     if not smoke:
-        pop = population_check(snapshot)
+        exp_pop = expected_populations if expected_populations is not None else (
+            EXPECTED_DEV_POPULATIONS if snapshot.snapshot_id == DEV_SNAPSHOT_ID else None
+        )
+        if exp_pop is None:
+            raise ValueError(f"Benchmark mode for {snapshot.snapshot_id!r} requires expected_populations")
+        pop = population_check(snapshot, exp_pop)
         if not pop["matches"]:
             raise ValueError(f"Unexpected Development populations: {pop}")
         if read_dataset_fingerprint(snapshot.snapshot_dir) is None:
             raise ValueError("Benchmark mode requires the real protocol dataset manifest (fingerprint)")
-    refs = load_baseline_references(runs_root, snapshot.snapshot_id, baseline_summary_id, check_frozen_values=not smoke)
-    wanted = list(config_ids) if config_ids else [c.config_id for c in declared_grid()]
+    chk_frozen = (snapshot.snapshot_id == DEV_SNAPSHOT_ID and not smoke) if check_frozen_values is None else check_frozen_values
+    refs = load_baseline_references(
+        runs_root, snapshot.snapshot_id, baseline_summary_id, check_frozen_values=chk_frozen, ranking_only=ranking_only
+    )
+    wanted = list(config_ids) if config_ids else [c.config_id for c in (configs if configs is not None else declared_grid())]
     results: List[Dict[str, Any]] = []
     cold_checks: Dict[str, Any] = {}
     cold_ref = refs["historical_popularity"]["cohorts"]["cold_users"]
@@ -678,6 +718,7 @@ def evaluate_benchmark(
 __all__ = [
     "ALS_SUMMARY_FAMILY",
     "CANONICAL_BASELINE_SUMMARY_ID",
+    "assert_benchmark_namespace_isolated",
     "evaluate_benchmark",
     "evaluate_trained_config",
     "grid_boundary_flags",

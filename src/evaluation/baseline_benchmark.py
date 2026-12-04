@@ -88,7 +88,10 @@ class _Warnings:
         return len(self._caught)
 
 
-def population_check(snapshot: EvaluationSnapshot) -> Dict[str, Any]:
+def population_check(
+    snapshot: EvaluationSnapshot, expected_populations: Optional[Dict[str, int]] = None
+) -> Dict[str, Any]:
+    exp = EXPECTED_DEV_POPULATIONS if expected_populations is None else dict(expected_populations)
     observed = {
         "rule_a": int(snapshot.cohorts["rule_a"].eval_user_ids.size),
         "rule_b": int(snapshot.cohorts["rule_b"].eval_user_ids.size),
@@ -97,9 +100,9 @@ def population_check(snapshot: EvaluationSnapshot) -> Dict[str, Any]:
         "catalog_size": int(snapshot.history.num_items),
     }
     return {
-        "expected": EXPECTED_DEV_POPULATIONS,
+        "expected": exp,
         "observed": observed,
-        "matches": observed == EXPECTED_DEV_POPULATIONS,
+        "matches": observed == exp,
     }
 
 
@@ -386,11 +389,124 @@ def run_validation_baselines(
     }
 
 
+def _assert_baseline_namespace_isolated(snapshot_id: str, runs_root: Path) -> None:
+    parts = Path(runs_root).resolve().parts
+    if snapshot_id.startswith("ml1m_") and "protocol_v1" in parts:
+        raise ValueError(f"Refusing to write MovieLens baseline run {snapshot_id!r} under protocol_v1 path: {runs_root}")
+    if snapshot_id == DEV_SNAPSHOT_ID and "movielens_1m" in parts:
+        raise ValueError(f"Refusing to write Electronics baseline run {snapshot_id!r} under movielens_1m path: {runs_root}")
+
+
+def run_ranking_baselines(
+    snapshot: EvaluationSnapshot,
+    runs_root: Path,
+    *,
+    allowed_snapshot_ids: Sequence[str] = (DEV_SNAPSHOT_ID, "ml1m_dev_train_to_val"),
+    expected_populations: Optional[Dict[str, int]] = None,
+    smoke: bool = False,
+    log_to_mlflow: bool = True,
+    mlflow_experiment: Optional[str] = None,
+    tracking_uri: Optional[str] = None,
+    seed: int = GLOBAL_SEED,
+    k: int = 20,
+    repo_root: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Run ranking-only baselines (Random, Historical Popularity, Recent Popularity 90d) on a Dev snapshot."""
+    if snapshot.snapshot_id not in allowed_snapshot_ids:
+        raise ValueError(
+            f"Ranking baseline benchmark allows only {tuple(allowed_snapshot_ids)!r}, got {snapshot.snapshot_id!r}"
+        )
+    runs_root = Path(runs_root)
+    _assert_baseline_namespace_isolated(snapshot.snapshot_id, runs_root)
+    run_type = RUN_SMOKE if smoke else RUN_BENCHMARK
+    exp_pop = expected_populations
+    if exp_pop is None and snapshot.snapshot_id == DEV_SNAPSHOT_ID:
+        exp_pop = EXPECTED_DEV_POPULATIONS
+    pop_check = population_check(snapshot, exp_pop) if exp_pop is not None else None
+    if not smoke:
+        if read_dataset_fingerprint(snapshot.snapshot_dir) is None:
+            raise ValueError("Benchmark mode requires the real protocol dataset manifest (fingerprint)")
+        if pop_check is None:
+            raise ValueError(f"Benchmark mode for {snapshot.snapshot_id!r} requires expected_populations")
+        if not pop_check["matches"]:
+            raise ValueError(f"Unexpected Development populations: {pop_check}")
+    experiment = mlflow_experiment or (MLFLOW_EXPERIMENT if not smoke else "protocol_v1_smoke_test")
+    benchmark_id = ("SMOKE_" if smoke else "") + datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "_" + uuid.uuid4().hex[:8]
+    t_start = time.perf_counter()
+
+    popularity_check = verify_frozen_popularity(snapshot)
+    if not (
+        popularity_check["historical_order_matches_frozen"]
+        and popularity_check["recent_order_matches_frozen"]
+        and popularity_check["history_max_timestamp_before_cutoff"]
+    ):
+        raise RuntimeError(f"Frozen popularity orders do not match the Train history: {popularity_check}")
+
+    ranking_runs = {
+        kind: _ranking_model_run(
+            snapshot, kind, seed, k, run_type, benchmark_id, runs_root, log_to_mlflow, experiment, tracking_uri
+        )
+        for kind in RANKING_MODELS
+    }
+
+    scores = {m: ranking_runs[m]["ranking"]["cohorts"][PRIMARY_COHORT]["metrics"][PRIMARY_METRIC] for m in SELECTION_ORDER}
+    best = SELECTION_ORDER[0]
+    for m in SELECTION_ORDER[1:]:
+        if scores[m] > scores[best]:
+            best = m
+    selection = {
+        "basis": f"Validation only ({snapshot.snapshot_id}); no Test data used",
+        "ranking_reference_baseline": {
+            "model": best,
+            "criterion": f"macro {PRIMARY_METRIC} on Validation {PRIMARY_COHORT}",
+            "scores": scores,
+            "tie_rule": f"exact ties resolved by predeclared order {list(SELECTION_ORDER)}",
+            "run_id": ranking_runs[best]["run_id"],
+        },
+        "missing_factor_fallback": "historical_popularity (fixed by protocol regardless of the reference baseline)",
+    }
+    summary_extra = {
+        "ranking_only": True,
+        "selection": selection,
+        "population_check": pop_check,
+        "frozen_popularity_verification": popularity_check,
+        "child_runs": {
+            m: {"run_id": r["run_id"], "run_dir": r["run_dir"], "mlflow_run_id": r["mlflow_run_id"]}
+            for m, r in ranking_runs.items()
+        },
+    }
+    summary_dir, summary_manifest = write_run(
+        runs_root,
+        snapshot,
+        run_type=run_type,
+        benchmark_id=benchmark_id,
+        model_family="baseline_benchmark",
+        model_config={"ranking_models": list(RANKING_MODELS), "ranking_only": True, "k": k},
+        seeds={"global_seed": seed},
+        timings_sec={"total": time.perf_counter() - t_start},
+        extra=summary_extra,
+        repo_root=repo_root,
+    )
+    summary_mlflow = _mlflow_log(summary_dir, summary_manifest, None, None, log_to_mlflow, experiment, tracking_uri)
+    logger.info(f"Reference ranking baseline ({snapshot.snapshot_id}): {best} -> {summary_dir}")
+    return {
+        "benchmark_id": benchmark_id,
+        "run_type": run_type,
+        "summary_dir": str(summary_dir),
+        "summary_run_id": summary_manifest["run_id"],
+        "summary_mlflow_run_id": summary_mlflow,
+        "selection": selection,
+        "ranking_runs": ranking_runs,
+    }
+
+
 __all__ = [
     "BIAS_GRID",
     "DEV_SNAPSHOT_ID",
     "EXPECTED_DEV_POPULATIONS",
     "RANKING_MODELS",
+    "population_check",
+    "run_ranking_baselines",
     "run_validation_baselines",
     "verify_frozen_popularity",
 ]

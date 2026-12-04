@@ -45,6 +45,19 @@ G1_T1_UNIX = 1388534400
 G1_T2_UTC = "2014-04-01T00:00:00Z"
 G1_T2_UNIX = 1396310400
 
+# Frozen MovieLens 1M half-open UTC boundaries (docs/local/movielens_1m_protocol_addendum.md)
+ML1M_DATASET_ID = "movielens_1m"
+ML1M_SPLIT_ID = "ml1m_g1"
+ML1M_T1_UTC = "2000-12-02T00:00:00Z"
+ML1M_T1_UNIX = 975715200
+ML1M_T2_UTC = "2000-12-30T00:00:00Z"
+ML1M_T2_UNIX = 978134400
+
+APPROVED_SPLIT_CUTOFFS: Dict[str, Tuple[int, int]] = {
+    DEFAULT_SPLIT_ID: (G1_T1_UNIX, G1_T2_UNIX),
+    ML1M_SPLIT_ID: (ML1M_T1_UNIX, ML1M_T2_UNIX),
+}
+
 # Plausible UTC Unix timestamp range: (1970-01-01, 2100-01-01]
 MIN_VALID_UNIX_TS = 1
 MAX_VALID_UNIX_TS = 4102444800
@@ -139,6 +152,21 @@ def _read_raw_reviews(spark: SparkSession, input_path: Path) -> DataFrame:
         )
     if path_str.endswith(".parquet"):
         return spark.read.parquet(path_str)
+    if path_str.endswith(".dat"):
+        # MovieLens 1M ratings.dat: UserID::MovieID::Rating::Timestamp (no header)
+        raw_lines = spark.read.text(path_str)
+        parts = F.split(F.col("value"), "::")
+        bad_count = raw_lines.where(F.size(parts) != 4).count()
+        if bad_count > 0:
+            raise DataContractError(
+                f"Malformed .dat input in {input_path}: {bad_count} row(s) do not have 4 '::'-delimited fields."
+            )
+        return raw_lines.select(
+            parts.getItem(0).alias("user_id"),
+            parts.getItem(1).alias("item_id"),
+            parts.getItem(2).alias("rating"),
+            parts.getItem(3).alias("unix_timestamp"),
+        )
 
     raise DataContractError(f"Unsupported input format for canonical ETL: {input_path}")
 
@@ -480,19 +508,48 @@ def _check_no_overwrite(paths: Tuple[Path, ...], force: bool) -> None:
         )
 
 
+def _assert_etl_namespace_isolated(dataset_id: str, split_id: str, output_dir: Path) -> None:
+    """Prevent cross-dataset writes into the Electronics protocol_v1 or MovieLens namespaces."""
+    resolved = output_dir.resolve()
+    repo_root = Path(__file__).resolve().parents[2]
+    electronics_dir = (repo_root / "data/processed/protocol_v1").resolve()
+    ml1m_dir = (repo_root / "data/processed/movielens_1m").resolve()
+
+    if dataset_id == ML1M_DATASET_ID and split_id != ML1M_SPLIT_ID:
+        raise ValueError(f"Dataset {ML1M_DATASET_ID!r} must use split_id {ML1M_SPLIT_ID!r}, got {split_id!r}")
+    if dataset_id == DEFAULT_DATASET_ID and split_id != DEFAULT_SPLIT_ID:
+        raise ValueError(f"Dataset {DEFAULT_DATASET_ID!r} must use split_id {DEFAULT_SPLIT_ID!r}, got {split_id!r}")
+    if (dataset_id == ML1M_DATASET_ID or split_id == ML1M_SPLIT_ID) and "protocol_v1" in resolved.parts:
+        raise ValueError(f"Refusing to write MovieLens outputs under protocol_v1 path: {output_dir}")
+    if (resolved == electronics_dir or electronics_dir in resolved.parents) and (
+        dataset_id != DEFAULT_DATASET_ID or split_id != DEFAULT_SPLIT_ID
+    ):
+        raise ValueError(f"Refusing to write non-Electronics dataset/split ({dataset_id}, {split_id}) into {output_dir}")
+    if (resolved == ml1m_dir or ml1m_dir in resolved.parents) and (
+        dataset_id != ML1M_DATASET_ID or split_id != ML1M_SPLIT_ID
+    ):
+        raise ValueError(f"Refusing to write non-MovieLens dataset/split ({dataset_id}, {split_id}) into {output_dir}")
+
+
 def prepare_protocol_data(
     input_path: Path,
     output_dir: Path,
     split_id: str = DEFAULT_SPLIT_ID,
     dataset_id: str = DEFAULT_DATASET_ID,
-    t1_unix: int = G1_T1_UNIX,
-    t2_unix: int = G1_T2_UNIX,
+    t1_unix: Optional[int] = None,
+    t2_unix: Optional[int] = None,
     force: bool = False,
     spark: Optional[SparkSession] = None,
 ) -> PrepareDataResult:
-    """Run canonical data validation, write canonical Parquet, and materialize G1 partitions."""
-    if split_id != "g1":
-        raise ValueError(f"Unsupported split_id '{split_id}'. Only 'g1' is approved by the protocol.")
+    """Run canonical data validation, write canonical Parquet, and materialize temporal partitions."""
+    if split_id not in APPROVED_SPLIT_CUTOFFS:
+        raise ValueError(
+            f"Unsupported split_id '{split_id}'. Approved split IDs: {sorted(APPROVED_SPLIT_CUTOFFS)}"
+        )
+    _assert_etl_namespace_isolated(dataset_id, split_id, Path(output_dir))
+    default_t1, default_t2 = APPROVED_SPLIT_CUTOFFS[split_id]
+    eff_t1 = default_t1 if t1_unix is None else int(t1_unix)
+    eff_t2 = default_t2 if t2_unix is None else int(t2_unix)
 
     t0 = time.perf_counter()
     canonical_path = output_dir / "canonical" / "interactions.parquet"
@@ -542,9 +599,9 @@ def prepare_protocol_data(
         )
         logger.info(f"Wrote canonical interactions to {canonical_path}")
 
-        # Split G1 temporal partitions
-        logger.info(f"Materializing G1 global temporal partitions under {split_dir}")
-        partitions, split_stats = split_g1_temporal(canonical_df, t1_unix=t1_unix, t2_unix=t2_unix)
+        # Split temporal partitions
+        logger.info(f"Materializing {split_id} global temporal partitions under {split_dir}")
+        partitions, split_stats = split_g1_temporal(canonical_df, t1_unix=eff_t1, t2_unix=eff_t2)
 
         split_dir.mkdir(parents=True, exist_ok=True)
         write_parts = {"train": 8, "val": 2, "test": 2}
@@ -627,6 +684,7 @@ def prepare_protocol_data(
 
 __all__ = [
     "ALLOWED_RATINGS",
+    "APPROVED_SPLIT_CUTOFFS",
     "CANONICAL_COLUMNS",
     "DEFAULT_DATASET_ID",
     "DEFAULT_SPLIT_ID",
@@ -635,6 +693,12 @@ __all__ = [
     "G1_T1_UTC",
     "G1_T2_UNIX",
     "G1_T2_UTC",
+    "ML1M_DATASET_ID",
+    "ML1M_SPLIT_ID",
+    "ML1M_T1_UNIX",
+    "ML1M_T1_UTC",
+    "ML1M_T2_UNIX",
+    "ML1M_T2_UTC",
     "PROTOCOL_VERSION",
     "PrepareDataResult",
     "collect_git_provenance",
