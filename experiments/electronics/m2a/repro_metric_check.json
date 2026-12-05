@@ -1,0 +1,18 @@
+{
+ "als_explicit_r32_reg0.2": {
+  "ndcg_at_10_original": 0.00010032619417174035,
+  "ndcg_at_10_repeat": 0.00010032619417174035,
+  "abs_diff_ndcg_at_10": 0.0,
+  "users_with_different_top20_list": 16,
+  "rule_b_users": 49584,
+  "users_with_different_top10_set": 0
+ },
+ "als_implicit_r32_reg0.2_a10": {
+  "ndcg_at_10_original": 0.01262691103647932,
+  "ndcg_at_10_repeat": 0.01262691103647932,
+  "abs_diff_ndcg_at_10": 0.0,
+  "users_with_different_top20_list": 3,
+  "rule_b_users": 49584,
+  "users_with_different_top10_set": 0
+ }
+}

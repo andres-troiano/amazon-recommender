@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/electronics/m2a_3/results/stage_B.json",
+  "private_original_path": "docs/local/m2a_3/results/stage_B.json",
+  "original_sha256": "097df66b9b93a98b0e9874814f08e8a20a66b56f9556d38c84ec01e6aeeb446b",
+  "derivative_sha256": "0e367b8b09234f5d8e458815e95e79add7df908fd34966eaa7221250c6e7790d",
+  "byte_identical_to_original": false,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths in string values (and keys if present). Scientific identifiers, metrics, and experiment IDs were not intentionally altered.",
+  "absolute_path_replacements": 2,
+  "note": "The private original under docs/local/ remains the byte-identical historical record. This public file is a sanitized derivative and must not be cited as having the original digest."
+}

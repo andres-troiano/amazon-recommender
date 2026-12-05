@@ -1,0 +1,7 @@
+{
+  "experiment": "protocol_v1_final_test",
+  "tracking_uri": "file:./mlruns",
+  "mlflow_run_id": "586fbb4e7d4246caa0703c8b78e44a92",
+  "logged_before_test_outputs_existed": true,
+  "logged_at_utc": "2026-12-04T06:15:30Z"
+}

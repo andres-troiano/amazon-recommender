@@ -1,0 +1,40 @@
+{
+  "benchmark_id": "20261203T222701Z_42e47b17",
+  "all_benchmark_ids": [
+    "20261203T222559Z_5ba9f2b9",
+    "20261203T222701Z_42e47b17"
+  ],
+  "tiers": {},
+  "reproducibility": {
+    "compared_with_benchmark_id": "20261203T222559Z_5ba9f2b9",
+    "max_abs_metric_difference": 0.0
+  },
+  "selection": {
+    "basis": "Validation only (dev_train_to_val); no Test data used",
+    "ranking_reference_baseline": {
+      "model": "recent_popularity",
+      "criterion": "macro ndcg_at_10 on Validation rule_b",
+      "scores": {
+        "historical_popularity": 0.014682804476546692,
+        "recent_popularity": 0.02381491279105739,
+        "random": 7.57352374906547e-05
+      },
+      "tie_rule": "exact ties resolved by predeclared order ['historical_popularity', 'recent_popularity', 'random']",
+      "run_id": "20261203T222721Z_9a6a3f32"
+    },
+    "user_item_bias_configuration": {
+      "lambda": 5.0,
+      "criterion": "Validation clipped RMSE over the common warm-pair population",
+      "validation_rmse_by_lambda": {
+        "1.0": 1.1292833706482621,
+        "5.0": 1.0846642256129597,
+        "20.0": 1.0933364070019085,
+        "50.0": 1.1091967452579812
+      },
+      "tie_rule": "first minimum in grid order",
+      "run_id": "20261203T222722Z_e39efbe3"
+    },
+    "missing_factor_fallback": "historical_popularity (fixed by protocol regardless of the reference baseline)",
+    "labels": "ranking reference and rating configuration are selected separately for separate tasks"
+  }
+}

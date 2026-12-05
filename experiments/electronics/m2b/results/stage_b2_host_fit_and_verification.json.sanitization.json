@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/electronics/m2b/results/stage_b2_host_fit_and_verification.json",
+  "private_original_path": "docs/local/m2b/results/stage_b2_host_fit_and_verification.json",
+  "original_sha256": "8eab539134b3b6c859e62aa7b2cdb3c2a56e117c742e6f60adca08be46185948",
+  "derivative_sha256": "8f2b24b341b318454e37852d8985c3ac6cd661c36281246ee668db0868f66b4a",
+  "byte_identical_to_original": false,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths in string values (and keys if present). Scientific identifiers, metrics, and experiment IDs were not intentionally altered.",
+  "absolute_path_replacements": 12,
+  "note": "The private original under docs/local/ remains the byte-identical historical record. This public file is a sanitized derivative and must not be cited as having the original digest."
+}

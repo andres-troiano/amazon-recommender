@@ -1,0 +1,90 @@
+{
+  "snapshot_id": "dev_train_to_val",
+  "selection": {
+    "ranking": "Validation Rule B macro NDCG@10; ties -> lower rank -> predeclared order",
+    "rating": "Validation clipped RMSE (Explicit ALS only); ties -> lower rank -> predeclared order"
+  },
+  "global_seed": 42,
+  "fixed_settings": {
+    "maxIter": 10,
+    "seed": 42,
+    "nonnegative": false,
+    "numUserBlocks": 10,
+    "numItemBlocks": 10,
+    "blockSize": 4096,
+    "checkpointInterval": 10,
+    "coldStartStrategy": "nan",
+    "intermediateStorageLevel": "MEMORY_AND_DISK",
+    "finalStorageLevel": "MEMORY_AND_DISK"
+  },
+  "spark_settings": {
+    "spark.master": "local[8]",
+    "spark.driver.memory": "4g",
+    "spark.sql.session.timeZone": "UTC",
+    "spark.ui.enabled": "false",
+    "spark.sql.execution.arrow.pyspark.enabled": "true",
+    "spark.sql.execution.arrow.pyspark.fallback.enabled": "false",
+    "spark.sql.shuffle.partitions": "10",
+    "spark.default.parallelism": "10"
+  },
+  "explicit": {
+    "rank": [
+      32,
+      64
+    ],
+    "regParam": [
+      0.05,
+      0.2,
+      0.8
+    ],
+    "alpha": "inactive",
+    "count": 6
+  },
+  "implicit": {
+    "rank": [
+      32,
+      64
+    ],
+    "regParam": [
+      0.05,
+      0.2
+    ],
+    "alpha": [
+      10.0,
+      40.0
+    ],
+    "count": 8
+  },
+  "ordered_config_ids": [
+    "als_explicit_r32_reg0.05",
+    "als_explicit_r32_reg0.2",
+    "als_explicit_r32_reg0.8",
+    "als_explicit_r64_reg0.05",
+    "als_explicit_r64_reg0.2",
+    "als_explicit_r64_reg0.8",
+    "als_implicit_r32_reg0.05_a10",
+    "als_implicit_r32_reg0.05_a40",
+    "als_implicit_r32_reg0.2_a10",
+    "als_implicit_r32_reg0.2_a40",
+    "als_implicit_r64_reg0.05_a10",
+    "als_implicit_r64_reg0.05_a40",
+    "als_implicit_r64_reg0.2_a10",
+    "als_implicit_r64_reg0.2_a40"
+  ],
+  "pilot_config_ids": [
+    "als_explicit_r64_reg0.2",
+    "als_implicit_r64_reg0.2_a10"
+  ],
+  "total_configurations": 14,
+  "declaration_sha256": "a93c50d17f1664f518b9f0f14b9c54ba06348fb791f3fa1137e37bf9ffcde821",
+  "declared_at_utc": "2026-12-03T22:43:00Z",
+  "declared_before_any_real_data_training": true,
+  "git_head_at_declaration": "f8c6be8e3db830d078f6136c5ad8a2c7f7b299b6",
+  "rules": [
+    "Validation only (dev_train_to_val)",
+    "no grid expansion during M2a",
+    "pilot configurations count as grid members",
+    "failed configurations are kept in all tables",
+    "no Final/Test data"
+  ]
+}

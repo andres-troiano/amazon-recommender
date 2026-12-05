@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/electronics/m2a_1/results/provenance.json",
+  "private_original_path": "docs/local/m2a_1/results/provenance.json",
+  "original_sha256": "af04edae828e2d140b9e10f3b5404383fd6352b6237fbee7a83cd798d6a5716c",
+  "derivative_sha256": "41db3aa38e4acbe5b4f9e3d50667c2cb6f87a03cc09343493c0b520ca6e243f0",
+  "byte_identical_to_original": false,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths in string values (and keys if present). Scientific identifiers, metrics, and experiment IDs were not intentionally altered.",
+  "absolute_path_replacements": 16,
+  "note": "The private original under docs/local/ remains the byte-identical historical record. This public file is a sanitized derivative and must not be cited as having the original digest."
+}

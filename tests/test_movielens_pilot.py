@@ -208,9 +208,11 @@ def test_dataset_and_snapshot_isolation_blocks_electronics_writes(repo_root: Pat
     assert_training_snapshot(ML1M_DEV_SNAPSHOT_ID)
     with pytest.raises(ValueError, match="Development snapshot"):
         assert_dev_snapshot(ML1M_FINAL_SNAPSHOT_ID)
+    # Final-history training requires explicit opt-in for both Electronics and MovieLens.
     with pytest.raises(ValueError, match="Development snapshot"):
-        # Even allow_final=True is strictly reserved for Electronics M2b, NOT MovieLens Test!
-        assert_training_snapshot(ML1M_FINAL_SNAPSHOT_ID, allow_final=True)
+        assert_training_snapshot(ML1M_FINAL_SNAPSHOT_ID, allow_final=False)
+    # Approved protocol (commit 4f651e2): allow_final=True authorizes MovieLens final-history fitting.
+    assert_training_snapshot(ML1M_FINAL_SNAPSHOT_ID, allow_final=True)
 
     # Electronics namespace protection across ETL, snapshots, ALS, baselines, and ALS benchmark
     electronics_processed = repo_root / "data/processed/protocol_v1"

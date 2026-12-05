@@ -1,0 +1,11 @@
+{
+  "diagnostic_id": "DIAG_M2A1_20261204",
+  "total_elapsed_sec": 112.08,
+  "peak_rss_mib": 1350.7,
+  "timings_sec": {
+    "provenance": 0.423,
+    "experiment_a": 86.465,
+    "experiment_b": 0.936,
+    "experiment_c": 24.248
+  }
+}

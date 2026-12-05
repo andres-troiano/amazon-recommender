@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/electronics/m2b/evaluation_declaration.json",
+  "private_original_path": "docs/local/m2b/evaluation_declaration.json",
+  "original_sha256": "44c05294039b9807a3508cff1638602a33afdfea02985170d372bcd299957734",
+  "derivative_sha256": "98456460f14cb0c0fb26148822d47522d85d83bf0131a36f456c406944c72211",
+  "byte_identical_to_original": false,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths in string values (and keys if present). Scientific identifiers, metrics, and experiment IDs were not intentionally altered.",
+  "absolute_path_replacements": 36,
+  "note": "The private original under docs/local/ remains the byte-identical historical record. This public file is a sanitized derivative and must not be cited as having the original digest."
+}

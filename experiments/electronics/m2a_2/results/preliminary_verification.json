@@ -1,0 +1,226 @@
+{
+  "iteration_count": {
+    "declaration_file_fixed_settings_maxIter": 10,
+    "configs": {
+      "als_explicit_r32_reg0.05": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_explicit_r32_reg0.2": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_explicit_r32_reg0.8": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_explicit_r64_reg0.05": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_explicit_r64_reg0.2": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_explicit_r64_reg0.8": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_implicit_r32_reg0.05_a10": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_implicit_r32_reg0.05_a40": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_implicit_r32_reg0.2_a10": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_implicit_r32_reg0.2_a40": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_implicit_r64_reg0.05_a10": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_implicit_r64_reg0.05_a40": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_implicit_r64_reg0.2_a10": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      },
+      "als_implicit_r64_reg0.2_a40": {
+        "train_manifest.config.max_iter": 10,
+        "train_manifest.effective_spark_params.maxIter (read back from fitted model parent)": 10,
+        "train_manifest.fixed_settings.maxIter": 10,
+        "run_manifest.model_config.fixed_settings.maxIter": [
+          10
+        ],
+        "run_manifest.model_config.max_iter": [
+          10
+        ]
+      }
+    },
+    "distinct_values_across_all_manifests": [
+      10
+    ],
+    "m2a_1_code_and_results_mentioning_maxIter": []
+  },
+  "activity_bins": {
+    "history_users": 183414,
+    "stored_bins_equal_bins_from_hist_total_count": true,
+    "stored_vs_total_mismatches": 0,
+    "stored_vs_pos_mismatches_(hypothetical)": 63436,
+    "cohorts": {
+      "rule_b": {
+        "users": 49584,
+        "cohort_bins_equal_history_bins": true,
+        "cohort_bins_equal_bins_from_hist_total": true,
+        "mismatches_vs_total": 0,
+        "mismatches_vs_hist_pos_(hypothetical)": 13252,
+        "stored_counts": {
+          "1-2": 7805,
+          "3-4": 14517,
+          "5-9": 17102,
+          "10-19": 6914,
+          "20+": 3246
+        },
+        "counts_if_bins_were_hist_pos_(hypothetical)": {
+          "1-2": 13109,
+          "3-4": 14892,
+          "5-9": 13869,
+          "10-19": 5357,
+          "20+": 2357
+        }
+      },
+      "rule_a": {
+        "users": 51086,
+        "cohort_bins_equal_history_bins": true,
+        "cohort_bins_equal_bins_from_hist_total": true,
+        "mismatches_vs_total": 0,
+        "mismatches_vs_hist_pos_(hypothetical)": 13547,
+        "stored_counts": {
+          "1-2": 9012,
+          "3-4": 14761,
+          "5-9": 17151,
+          "10-19": 6916,
+          "20+": 3246
+        },
+        "counts_if_bins_were_hist_pos_(hypothetical)": {
+          "1-2": 14611,
+          "3-4": 14892,
+          "5-9": 13869,
+          "10-19": 5357,
+          "20+": 2357
+        }
+      }
+    },
+    "m2a1_code_paths": {
+      "diag_lib.permute_user_factors_within_bins": "bins = cohort.activity_bins, asserted equal to history.user_activity_bins[cohort users]",
+      "run_diagnostics.by_activity_segment / by_user_activity_segment": "u_bins_all = h.user_activity_bins (= total-count bins verified above)",
+      "run_diagnostics.user_norm_correlations": "uses h.user_hist_pos / h.user_hist_total as continuous variables (not bins)"
+    }
+  },
+  "verdict": {
+    "N_original": 10,
+    "all_manifests_agree_maxIter_10": true,
+    "m2a_1_maxIter_15_claim": "unsupported by any manifest or code; documentation error in the M2a.1 report",
+    "bins_are_total_count_bins": true
+  }
+}

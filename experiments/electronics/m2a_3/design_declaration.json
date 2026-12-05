@@ -1,0 +1,174 @@
+{
+  "milestone": "M2a.3",
+  "title": "Neighborhood-based collaborative filtering and temporal ItemKNN",
+  "benchmark_id": "M2A3_20261204T045505Z_42263ea1",
+  "declared_at_utc": "2026-12-04T04:55:05Z",
+  "snapshot": "data/processed/protocol_v1/snapshots/dev_train_to_val/ (Validation only; Final/Test never loaded)",
+  "mapping_version": "c5075cc3875f7cbdc7bee731ef97a430ff6100eaf34fc7bcfeb3f59866b751b2",
+  "cutoff_unix": 1388534400,
+  "provenance_at_declaration": {
+    "git_head": "f368b6038a3d0d685edd2274e256aa8ad955e0e7",
+    "git_status_porcelain": "M pyproject.toml\n M uv.lock\n?? src/evaluation/itemknn_benchmark.py\n?? src/models/itemknn.py\n?? tests/test_itemknn.py",
+    "software": {
+      "python": "3.11.14",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "pyarrow": "21.0.0",
+      "mlflow": "3.4.0",
+      "platform": "Darwin arm64",
+      "scipy": "1.17.1"
+    },
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "references_full_precision_rule_b_ndcg_at_10": {
+    "random": 7.57352374906547e-05,
+    "historical_popularity": 0.014682804476546692,
+    "recent_popularity": 0.02381491279105739,
+    "preferred_implicit_als": 0.012813747024732838
+  },
+  "seeds": {
+    "global": 42,
+    "shuffled_history": 42,
+    "bootstrap": 20261206
+  },
+  "model": {
+    "feedback": "binary positives, rating >= 4, history only; X = sparse binary user x item matrix, snapshot-aligned indices",
+    "cooccurrence": "C = X.T @ X, exact int64 counts",
+    "similarity": "s(i,j) = C_ij / sqrt(C_ii * C_jj) * C_ij / (C_ij + gamma); off-diagonal pairs with C_ij > 0 only",
+    "neighbors": "top-L per source item by (similarity desc, canonical item idx asc); truncated graph is not symmetric",
+    "orientation": "row = source item j (user's historical positive), column = neighbour i (candidate)",
+    "score": "score(u,i) = sum_{j in positive_history(u)} w(u,j) * s(j -> i); w == 1 for conventional ItemKNN",
+    "candidates": "unseen items (all-rating seen mask) with strictly positive collaborative score, ranked by (score desc, item idx asc)",
+    "fallback": "Historical Popularity over eligible, not yet recommended items; users without positive history use Historical Popularity for all slots; pad only if fewer than K eligible items",
+    "slot_sources": {
+      "0": "collaborative",
+      "1": "fallback: no positive history",
+      "2": "fallback: fewer than K positive-score candidates",
+      "-1": "padding"
+    },
+    "recommendation_depth": "Rule A Top-20 generated once; Rule B derived with select_cohort; cold users evaluated by reusing the Historical Popularity reference after verifying equivalence",
+    "evaluation_contract": "unchanged: full historical catalog, all-rating seen mask, common relevance sets, Rule B primary, Rule A secondary"
+  },
+  "stage_a": {
+    "count": 4,
+    "configurations": [
+      {
+        "run": 1,
+        "config_id": "itemknn_L50_g0",
+        "max_neighbors": 50,
+        "shrinkage": 0.0,
+        "half_life_days": null
+      },
+      {
+        "run": 2,
+        "config_id": "itemknn_L50_g10",
+        "max_neighbors": 50,
+        "shrinkage": 10.0,
+        "half_life_days": null
+      },
+      {
+        "run": 3,
+        "config_id": "itemknn_L200_g0",
+        "max_neighbors": 200,
+        "shrinkage": 0.0,
+        "half_life_days": null
+      },
+      {
+        "run": 4,
+        "config_id": "itemknn_L200_g10",
+        "max_neighbors": 200,
+        "shrinkage": 10.0,
+        "half_life_days": null
+      }
+    ],
+    "graph_reuse": "one Xt X product; one top-200 graph per shrinkage value; top-50 graph derived by truncation (prefix of the ranked rows)"
+  },
+  "stage_a_selection": {
+    "metric": "full-precision Validation Rule B NDCG@10",
+    "tie_rule": "exact tie -> lower neighbour count -> declared order (runs 1..4)",
+    "anchor": "winner frozen in stage_b_anchor.json before any Stage B run; never redefined"
+  },
+  "stage_b": {
+    "count": 2,
+    "configurations": [
+      {
+        "run": 5,
+        "half_life_days": 90.0,
+        "weight": "w(u,j) = 2 ** (-(cutoff - t_uj) / half_life), age and half-life in days"
+      },
+      {
+        "run": 6,
+        "half_life_days": 365.0,
+        "weight": "w(u,j) = 2 ** (-(cutoff - t_uj) / half_life), age and half-life in days"
+      }
+    ],
+    "rule": "same exact similarity graph as the Stage A anchor (sha256 verified); only the aggregation of the user's history changes",
+    "cutoff": "history cutoff of the snapshot (2014-01-01T00:00:00Z); timestamps strictly earlier",
+    "not_done": "no temporal weighting inside co-occurrences, no other half-lives or decay functions, no evaluation-period interactions"
+  },
+  "hard_cap": {
+    "conventional": 4,
+    "temporal": 2,
+    "total_configurations": 6,
+    "shuffled_history_diagnostics": 1
+  },
+  "personalization_diagnostic": {
+    "model": "best ItemKNN configuration over all six (max Rule B NDCG@10, same tie rule)",
+    "seed": 42,
+    "operation": "complete positive histories (items and, if temporal, timestamps) permuted among Rule B users within total-activity bins; per-bin deterministic derangement (SeedSequence(42).spawn per bin), zero fixed points",
+    "kept_fixed": [
+      "recipient identity",
+      "recipient all-rating seen mask",
+      "item similarity graph",
+      "candidate universe",
+      "evaluation targets",
+      "fallback policy"
+    ],
+    "interpretation": "diagnostic of user-history alignment, not a formal permutation test"
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261206,
+    "unit": "Rule B users (paired per-user NDCG@10), percentile 95% interval",
+    "predeclared_comparisons": [
+      "best ItemKNN vs Recent Popularity",
+      "best ItemKNN vs preferred Implicit ALS",
+      "best ItemKNN vs shuffled-history control"
+    ],
+    "supplementary_exploratory": [
+      "each temporal variant vs its exact conventional anchor"
+    ],
+    "status": "exploratory, post-selection Validation comparisons; not confirmatory Test evidence"
+  },
+  "supplementary_analyses_of_existing_outputs": {
+    "note": "no extra model is trained; computed for the best configuration only; used for the M2a.4 recommendation",
+    "complementarity_k10": "per-user hit overlap of best ItemKNN vs Recent Popularity and vs preferred ALS (Rule B, K=10): union recall, users won/lost",
+    "collaborative_retrieval_depth": "target recall of the first N collaborative-only candidates (N in 10, 20, 50, 100, 200; no fallback) vs the first N Recent / Historical Popularity items, over unseen items"
+  },
+  "diagnostics": [
+    "P/R/NDCG@5/10/20, Catalog Coverage@10, activity segments (total historical count), head/mid-tail/tail target recall and slot share, cohort support",
+    "products with >= 1 retained neighbour, neighbour-count distribution, co-occurrence support distribution, graph sparsity and memory",
+    "positive-score unseen candidates per user before fallback; fraction without candidates; fraction with fewer than K",
+    "collaborative / fallback slots at K=5,10,20; share of retrieved targets from collaborative vs fallback slots",
+    "candidate-generation target recall (complete relevance sets), users with >= 1 relevant candidate, by activity segment and item tier"
+  ],
+  "size_estimate_before_computation": {
+    "nnz_upper_bound": 12830135,
+    "off_diagonal_upper_bound": 12769300,
+    "items_with_positives": 60835,
+    "max_user_positive_count": 363,
+    "dense_item_item_cells": 3744828025,
+    "dense_item_item_bytes_float64": 29958624200,
+    "estimated_peak_bytes": 923769720,
+    "bytes_per_upper_bound_entry": 72,
+    "memory_budget_bytes": 4294967296,
+    "decision": "full sparse product is feasible within budget; no blockwise multiplication or pruning of C is used"
+  },
+  "constraints": [
+    "exactly 4 conventional + 2 temporal configurations; one shuffled-history diagnostic",
+    "Validation only; no Final/Test access or scoring",
+    "no further ALS tuning; no other similarity families; no other L / gamma / half-life values or decay functions",
+    "no hybrid reranking, BPR, residual ALS or neural models; no dataset changes; no serving refactor; no automatic commits"
+  ],
+  "declaration_sha256": "56ad2b4a914dc1e4e229dc9ccdd4518be38e0d859a1ca69bad0a8d9326924a09"
+}

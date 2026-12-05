@@ -1,0 +1,54 @@
+{
+  "declaration_sha256": "56ad2b4a914dc1e4e229dc9ccdd4518be38e0d859a1ca69bad0a8d9326924a09",
+  "benchmark_id": "M2A3_20261204T045505Z_42263ea1",
+  "status": "anchor_selected",
+  "anchor_run": 4,
+  "anchor_config_id": "itemknn_L200_g10",
+  "anchor_max_neighbors": 200,
+  "anchor_shrinkage": 10.0,
+  "anchor_ndcg_at_10_rule_b": 0.010309665376761661,
+  "exact_ties_with_runs": [],
+  "graph_artifact_dir": "artifacts/protocol_v1/itemknn/dev_train_to_val/M2A3_20261204T045505Z_42263ea1/itemknn_L200_g10",
+  "graph_file_sha256": "e87c5c27cab19107b8c21e4d09b748218302fe4207d73d6aff23a1b5b881f8f7",
+  "graph_fingerprint": "6192001c2603741e8ed358b6b7d27be5944f704c088a9d9d0f646f29cfe6f2e4",
+  "stage_a_table": [
+    {
+      "run": 1,
+      "config_id": "itemknn_L50_g0",
+      "status": "ok",
+      "ndcg_at_10_rule_b": 0.0033402640372821226,
+      "max_neighbors": 50,
+      "shrinkage": 0.0
+    },
+    {
+      "run": 2,
+      "config_id": "itemknn_L50_g10",
+      "status": "ok",
+      "ndcg_at_10_rule_b": 0.010094923996864806,
+      "max_neighbors": 50,
+      "shrinkage": 10.0
+    },
+    {
+      "run": 3,
+      "config_id": "itemknn_L200_g0",
+      "status": "ok",
+      "ndcg_at_10_rule_b": 0.00348246425543394,
+      "max_neighbors": 200,
+      "shrinkage": 0.0
+    },
+    {
+      "run": 4,
+      "config_id": "itemknn_L200_g10",
+      "status": "ok",
+      "ndcg_at_10_rule_b": 0.010309665376761661,
+      "max_neighbors": 200,
+      "shrinkage": 10.0
+    }
+  ],
+  "temporal_config_ids": [
+    "itemknn_L200_g10_hl90",
+    "itemknn_L200_g10_hl365"
+  ],
+  "frozen_at_utc": "2026-12-04T04:57:45Z",
+  "note": "anchor fixed here; not to be redefined after observing Stage B"
+}

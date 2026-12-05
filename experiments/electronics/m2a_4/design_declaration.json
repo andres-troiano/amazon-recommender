@@ -1,0 +1,225 @@
+{
+  "milestone": "M2a.4",
+  "title": "Multi-source candidate generation and hybrid ranking",
+  "benchmark_id": "M2A4_20261204T052448Z_ae9495b2",
+  "declared_at_utc": "2026-12-04T05:24:48Z",
+  "snapshot": "data/processed/protocol_v1/snapshots/dev_train_to_val/ (Validation only; Final/Test never loaded)",
+  "mapping_version": "c5075cc3875f7cbdc7bee731ef97a430ff6100eaf34fc7bcfeb3f59866b751b2",
+  "dataset_fingerprint_sha256": "af3e7686df7ba4d1ea617197cc5e236c761367e86626c7d9246ac2fc79e36358",
+  "snapshot_manifest_sha256": "e275eb8663bd47399d6ce115e96b059a62d27a1aae8c9e10ed8e068329f1880d",
+  "snapshot_counts": {
+    "num_users": 183414,
+    "num_items": 61195,
+    "history_rows": 1348000,
+    "cutoff_unix": 1388534400,
+    "users_without_positive_history": 3296
+  },
+  "provenance_at_declaration": {
+    "git_head": "239dc2ccfa82a0d96c387a67cff21071cb5c2b5b",
+    "git_head_subject": "feat: add sparse ItemKNN with temporal weighting",
+    "git_status_porcelain": "?? src/evaluation/hybrid_benchmark.py\n?? src/models/hybrid.py\n?? tests/test_hybrid.py",
+    "git_dirty": true,
+    "m2a3_checkpoint": {
+      "commit_contains_m2a3_code": true,
+      "files": {
+        "src/models/itemknn.py": {
+          "recorded_sha256": "b7c4382bd3b36f6301e03b453c45f95b5c3a7bde7b9c4357c9cfcd3304682c0e",
+          "current_sha256": "b7c4382bd3b36f6301e03b453c45f95b5c3a7bde7b9c4357c9cfcd3304682c0e",
+          "committed_in_head": true,
+          "unmodified_vs_head": true,
+          "matches_recorded": true
+        },
+        "src/evaluation/itemknn_benchmark.py": {
+          "recorded_sha256": "561b46e13b20a3b6c04e2fc420981a33e78edcf3c8b5e5176e7481ebb8f7ec29",
+          "current_sha256": "561b46e13b20a3b6c04e2fc420981a33e78edcf3c8b5e5176e7481ebb8f7ec29",
+          "committed_in_head": true,
+          "unmodified_vs_head": true,
+          "matches_recorded": true
+        },
+        "tests/test_itemknn.py": {
+          "recorded_sha256": "c0d94e4f3218c67bcb30eb5299d10baa7ea1366c15ce06495927c78065dfe7d9",
+          "current_sha256": "c0d94e4f3218c67bcb30eb5299d10baa7ea1366c15ce06495927c78065dfe7d9",
+          "committed_in_head": true,
+          "unmodified_vs_head": true,
+          "matches_recorded": true
+        }
+      }
+    },
+    "new_model_code_sha256": {
+      "src/models/hybrid.py": "1cb99ae55690c9f009d970efe7d909bb7c1263b9511a9f93a80dfdf82c8edd26",
+      "src/evaluation/hybrid_benchmark.py": "ff35b8e0e95973175fa0ce03d5616e81426d818c95beb1d58cffbdf7dd552cde",
+      "tests/test_hybrid.py": "c7c9f0b5fcd27b354b25d7d001a505ac622478f251a3a7361339f404d494e60f"
+    },
+    "driver_scripts_sha256_at_declaration": {
+      "m2a4_lib.py": "d5f9232c68b9efc4139c877d57e4e93b3257bcbdd748d62cda40a5d65311f867",
+      "make_declaration.py": "6177f62b2b4a351feb8eec0c735e01201a39a60f23064c088f9f99c11f6d1012",
+      "fingerprint_originals.py": "23ffaa3a0cb684d1923ea664072bf6a7171ac9565dc2d4acdbacbe24bd7a9fc3"
+    },
+    "software": {
+      "python": "3.11.14",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "pyarrow": "21.0.0",
+      "mlflow": "3.4.0",
+      "platform": "Darwin arm64"
+    },
+    "platform": "macOS-27.2.1-arm64-arm-64bit"
+  },
+  "references_full_precision_rule_b_ndcg_at_10": {
+    "random": 7.57352374906547e-05,
+    "historical_popularity": 0.014682804476546692,
+    "recent_popularity": 0.02381491279105739,
+    "preferred_implicit_als": 0.012813747024732838
+  },
+  "frozen_components": {
+    "als": {
+      "config_id": "als_implicit_r64_reg0.05_a40",
+      "benchmark_id": "M2A_20261203T224805Z_6b8e6b22",
+      "maxIter": 10,
+      "seed": 42,
+      "factors_sha256": "e9d400498c4c438503fd2f6965f238d42eb79d066f8e34fb7bc1d8cbb9fc66e4",
+      "retraining": "none"
+    },
+    "itemknn": {
+      "config_id": "itemknn_L200_g10_hl365",
+      "graph_config_id": "itemknn_L200_g10",
+      "benchmark_id": "M2A3_20261204T045505Z_42263ea1",
+      "run_id": "20261204T045842Z_48ec1b4d",
+      "L": 200,
+      "gamma": 10.0,
+      "half_life_days": 365.0,
+      "graph_sha256": "e87c5c27cab19107b8c21e4d09b748218302fe4207d73d6aff23a1b5b881f8f7",
+      "graph_fingerprint": "6192001c2603741e8ed358b6b7d27be5944f704c088a9d9d0f646f29cfe6f2e4",
+      "retraining": "none"
+    },
+    "recent_popularity": "frozen history.recent_pop_order = (-recent_90d_pos_count, -hist_pos_count, canonical item idx), verified by verify_frozen_popularity",
+    "historical_popularity": "frozen history.hist_pop_order"
+  },
+  "candidate_generation": {
+    "depth": 200,
+    "A_recent": "first 200 eligible unseen items of the frozen Recent Popularity order",
+    "B_als": "first 200 eligible factor-backed unseen items by exact ALS dot product (float32 batched, tie -> canonical item index)",
+    "C_itemknn": "first 200 eligible unseen items with strictly positive Temporal ItemKNN score (tie -> canonical item index)",
+    "no_source_fallback": "B and C are native lists only; a short list stays short (no popularity fill)",
+    "union": "deduplicated union (<= 600 items), stored per user in canonical item order, with source-membership bits",
+    "seen_mask": "actual all-rating seen-item mask of the recipient throughout",
+    "reuse": "pools and normalised signals are computed once and reused for every beta and for the control; no dense user-item matrix"
+  },
+  "common_scoring": {
+    "signals": "frozen Recent Popularity order; actual ALS dot product; actual Temporal ItemKNN score (including candidates a model did not retrieve)",
+    "rank_normalisation": "q = (M - r + 1) / M, one-based descending rank r, M = complete union size for all three signals",
+    "recent": "exact frozen order restricted to the pool (strict total order)",
+    "als": "factor-backed pool items ranked by descending dot product, average rank for exact ties, finite negative scores legitimate, factorless items q = 0",
+    "itemknn": "pool items with strictly positive score ranked descending, average rank for exact ties, items without positive support q = 0",
+    "exactness": "every q is a multiple of 1/(2M); pools store q2 = 2*M*q (integers) and the hybrid is ordered by the exact integer 2*(1000-t)*q2_recent + t*(q2_als+q2_knn), beta = t/1000",
+    "final_tie_break": "canonical item index"
+  },
+  "hybrid_configurations": {
+    "formula": "hybrid = (1 - beta) * q_recent + beta * q_cf ; q_cf = 0.5 * q_als + 0.5 * q_itemknn (fixed equal collaborative weights)",
+    "betas": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "count": 3,
+    "control": {
+      "beta": 0.0,
+      "role": "correctness control, not a candidate model; must equal Recent Popularity on Rule B exactly"
+    },
+    "not_tuned": [
+      "ALS vs ItemKNN weights",
+      "candidate depths",
+      "rank transformation",
+      "popularity window"
+    ],
+    "selection": "full-precision Rule B NDCG@10; exact ties -> lower beta -> declared order; if no hybrid beats Recent Popularity, Recent Popularity stays the provisional preferred ranker"
+  },
+  "fallback": {
+    "no_positive_history": "Historical Popularity (Rule A only; Rule B has none)",
+    "corrupted_artifacts": "positive-history users must have an ALS factor and an ItemKNN history, others must have neither; any inconsistency raises ModelValidationError",
+    "pool_shortfall": "Historical Popularity fill over eligible not-yet-listed items, reported separately; padding only if fewer than K eligible items exist",
+    "recommendation_depth": "Rule A Top-20 generated once; Rule B derived with select_cohort; cold users evaluated separately and checked against the stored Historical Popularity result"
+  },
+  "evaluation": {
+    "cohorts": "Rule B primary (49,584 users), Rule A secondary, cold users separate; full historical catalog; common relevance sets; relevant items outside the pool stay in all denominators",
+    "metrics": "P/R/NDCG@5/10/20, Catalog Coverage@10, activity segments, head/mid-tail/tail target recall and slot share, fallback diagnostics",
+    "candidate_generation": [
+      "candidates per source",
+      "union size distribution",
+      "pairwise overlap",
+      "target-level micro recall per source and union (macro user recall reported separately)",
+      "fraction of users with >= 1 relevant candidate",
+      "unique relevant targets per source",
+      "activity and item-tier splits",
+      "size-matched Recent Popularity pool (diagnostic only)",
+      "oracle NDCG@10 within the union with full-relevance IDCG"
+    ],
+    "final_lists": [
+      "source membership and overlap in the top-10",
+      "relevance by exact membership pattern (no unique attribution of shared candidates)",
+      "hits gained / lost versus Recent Popularity by tier"
+    ],
+    "comparisons": [
+      "Recent Popularity",
+      "Historical Popularity",
+      "preferred Implicit ALS",
+      "preferred Temporal ItemKNN (stored runs, full precision)"
+    ]
+  },
+  "personalization_ablation": {
+    "target": "provisionally selected hybrid; exactly one joint permutation, seed 42, Rule B users",
+    "operation": "same within-total-activity-bin derangement (SeedSequence(42).spawn per bin) for both components: recipient receives the donor's ALS factor AND the donor's positive ItemKNN history (items and timestamps)",
+    "fixed": [
+      "recipient identity",
+      "recipient all-rating seen mask",
+      "Recent Popularity order",
+      "item factors",
+      "ItemKNN graph",
+      "candidate budget",
+      "relevance targets",
+      "beta and normalisation rules"
+    ],
+    "regenerated": [
+      "ALS candidate list",
+      "ItemKNN candidate list",
+      "union",
+      "all collaborative scores and ranks"
+    ]
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261207,
+    "unit": "Rule B users (paired per-user NDCG@10), percentile 95%",
+    "predeclared": [
+      "best hybrid vs Recent Popularity",
+      "best hybrid vs shuffled hybrid"
+    ],
+    "supplementary_exploratory": [
+      "each of the three hybrids vs Recent Popularity (context for question 2)"
+    ],
+    "status": "exploratory, post-selection Validation intervals; not confirmatory"
+  },
+  "measurements": [
+    "candidate-generation time by source",
+    "union and feature time",
+    "hybrid reranking time",
+    "evaluation time",
+    "approximate peak RSS",
+    "model artifact sizes",
+    "offline single-user path timing (batch size 1; not an online serving latency)"
+  ],
+  "real_data_verification": {
+    "independent_implementation": "naive per-user Python with exact Fractions and float64 dot products",
+    "sampled_users_original": 300,
+    "sampled_users_shuffled": 200,
+    "seed": 42,
+    "accept_difference_only_if": "the user has a floating-point near-tie in the float32 ALS or float64 sparse ItemKNN scores"
+  },
+  "hard_constraints": [
+    "exactly three hybrid configurations plus the beta-zero control; exactly one joint permutation diagnostic",
+    "no retraining or tuning of ALS or ItemKNN; no supervised learning-to-rank; no BPR / residual ALS; no new splits or feedback representations",
+    "Validation only (dev_train_to_val); no Final/Test access or scoring; no dataset change; no serving refactor; no automatic commit",
+    "no inner holdout; Validation remains the model-selection population"
+  ],
+  "declaration_sha256": "0779aa4de028c8c035df26719dc504a84b26a8b4fc1ae90e1ca8a2f3a4e423c4"
+}

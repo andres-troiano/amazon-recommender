@@ -55,5 +55,18 @@ data/processed/**
 # Model / experiment artifacts
 artifacts/**
 
+# Public experiment trees (future): ignore regenerable / user-level / runtime
+# outputs only. Do NOT broadly ignore results/, *.json, *.csv, *.png, or
+# declarations/ — aggregate scientific evidence must remain trackable.
+# Content-based exclusions (e.g. preference cohort JSON with user indices)
+# are enforced at migration copy time, not by extension alone.
+experiments/**/__pycache__/
+experiments/**/snapshots/
+experiments/**/intermediate/
+experiments/**/logs/
+experiments/**/runtime/
+experiments/**/*.npz
+experiments/**/*.parquet
+
 # Legacy planning notes
 stage*.md

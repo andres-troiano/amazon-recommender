@@ -1,0 +1,769 @@
+{
+  "milestone": "M2b",
+  "title": "Model freezing, final-history refit and held-out Test evaluation of the Amazon Electronics benchmark",
+  "benchmark_id": "M2B_20261204T061340Z_f00e2aba",
+  "declared_at_utc": "2026-12-04T06:13:40Z",
+  "discipline": [
+    "Modelling on this dataset is closed: no tuning, no new model family, no BPR / residual ALS / learning-to-rank, no additional hybrid, no changes to feedback or relevance definitions.",
+    "The Test evaluation measures the frozen set; it is not used to select, tune or improve anything. If a previously inferior model beats Recent Popularity on Test it is reported transparently and the frozen selection is NOT changed.",
+    "Preferred models were selected on Validation before this declaration: ranking = Recent Popularity, rating = Regularized User + Item Bias (lambda=5)."
+  ],
+  "dataset_fingerprint_sha256": "af3e7686df7ba4d1ea617197cc5e236c761367e86626c7d9246ac2fc79e36358",
+  "mapping_version": "84f8ecef49741a864bac49092a680eea8a8052dfa024812a9a8543e62ccbb56d",
+  "final_snapshot": {
+    "path": "data/processed/protocol_v1/snapshots/final_trainval_to_test/",
+    "snapshot_id": "final_trainval_to_test",
+    "mapping_version": "84f8ecef49741a864bac49092a680eea8a8052dfa024812a9a8543e62ccbb56d",
+    "history_observed": {
+      "num_interactions": 1521110,
+      "num_users": 188872,
+      "num_items": 62396,
+      "cutoff_unix": 1396310400,
+      "cutoff_utc": "2014-04-01T00:00:00Z",
+      "mapping_version": "84f8ecef49741a864bac49092a680eea8a8052dfa024812a9a8543e62ccbb56d",
+      "num_positive_interactions": 1218866
+    },
+    "history_expected": {
+      "num_interactions": 1521110,
+      "num_users": 188872,
+      "num_items": 62396,
+      "cutoff_unix": 1396310400,
+      "cutoff_utc": "2014-04-01T00:00:00Z",
+      "mapping_version": "84f8ecef49741a864bac49092a680eea8a8052dfa024812a9a8543e62ccbb56d",
+      "num_positive_interactions": 1218866
+    },
+    "history_manifest_sha256": "b56d58b1dbcf0827f0975087ecfd2726b0eb18da3e4b7d1d204ded5db8a76ec1",
+    "users_with_zero_positives": 1959,
+    "recent_positives_in_window": 141942,
+    "recent_window": [
+      "2014-01-01T00:00:00Z",
+      "2014-04-01T00:00:00Z"
+    ],
+    "evaluation_component": "not opened at declaration time (stat only); first read in Stage C after the artifacts are frozen"
+  },
+  "development_snapshot_for_reference": {
+    "snapshot_id": "dev_train_to_val",
+    "mapping_version": "c5075cc3875f7cbdc7bee731ef97a430ff6100eaf34fc7bcfeb3f59866b751b2",
+    "used_in_M2b": "never read by Stage B or C (guard); only the stored Validation runs are referenced by the analysis"
+  },
+  "provenance_at_declaration": {
+    "git_head": "a58f39bf83c8cdb323dde1ed6a8c267dd8cd2bee",
+    "git_head_subject": "feat: add multi-source candidate generation and hybrid reranking",
+    "git_status_porcelain": " M src/models/als_protocol.py\n M tests/test_als_protocol.py",
+    "git_dirty": true,
+    "git_dirty_explained_by": "only the declared shared-code change (opt-in Final-history training in src/models/als_protocol.py) and its focused tests",
+    "code_state": {
+      "src_sha256": {
+        "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/eda/__init__.py": "382bede8f8de403b1088eec930d51155efb4b4d039c6235f3a25bf6a8d007421",
+        "src/eda/activity.py": "ae8c9651c63411e32ad361f97b689c913cb2ed381aa3dda9e77a41a9e1373b43",
+        "src/eda/overview.py": "3b188d8d017b6f2f6f4a03cbdbb0444571435df79278e67560e15a6c43f1fffc",
+        "src/eda/plotting.py": "b531cb70bfa6b303d6212d278c733f4503d4e74fa8dd8950235de4964b73489e",
+        "src/eda/ratings.py": "c6992a30d8cb02b906b5fb5b93fcf67f49f2c2123f685850fbb6c7bd75b87010",
+        "src/etl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/etl/feature_engineering.py": "9c636090f8081af9e8c4f94b7ec8b4a42a782baf6bb087ea74a3f1417102c855",
+        "src/etl/protocol_data.py": "293fc288bc8e94553c7efa1645df1c6a5ddb87f560513207e73f34fc7c75cd2a",
+        "src/etl/spark_preprocess.py": "72c67bc9c1286f4fae143385b3db9e4498f1258a8446dbcd8c325583210f5821",
+        "src/evaluation/__init__.py": "f9982ffe5578bffaa64aebe335db23eb6bf90f8eb3a2f014435084ca6474f02c",
+        "src/evaluation/als_benchmark.py": "9c261d29c2fe78b61ff3bf5dbb54a76e6a814b838ec39ce734b068f4e781a32e",
+        "src/evaluation/baseline_benchmark.py": "597d35f47ec9a43123eb86065ee0bbb5e676977d872faaeccca2ce41a1939a77",
+        "src/evaluation/baselines.py": "5f2480383fb5fda6365f08219ed187fbc08288404353c8a31f8ec7b34386fdef",
+        "src/evaluation/hybrid_benchmark.py": "ff35b8e0e95973175fa0ce03d5616e81426d818c95beb1d58cffbdf7dd552cde",
+        "src/evaluation/itemknn_benchmark.py": "561b46e13b20a3b6c04e2fc420981a33e78edcf3c8b5e5176e7481ebb8f7ec29",
+        "src/evaluation/metrics.py": "f2c8e9f1c498af4d7868db1f1b792cd08f154b227af35e2239789d7548b8d3a9",
+        "src/evaluation/reporting.py": "45fa863a50d6e4b19732c6fbf9a8ed3057b9a37b5c3642ee34ea610d9333e1d7",
+        "src/evaluation/scoring.py": "94acc02a31f2cb875d3a3944d35ff1f5c96d98ad679d3513b56020b884beb485",
+        "src/evaluation/snapshots.py": "9f85a4568f898ff7d6e98bdd285614ac504856ef08d29e2f1b82a2cd4a18e96c",
+        "src/models/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/models/als.py": "9d150e1fede45755cd52dd996e9a9d205aa658ff89f6c504f36cf2a24b96fddc",
+        "src/models/als_protocol.py": "2b63131544a99e7d603daa1a46a8f5294c0e6e4a1e9e5f684782d03e8b658b9c",
+        "src/models/hybrid.py": "1cb99ae55690c9f009d970efe7d909bb7c1263b9511a9f93a80dfdf82c8edd26",
+        "src/models/itemknn.py": "b7c4382bd3b36f6301e03b453c45f95b5c3a7bde7b9c4357c9cfcd3304682c0e",
+        "src/models/metrics.py": "4c188632c06ccd3ab6fbe305c5833697995893691f62202196769a69d468e33c",
+        "src/models/utils.py": "e6d0793eec0b126ce4b3338d90acf2b7c714cff1e05e90cff09bcb6daac32ca6",
+        "src/pipeline.py": "35907f77f12aec298406056ff987c04d2637dfe5804a7f99c676446202229716",
+        "src/serving/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/serving/api.py": "8030789dae4fede0bd3c097d3938c37abec7b5814a3edbc515b2b6668649ea0a",
+        "src/serving/cold_start.py": "7b69ea9995f33fb6934d092c10a9395b2011982ff2c3c62f45716b10d7dbef8d",
+        "src/serving/recommender.py": "62467db2826dd3a8de9853b3fa1342328c5ea5a46e769f193ac675e16e99afe3",
+        "src/utils/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "src/utils/config.py": "4238d5d9c75a7f18b4fb0e8d355dcdb6a020ccc3756846531391107e07d41a91",
+        "src/utils/data.py": "cc244e656e9406af0a5feeecb9f1542b90b251e34961cb22ddf3e254976409c1",
+        "src/utils/logging.py": "6be77cccc9968b295b885141dcb55dc847f19061d163da5c6175917d8c2b603e"
+      },
+      "m2b_scripts_sha256": {
+        "m2b_lib.py": "e2e9dbafa43c3a9f78b22d4550593c28d4abb7c27d1076930b69b1a48a0813bd",
+        "fit_final_als.py": "813aea3e2c654a47b1fc5daa4cd23281771b690eb1e45e54b8e9993fb656cd00",
+        "fit_final_host.py": "41b65a2764b47bdaddf1cd8a49f52d4c05023945decacd953250a3d9cb70ddd8",
+        "run_m2b.py": "15e05ddab23e7bae4decc443a140adc06bbbc3d316ac9de4db9ca38371608a52"
+      },
+      "enforced_scripts": [
+        "m2b_lib.py",
+        "fit_final_als.py",
+        "fit_final_host.py",
+        "run_m2b.py"
+      ],
+      "shared_code_change": {
+        "files": [
+          "src/models/als_protocol.py",
+          "tests/test_als_protocol.py"
+        ],
+        "patch": "docs/local/m2b/results/code_state/shared_code_change.patch",
+        "patch_sha256": "d02b79323f67ea8f05b1abc50cda80d5f57cc57d5aa871c0a981e3a838b7265a",
+        "description": "opt-in `allow_final` (default False) in src/models/als_protocol.py so the existing trainer can fit the frozen configurations on the Final history; default behaviour and error message unchanged; focused tests added",
+        "head_version_sha256": {
+          "src/models/als_protocol.py": "ee6e5b1300251951b9a73badabad3a94bfc60ff5bd1e3bce8ca76d04c2d6fe46",
+          "tests/test_als_protocol.py": "3dcac5d98177939be9ff33a084798b1eaed554c8287ff8839631db4fc4321335"
+        },
+        "working_version_sha256": {
+          "src/models/als_protocol.py": "2b63131544a99e7d603daa1a46a8f5294c0e6e4a1e9e5f684782d03e8b658b9c",
+          "tests/test_als_protocol.py": "0b14e308fb0405531263b5c875e0770ab5d3f075678dc7b3e07616775da6d641"
+        },
+        "verification": "tests/test_als_protocol.py: 20 passed 6 skipped on host; full host 155 passed 22 skipped; full Docker 177 passed"
+      },
+      "code_state_sha256_file": "docs/local/m2b/results/code_state/code_state_sha256.txt",
+      "m2a_recorded_vs_current_informational": {
+        "src/models/als_protocol.py": {
+          "recorded_at_m2a": "1c7d72fb1f4c8417a2f562e1535be95bc10350c95a41c0d6868c3b03c8cc0fb8",
+          "current": "2b63131544a99e7d603daa1a46a8f5294c0e6e4a1e9e5f684782d03e8b658b9c"
+        },
+        "src/evaluation/als_benchmark.py": {
+          "recorded_at_m2a": "9c261d29c2fe78b61ff3bf5dbb54a76e6a814b838ec39ce734b068f4e781a32e",
+          "current": "9c261d29c2fe78b61ff3bf5dbb54a76e6a814b838ec39ce734b068f4e781a32e"
+        },
+        "tests/test_als_protocol.py": {
+          "recorded_at_m2a": "4c054c368535e94e79467a112032c9f6220b4fdba56c0af4406c4e9d03dc6306",
+          "current": "0b14e308fb0405531263b5c875e0770ab5d3f075678dc7b3e07616775da6d641"
+        },
+        "src/pipeline.py": {
+          "recorded_at_m2a": "35907f77f12aec298406056ff987c04d2637dfe5804a7f99c676446202229716",
+          "current": "35907f77f12aec298406056ff987c04d2637dfe5804a7f99c676446202229716"
+        }
+      },
+      "note": "the M2a record of als_protocol.py predates the M2a.2 `configs` extension that is already committed at HEAD"
+    },
+    "m2a4_checkpoint": {
+      "declaration_file_sha256": "6401dba965d3c78f22feaa9b1e2b36b84ace190b8a1c6109ddde8dc2f0f3d6c9",
+      "declaration_embedded_sha256": "0779aa4de028c8c035df26719dc504a84b26a8b4fc1ae90e1ca8a2f3a4e423c4",
+      "declaration_embedded_hash_recomputes": true,
+      "expected_declaration_sha256": "0779aa4de028c8c035df26719dc504a84b26a8b4fc1ae90e1ca8a2f3a4e423c4",
+      "benchmark_id": "M2A4_20261204T052448Z_ae9495b2",
+      "summary_benchmark_id": "M2A4_20261204T052448Z_ae9495b2",
+      "summary_declaration_sha256": "0779aa4de028c8c035df26719dc504a84b26a8b4fc1ae90e1ca8a2f3a4e423c4",
+      "driver_sha256_recorded_in_summary": "77b79624af613456dee341f34e5847b1cf5e828ad214da00957257c2edf41d11",
+      "driver_sha256_current": "77b79624af613456dee341f34e5847b1cf5e828ad214da00957257c2edf41d11",
+      "files": {
+        "src/models/hybrid.py": {
+          "recorded": "1cb99ae55690c9f009d970efe7d909bb7c1263b9511a9f93a80dfdf82c8edd26",
+          "current": "1cb99ae55690c9f009d970efe7d909bb7c1263b9511a9f93a80dfdf82c8edd26",
+          "unmodified_vs_head": true,
+          "committed_in_head": true
+        },
+        "src/evaluation/hybrid_benchmark.py": {
+          "recorded": "ff35b8e0e95973175fa0ce03d5616e81426d818c95beb1d58cffbdf7dd552cde",
+          "current": "ff35b8e0e95973175fa0ce03d5616e81426d818c95beb1d58cffbdf7dd552cde",
+          "unmodified_vs_head": true,
+          "committed_in_head": true
+        },
+        "tests/test_hybrid.py": {
+          "recorded": "c7c9f0b5fcd27b354b25d7d001a505ac622478f251a3a7361339f404d494e60f",
+          "current": "c7c9f0b5fcd27b354b25d7d001a505ac622478f251a3a7361339f404d494e60f",
+          "unmodified_vs_head": true,
+          "committed_in_head": true
+        }
+      },
+      "verified": true
+    },
+    "m2a3_checkpoint": {
+      "src/models/itemknn.py": {
+        "recorded": "b7c4382bd3b36f6301e03b453c45f95b5c3a7bde7b9c4357c9cfcd3304682c0e",
+        "current": "b7c4382bd3b36f6301e03b453c45f95b5c3a7bde7b9c4357c9cfcd3304682c0e",
+        "unmodified_vs_head": true
+      },
+      "src/evaluation/itemknn_benchmark.py": {
+        "recorded": "561b46e13b20a3b6c04e2fc420981a33e78edcf3c8b5e5176e7481ebb8f7ec29",
+        "current": "561b46e13b20a3b6c04e2fc420981a33e78edcf3c8b5e5176e7481ebb8f7ec29",
+        "unmodified_vs_head": true
+      },
+      "tests/test_itemknn.py": {
+        "recorded": "c0d94e4f3218c67bcb30eb5299d10baa7ea1366c15ce06495927c78065dfe7d9",
+        "current": "c0d94e4f3218c67bcb30eb5299d10baa7ea1366c15ce06495927c78065dfe7d9",
+        "unmodified_vs_head": true
+      }
+    },
+    "final_evaluation_files_stat_at_declaration": {
+      "data/processed/protocol_v1/snapshots/final_trainval_to_test/evaluation/cohorts.parquet": {
+        "bytes": 1683105,
+        "mtime_ns": 1796334572069707693,
+        "ctime_ns": 1796334572069707693
+      },
+      "data/processed/protocol_v1/snapshots/final_trainval_to_test/evaluation/eligibility_diagnostics.json": {
+        "bytes": 5472,
+        "mtime_ns": 1796334572165520068,
+        "ctime_ns": 1796334572165520068
+      },
+      "data/processed/protocol_v1/snapshots/final_trainval_to_test/evaluation/targets_cold_users_csr.npz": {
+        "bytes": 501846,
+        "mtime_ns": 1796334572155856585,
+        "ctime_ns": 1796334572155856585
+      },
+      "data/processed/protocol_v1/snapshots/final_trainval_to_test/evaluation/targets_rule_a_csr.npz": {
+        "bytes": 6638234,
+        "mtime_ns": 1796334572103358468,
+        "ctime_ns": 1796334572103358468
+      },
+      "data/processed/protocol_v1/snapshots/final_trainval_to_test/evaluation/targets_rule_b_csr.npz": {
+        "bytes": 6491018,
+        "mtime_ns": 1796334572141394985,
+        "ctime_ns": 1796334572141394985
+      },
+      "data/processed/protocol_v1/snapshots/final_trainval_to_test/evaluation/warm_rating_pairs.parquet": {
+        "bytes": 831398,
+        "mtime_ns": 1796334571964695417,
+        "ctime_ns": 1796334571964695417
+      }
+    },
+    "final_snapshot_manifest_stat_at_declaration": {
+      "data/processed/protocol_v1/snapshots/final_trainval_to_test/snapshot_manifest.json": {
+        "bytes": 1217,
+        "mtime_ns": 1796334572201935296
+      }
+    },
+    "stage_a_isolation": {
+      "forbidden": [
+        "data/processed/protocol_v1/snapshots/final_trainval_to_test/evaluation"
+      ],
+      "blocked_attempts": [],
+      "num_repo_paths_opened": 416,
+      "opened_under_dev_snapshot_or_dev_artifacts": [
+        "artifacts/protocol_v1/factors/dev_train_to_val/M2A_20261203T224805Z_6b8e6b22/als_explicit_r64_reg0.05/train_manifest.json",
+        "artifacts/protocol_v1/factors/dev_train_to_val/M2A_20261203T224805Z_6b8e6b22/als_explicit_r64_reg0.2/train_manifest.json",
+        "artifacts/protocol_v1/factors/dev_train_to_val/M2A_20261203T224805Z_6b8e6b22/als_implicit_r64_reg0.05_a40/train_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/als_benchmark/20261203T230116Z_b154ce65/extra.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/als_benchmark/20261203T230116Z_b154ce65/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/als_explicit/20261203T224944Z_3fc2066f/ranking_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/als_explicit/20261203T224944Z_3fc2066f/rating_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/als_explicit/20261203T224944Z_3fc2066f/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/als_explicit/20261203T225809Z_a511c196/ranking_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/als_explicit/20261203T225809Z_a511c196/rating_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/als_explicit/20261203T225809Z_a511c196/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/als_implicit/20261203T230045Z_5d86705f/ranking_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/als_implicit/20261203T230045Z_5d86705f/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/baseline_benchmark/20261203T222723Z_60db58f1/extra.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/baseline_benchmark/20261203T222723Z_60db58f1/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/global_mean/20261203T222721Z_3819c8a9/rating_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/global_mean/20261203T222721Z_3819c8a9/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/historical_popularity/20261203T222720Z_8e2d5682/ranking_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/historical_popularity/20261203T222720Z_8e2d5682/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/hybrid/20261204T053157Z_eecf43e2/ranking_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/hybrid/20261204T053157Z_eecf43e2/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/itemknn/20261204T045842Z_48ec1b4d/ranking_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/itemknn/20261204T045842Z_48ec1b4d/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/random/20261203T222719Z_ff4c5348/ranking_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/random/20261203T222719Z_ff4c5348/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/recent_popularity/20261203T222721Z_9a6a3f32/ranking_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/recent_popularity/20261203T222721Z_9a6a3f32/run_manifest.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/user_item_bias/20261203T222722Z_e39efbe3/rating_metrics.json",
+        "artifacts/protocol_v1/runs/dev_train_to_val/user_item_bias/20261203T222722Z_e39efbe3/run_manifest.json"
+      ],
+      "opened_under_final_evaluation": [],
+      "opened_final_history_files": [
+        "data/processed/protocol_v1/snapshots/final_trainval_to_test/history/history_manifest.json",
+        "data/processed/protocol_v1/snapshots/final_trainval_to_test/history/item_map.parquet",
+        "data/processed/protocol_v1/snapshots/final_trainval_to_test/history/item_popularity.parquet",
+        "data/processed/protocol_v1/snapshots/final_trainval_to_test/history/seen_items_csr.npz",
+        "data/processed/protocol_v1/snapshots/final_trainval_to_test/history/user_history_stats.parquet",
+        "data/processed/protocol_v1/snapshots/final_trainval_to_test/history/user_map.parquet"
+      ],
+      "coverage_note": "Python open() via audit hook plus wrapped pyarrow.parquet.read_table; JVM (Spark) file access is restricted by construction to history paths"
+    },
+    "originals_fingerprint_before": {
+      "file": "docs/local/m2b/results/original_fingerprints_before.json",
+      "sha256": "cb435645384d6d6fe9973211a179fedf2d7b24aef0002af93a78c6246d46a27a"
+    },
+    "software": {
+      "python": "3.11.14",
+      "numpy": "2.2.6",
+      "pandas": "2.3.3",
+      "pyarrow": "21.0.0",
+      "mlflow": "3.4.0",
+      "platform": "Darwin arm64"
+    },
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "docker_image": "amazon-recommender:dev sha256:2ad43542ea6edefa3c7669fbb39d253d1d3b2cd2f8273e689cf7f466050033b8 2026-12-03 15:22:24 -0300 -03",
+    "m1_1a_expected_population_evidence": {
+      "rule_b_users": true,
+      "rule_a_users": true,
+      "cold_users": true,
+      "warm_rating_pairs": true,
+      "catalog_size": true,
+      "rule_b_targets": true,
+      "rule_a_targets": true,
+      "cold_targets": true,
+      "history_interactions": true,
+      "history_users": true,
+      "rule_b_oracle_precision_at_10_0.215916": true,
+      "rule_a_oracle_precision_at_10_0.218284": true,
+      "rule_b_expected_random_precision_at_10_3.535277e-5": true
+    },
+    "regression_before_test": {
+      "host": "155 passed, 22 skipped",
+      "docker": "177 passed",
+      "baseline_before_m2b": {
+        "host": "153 passed, 22 skipped",
+        "docker": "175 passed"
+      }
+    },
+    "replay_validation_gate": {
+      "file": "replay_validation_20261204T061333Z.json",
+      "result": "all 7 ranking models x all cohorts and all 3 rating models reproduce the stored Validation results bit-exactly with the same evaluation code path; Development graph rebuild reproduces the stored fingerprint"
+    }
+  },
+  "validation_references": {
+    "rule_b_ndcg_at_10_full_precision": {
+      "random": 7.57352374906547e-05,
+      "historical_popularity": 0.014682804476546692,
+      "recent_popularity": 0.02381491279105739,
+      "als_explicit": 0.00022011744348959727,
+      "als_implicit": 0.012813747024732838,
+      "itemknn": 0.010734090812662574,
+      "hybrid": 0.021559860456168613
+    },
+    "rmse_clipped_full_precision": {
+      "global_mean": 1.1568911986275423,
+      "user_item_bias": 1.0846642256129597,
+      "als_explicit": 1.417176794645767
+    },
+    "stated_values_verified": {
+      "recent_popularity": 0.023814912791,
+      "historical_popularity": 0.014682804477,
+      "als_implicit": 0.012813747025
+    },
+    "benchmarks": {
+      "m1_2": "20261203T222701Z_42e47b17",
+      "m2a": "M2A_20261203T224805Z_6b8e6b22",
+      "m2a3": "M2A3_20261204T045505Z_42263ea1",
+      "m2a4": "M2A4_20261204T052448Z_ae9495b2"
+    },
+    "selections_rederived_from_stored_ledger": {
+      "rule": "ranking: max Rule B NDCG@10, ties -> lower rank -> declared order; rating: min clipped Validation RMSE, same tie rules",
+      "derived": {
+        "explicit_ranking": "als_explicit_r64_reg0.05",
+        "explicit_rating": "als_explicit_r64_reg0.2",
+        "implicit": "als_implicit_r64_reg0.05_a40"
+      },
+      "stored": {
+        "explicit_ranking": "als_explicit_r64_reg0.05",
+        "explicit_rating": "als_explicit_r64_reg0.2",
+        "implicit": "als_implicit_r64_reg0.05_a40"
+      },
+      "winner_margins": {
+        "explicit_ranking": {
+          "runner_up": "als_explicit_r64_reg0.2",
+          "ndcg_at_10_rule_b": 0.00014336514031380946,
+          "rmse": 1.417176794645767
+        },
+        "explicit_rating": {
+          "runner_up": "als_explicit_r32_reg0.2",
+          "ndcg_at_10_rule_b": 0.00010032619417174035,
+          "rmse": 1.422321692526042
+        },
+        "implicit": {
+          "runner_up": "als_implicit_r64_reg0.2_a40",
+          "ndcg_at_10_rule_b": 0.012763869487549885,
+          "rmse": null
+        }
+      }
+    },
+    "m2a3_selection": {
+      "status": "selected",
+      "best_config_id": "itemknn_L200_g10_hl365",
+      "run": 6,
+      "ndcg_at_10_rule_b": 0.010734090812662574,
+      "exact_ties_with_runs": []
+    },
+    "m2a4_selection": {
+      "best_beta": 0.1,
+      "best_config_id": "hybrid_b0.10",
+      "best_ndcg_at_10_rule_b": 0.021559860456168613,
+      "any_hybrid_beats_recent_popularity": false,
+      "provisional_preferred_ranker": "recent_popularity"
+    }
+  },
+  "frozen_model_set": {
+    "ranking_models": [
+      {
+        "order": 1,
+        "name": "random",
+        "role": "comparison_reference",
+        "config": {
+          "model": "random",
+          "k": 20,
+          "tie_break": "canonical_item_idx",
+          "sampling": "per_user_sha256_seed_uniform_without_replacement",
+          "seed": 42
+        },
+        "validation_rule_b_ndcg_at_10": 7.57352374906547e-05,
+        "source_run_id": "20261203T222719Z_ff4c5348",
+        "source_benchmark_id": "20261203T222701Z_42e47b17",
+        "source_run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/random/20261203T222719Z_ff4c5348"
+      },
+      {
+        "order": 2,
+        "name": "historical_popularity",
+        "role": "comparison_reference",
+        "config": {
+          "model": "historical_popularity",
+          "k": 20,
+          "tie_break": "canonical_item_idx",
+          "order": "(-hist_pos_count, item_idx)"
+        },
+        "validation_rule_b_ndcg_at_10": 0.014682804476546692,
+        "source_run_id": "20261203T222720Z_8e2d5682",
+        "source_benchmark_id": "20261203T222701Z_42e47b17",
+        "source_run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/historical_popularity/20261203T222720Z_8e2d5682"
+      },
+      {
+        "order": 3,
+        "name": "recent_popularity",
+        "role": "preferred_ranker",
+        "config": {
+          "model": "recent_popularity",
+          "k": 20,
+          "tie_break": "canonical_item_idx",
+          "order": "(-recent_90d_pos_count, -hist_pos_count, item_idx)",
+          "window_days": 90,
+          "window": "[cutoff - 90 days, cutoff)"
+        },
+        "validation_rule_b_ndcg_at_10": 0.02381491279105739,
+        "source_run_id": "20261203T222721Z_9a6a3f32",
+        "source_benchmark_id": "20261203T222701Z_42e47b17",
+        "source_run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/recent_popularity/20261203T222721Z_9a6a3f32"
+      },
+      {
+        "order": 4,
+        "name": "als_explicit",
+        "role": "comparative_reference_not_newly_selected",
+        "config": {
+          "family": "als_explicit",
+          "rank": 64,
+          "reg_param": 0.05,
+          "alpha": null,
+          "max_iter": 10,
+          "seed": 42,
+          "config_id": "als_explicit_r64_reg0.05",
+          "implicitPrefs": false,
+          "alpha_active": false
+        },
+        "validation_rule_b_ndcg_at_10": 0.00022011744348959727,
+        "source_run_id": "20261203T225809Z_a511c196",
+        "source_benchmark_id": "M2A_20261203T224805Z_6b8e6b22",
+        "source_run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/als_explicit/20261203T225809Z_a511c196"
+      },
+      {
+        "order": 5,
+        "name": "als_implicit",
+        "role": "comparative_reference_not_newly_selected",
+        "config": {
+          "family": "als_implicit",
+          "rank": 64,
+          "reg_param": 0.05,
+          "alpha": 40.0,
+          "max_iter": 10,
+          "seed": 42,
+          "config_id": "als_implicit_r64_reg0.05_a40",
+          "implicitPrefs": true,
+          "alpha_active": true
+        },
+        "validation_rule_b_ndcg_at_10": 0.012813747024732838,
+        "source_run_id": "20261203T230045Z_5d86705f",
+        "source_benchmark_id": "M2A_20261203T224805Z_6b8e6b22",
+        "source_run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/als_implicit/20261203T230045Z_5d86705f"
+      },
+      {
+        "order": 6,
+        "name": "itemknn",
+        "role": "comparative_reference_not_newly_selected",
+        "config": {
+          "config_id": "itemknn_L200_g10_hl365",
+          "family": "itemknn",
+          "graph_config_id": "itemknn_L200_g10",
+          "max_neighbors": 200,
+          "shrinkage": 10.0,
+          "half_life_days": 365.0,
+          "similarity": "C_ij / sqrt(C_ii C_jj) * C_ij / (C_ij + gamma), off-diagonal, positive support only",
+          "feedback": "binary positives rating >= 4, history only"
+        },
+        "validation_rule_b_ndcg_at_10": 0.010734090812662574,
+        "source_run_id": "20261204T045842Z_48ec1b4d",
+        "source_benchmark_id": "M2A3_20261204T045505Z_42263ea1",
+        "source_run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/itemknn/20261204T045842Z_48ec1b4d"
+      },
+      {
+        "order": 7,
+        "name": "hybrid",
+        "role": "comparative_reference_not_newly_selected",
+        "config": {
+          "config_id": "hybrid_b0.10",
+          "family": "hybrid",
+          "beta": 0.1,
+          "depth": 200,
+          "collaborative_weights": {
+            "als": 0.5,
+            "itemknn": 0.5
+          },
+          "als": "als_implicit_r64_reg0.05_a40",
+          "itemknn": "itemknn_L200_g10_hl365",
+          "normalisation": "q = (M - r + 1)/M, M = union size, average ranks for ties, 0 for missing support",
+          "tie_break": "canonical item index"
+        },
+        "validation_rule_b_ndcg_at_10": 0.021559860456168613,
+        "source_run_id": "20261204T053157Z_eecf43e2",
+        "source_benchmark_id": "M2A4_20261204T052448Z_ae9495b2",
+        "source_run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/hybrid/20261204T053157Z_eecf43e2"
+      }
+    ],
+    "rating_models": [
+      {
+        "order": 1,
+        "name": "global_mean",
+        "role": "comparison_reference",
+        "config": {
+          "model": "global_mean",
+          "mu": "mean of every rating of the Final history (verified against the history manifest)"
+        },
+        "validation_rmse": 1.1568911986275423,
+        "source_run_id": "20261203T222721Z_3819c8a9"
+      },
+      {
+        "order": 2,
+        "name": "user_item_bias",
+        "role": "preferred_rating_predictor",
+        "config": {
+          "model": "user_item_bias",
+          "lambda": 5.0,
+          "max_iter": 500,
+          "tol": 1e-06,
+          "init": "zeros",
+          "update": "alternating_closed_form"
+        },
+        "validation_rmse": 1.0846642256129597,
+        "source_run_id": "20261203T222722Z_e39efbe3"
+      },
+      {
+        "order": 3,
+        "name": "als_explicit",
+        "role": "comparative_reference_not_newly_selected",
+        "config": {
+          "family": "als_explicit",
+          "rank": 64,
+          "reg_param": 0.2,
+          "alpha": null,
+          "max_iter": 10,
+          "seed": 42,
+          "config_id": "als_explicit_r64_reg0.2",
+          "implicitPrefs": false,
+          "alpha_active": false
+        },
+        "validation_rmse": 1.417176794645767,
+        "source_run_id": "20261203T224944Z_3fc2066f"
+      }
+    ],
+    "als_fits": [
+      {
+        "order": 1,
+        "role": "explicit_ranking",
+        "config_id": "als_explicit_r64_reg0.05",
+        "config": {
+          "family": "als_explicit",
+          "rank": 64,
+          "reg_param": 0.05,
+          "alpha": null,
+          "max_iter": 10,
+          "seed": 42,
+          "config_id": "als_explicit_r64_reg0.05",
+          "implicitPrefs": false,
+          "alpha_active": false
+        },
+        "source_benchmark_id": "M2A_20261203T224805Z_6b8e6b22",
+        "source_run_id": "20261203T225809Z_a511c196",
+        "used_for": "ranking (Explicit ALS reference)"
+      },
+      {
+        "order": 2,
+        "role": "explicit_rating",
+        "config_id": "als_explicit_r64_reg0.2",
+        "config": {
+          "family": "als_explicit",
+          "rank": 64,
+          "reg_param": 0.2,
+          "alpha": null,
+          "max_iter": 10,
+          "seed": 42,
+          "config_id": "als_explicit_r64_reg0.2",
+          "implicitPrefs": false,
+          "alpha_active": false
+        },
+        "source_benchmark_id": "M2A_20261203T224805Z_6b8e6b22",
+        "source_run_id": "20261203T224944Z_3fc2066f",
+        "used_for": "rating prediction"
+      },
+      {
+        "order": 3,
+        "role": "implicit",
+        "config_id": "als_implicit_r64_reg0.05_a40",
+        "config": {
+          "family": "als_implicit",
+          "rank": 64,
+          "reg_param": 0.05,
+          "alpha": 40.0,
+          "max_iter": 10,
+          "seed": 42,
+          "config_id": "als_implicit_r64_reg0.05_a40",
+          "implicitPrefs": true,
+          "alpha_active": true
+        },
+        "source_benchmark_id": "M2A_20261203T224805Z_6b8e6b22",
+        "source_run_id": "20261203T230045Z_5d86705f",
+        "used_for": "ranking and hybrid"
+      }
+    ],
+    "preferred": {
+      "ranking": "recent_popularity",
+      "rating": "user_item_bias (lambda=5)"
+    },
+    "two_explicit_configurations": "the ranking pick (r64_reg0.05) and the rating pick (r64_reg0.2) differ, so both are refit; the ranking pick is evaluated only for ranking and the rating pick only for rating"
+  },
+  "refit_procedure": {
+    "inputs": "history component of final_trainval_to_test only (history-only loaders; nothing from evaluation/, nothing from Development)",
+    "recomputed": [
+      "popularity statistics and orders (verified by recomputation from the history ratings)",
+      "seen-item histories and mappings (loaded from the Final history artifacts, never reused from Development)",
+      "Global Mean and regularized biases (lambda=5, tol 1e-6, max_iter 500)",
+      "Explicit ALS (two configurations) and Implicit ALS in Spark (Docker), maxIter 10, seed 42, existing trainer with the declared opt-in",
+      "ItemKNN co-occurrence, shrunk-cosine similarity (gamma 10) and top-200 graph",
+      "temporal ItemKNN weights relative to the Final cutoff (half-life 365 days)"
+    ],
+    "hybrid": "built from the newly fitted Final Implicit ALS factors and Final ItemKNN graph; beta 0.10, equal collaborative weights, depth 200 per source, unchanged rank normalisation and fusion",
+    "validation": [
+      "artifact identity: benchmark id, snapshot id, mapping version, dataset fingerprint, cutoff and sha256 of every artifact",
+      "configuration propagation: trainer config == declared config == train manifest field by field",
+      "factor coverage equals the users/items of the training input; validate_factors; implicit factors exist exactly for positive-history users",
+      "Spark prediction agreement, normal-equation residuals and exact artifact round trip (existing checks)",
+      "ItemKNN graph round trip (sha256 + content fingerprint) and independent plain-Python neighbour-list check",
+      "global mean equals the history manifest; bias fit converged with a monotone objective"
+    ],
+    "development_artifacts": "preserved; fingerprinted before and verified after (docs/local/m2b/results/original_fingerprints_before.json)"
+  },
+  "evaluation_procedure": {
+    "cohorts": "Rule B primary, Rule A secondary, cold users separate; Rule A Top-20 generated once and Rule B derived with select_cohort (also checked equal to direct generation); every historical interaction masked (all ratings); model-independent candidate universe and relevance denominators",
+    "metrics": "macro-user P/R/NDCG@5/10/20, Catalog Coverage@10, activity segments (total historical interactions), item-tier target recall and slot share, model-specific coverage and fallback diagnostics, oracle precision and analytical random references",
+    "primary": "Rule B macro NDCG@10",
+    "random": "existing deterministic per-user sha256 seed-42 procedure; no seed-sensitivity re-runs on Test",
+    "popularity": "standalone Recent and Historical Popularity keep their original baseline semantics for every cohort including cold users and users without positive history",
+    "collaborative_fallback": "Historical Popularity for users lacking history/factors (checked: cold users' lists and metrics equal Historical Popularity exactly)",
+    "hybrid": "pools of 200 per source on Rule B users; Rule A through the protocol fallback; candidate recall and size-matched Recent Popularity pool reported as descriptive diagnostics only",
+    "beta_zero_control": "beta=0 hybrid on the Final snapshot must equal Recent Popularity on Rule B exactly (Rule A: Recent Popularity with the Historical fallback for users without positive history)",
+    "rating": "exact common warm-pair population with explicit aligned indices; clipped and unclipped RMSE/MAE, clipped fraction, missing counts (any missing/non-finite prediction raises), absolute and relative differences versus Global Mean and versus User + Item Bias; independent float64 recomputation",
+    "verification": [
+      "float64 score verification (ALS), independent plain-Python recommendation checks (ItemKNN, hybrid), per-user NDCG mean == evaluate_ranking, cohort alignment, complete relevance denominators, warm-pair alignment, beta-zero control"
+    ],
+    "outputs": "non-overwriting run directories under artifacts/protocol_v1/runs/final_trainval_to_test/, arrays under artifacts/protocol_v1/final_eval/ (internal, gitignored), MLflow experiment protocol_v1_final_test (frozen model set logged BEFORE Test is read)"
+  },
+  "expected_populations": {
+    "expected": {
+      "rule_b_users": 48856,
+      "rule_a_users": 49928,
+      "cold_users": 3511,
+      "warm_rating_pairs": 137161,
+      "catalog_size": 62396,
+      "rule_b_targets": 107752,
+      "rule_a_targets": 111324,
+      "cold_targets": 19665,
+      "rule_b_oracle_precision_at_10": 0.215916,
+      "rule_b_expected_random_precision_at_10": 3.535277e-05,
+      "rule_a_oracle_precision_at_10": 0.218284
+    },
+    "source": "docs/local/m1_1a_completion_report.md (all strings found)",
+    "on_mismatch": "abort before any metric is computed"
+  },
+  "bootstrap": {
+    "replicates": 2000,
+    "seed": 20261208,
+    "unit": "Rule B users (paired per-user NDCG@10), percentile 95% interval, same resampled users applied to every model",
+    "comparisons": [
+      {
+        "label": "hybrid_vs_recent_popularity",
+        "a": "hybrid",
+        "b": "recent_popularity",
+        "status": "predeclared_primary"
+      },
+      {
+        "label": "als_implicit_vs_recent_popularity",
+        "a": "als_implicit",
+        "b": "recent_popularity",
+        "status": "predeclared_primary"
+      },
+      {
+        "label": "itemknn_vs_recent_popularity",
+        "a": "itemknn",
+        "b": "recent_popularity",
+        "status": "predeclared_primary"
+      },
+      {
+        "label": "recent_vs_historical_popularity",
+        "a": "recent_popularity",
+        "b": "historical_popularity",
+        "status": "declared_supplementary"
+      }
+    ],
+    "marginal_model_intervals": "individual 95% interval of every model's Rule B macro NDCG@10 (descriptive)",
+    "supplementary_in_analysis": "segment-level paired intervals with the same seed (descriptive)",
+    "limitations": [
+      "three primary comparisons were not corrected for multiplicity; individual 95% intervals only, no claim of simultaneous significance",
+      "intervals reflect user sampling only, not model-fitting or temporal-window variability",
+      "offline temporal hold-out; no claim of online causal improvement"
+    ]
+  },
+  "analysis_plan": {
+    "questions": {
+      "Q1": "Recent Popularity retains its advantage over Historical Popularity iff Test Rule B NDCG@10 (RP) > (HP); reported with absolute/relative difference and the paired bootstrap interval",
+      "Q2": "Implicit ALS remains below the popularity baselines iff its Test Rule B NDCG@10 is below both RP and HP",
+      "Q3": "Temporal ItemKNN retains its retrieval behaviour iff its Test mid-tail and tail target-level recall@10 are positive and exceed those of RP and HP, and it recommends mid-tail/tail items (slot share > 0)",
+      "Q4": "the hybrid retains its Validation relationship iff it stays below Recent Popularity on Rule B NDCG@10; the Validation relative gap (-9.47%) is compared with the Test relative gap",
+      "Q5": "segment findings are compared segment by segment (sign and order of model differences vs RP) with descriptive paired intervals",
+      "Q6": "User + Item Bias remains preferable iff its Test clipped RMSE is below both raw Explicit ALS and Global Mean",
+      "Q7": "model ranking by Rule B NDCG@10 on Validation and Test, rank correlation and every pairwise order reversal"
+    },
+    "confounders_to_distinguish": [
+      "temporal windows (Validation 2014-01-01..2014-03-31 vs Test following quarter)",
+      "catalog size and cohort composition",
+      "relevant-target density (targets per user, oracle precision)",
+      "macro-user versus target-level micro metrics",
+      "Validation selection (selection effect) versus held-out evaluation"
+    ],
+    "attribution_rule": "differences are described, not attributed to temporal drift without direct evidence"
+  },
+  "failure_policy": "a model that fails is documented and the successes preserved; a correctness rerun (same frozen configuration, defect fixed) is distinguished from an exploratory experiment (not allowed); nothing is silently changed",
+  "hard_constraints": [
+    "no tuning, new model, BPR, residual ALS, learning-to-rank, extra hybrid",
+    "no change to feedback/relevance definitions or the dataset",
+    "no Test-driven selection",
+    "no serving refactor, no MovieLens, no new dependencies",
+    "no automatic commit",
+    "Development artifacts preserved"
+  ],
+  "isolation_design": {
+    "guard": "audit hook on open() plus wrapped pyarrow.parquet.read_table, forbidding the Final evaluation directory in Stages A/B and all Development snapshots/artifacts in B/C; reports opened paths",
+    "stat_evidence": "size/mtime/ctime of every Final evaluation file recorded here and re-checked before Stage B and Stage C and after Stage B",
+    "coverage_note": "Spark (JVM) is outside the Python guard but only receives history paths from run_training"
+  },
+  "commands": {
+    "stage_a": "PYTHONPATH=. uv run python docs/local/m2b/make_declaration.py",
+    "stage_b1": "docker run --rm -v \"$PWD\":/app -w /app -e PYTHONDONTWRITEBYTECODE=1 -e JAVA_HOME=/usr/lib/jvm/java-21-openjdk -e PATH=/opt/venv/bin:/usr/lib/jvm/java-21-openjdk/bin:/usr/local/bin:/usr/bin:/bin amazon-recommender:dev python docs/local/m2b/fit_final_als.py",
+    "stage_b2": "PYTHONPATH=. uv run python docs/local/m2b/fit_final_host.py",
+    "log_frozen": "PYTHONPATH=. uv run python docs/local/m2b/run_m2b.py --mode log-frozen",
+    "stage_c": "PYTHONPATH=. uv run python docs/local/m2b/run_m2b.py --mode final"
+  },
+  "declaration_sha256": "5f17d98c7729a55a14fcdb163c1754f4c3faca3f4ced87dd9fdc8cd235483306"
+}

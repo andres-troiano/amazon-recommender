@@ -1,0 +1,85 @@
+{
+  "graph_fingerprint_rebuilt": "6192001c2603741e8ed358b6b7d27be5944f704c088a9d9d0f646f29cfe6f2e4",
+  "graph_fingerprint_stored": "6192001c2603741e8ed358b6b7d27be5944f704c088a9d9d0f646f29cfe6f2e4",
+  "graph_fingerprint_equal": true,
+  "nnz_equal": true,
+  "bias_diagnostics": {
+    "algorithm": "alternating_closed_form_ridge",
+    "convergence_rule": "max_abs_bias_change_per_iteration < tol",
+    "tol": 1e-06,
+    "max_iter": 500,
+    "iterations": 17,
+    "converged": true,
+    "final_max_abs_change": 9.608756213752567e-07,
+    "objective_initial": 1924553.828557949,
+    "objective_final": 1425029.9071666033,
+    "objective_history": [
+      1924553.828557949,
+      1442150.497869023,
+      1425489.4056914276,
+      1425061.5567812286,
+      1425033.6227954163,
+      1425030.526045277,
+      1425030.0422041526,
+      1425029.9422605555,
+      1425029.917135394,
+      1425029.910110338,
+      1425029.908049586,
+      1425029.90743301,
+      1425029.9072470774,
+      1425029.907190835,
+      1425029.9071738021,
+      1425029.907168641,
+      1425029.9071670773,
+      1425029.9071666033
+    ],
+    "objective_monotone_nonincreasing": true,
+    "final_relative_objective_change": 3.3265490646555215e-13,
+    "num_ratings": 1348000,
+    "user_bias_summary": {
+      "count": 183414,
+      "mean": -0.012680598332380276,
+      "std": 0.3390425539662649,
+      "min": -2.2135940245912056,
+      "p01": -1.060745755763163,
+      "median": 0.052063928409833975,
+      "p99": 0.5317304402174063,
+      "max": 1.2253241669145376
+    },
+    "item_bias_summary": {
+      "count": 61195,
+      "mean": -0.038007776585294244,
+      "std": 0.34941143199982294,
+      "min": -2.112731083094835,
+      "p01": -1.0700409694228636,
+      "median": 0.02722336295354546,
+      "p99": 0.5240434477081581,
+      "max": 0.7576116045976863
+    },
+    "train_rmse_unclipped": 0.975085551749181
+  },
+  "global_mean": 4.205376854599407,
+  "popularity": {
+    "history_max_timestamp_before_cutoff": true,
+    "historical_order_matches_frozen": true,
+    "recent_order_matches_frozen": true,
+    "recent_window_start_unix": 1380758400,
+    "recent_window_end_unix": 1388534400,
+    "num_history_ratings": 1348000,
+    "num_positive_ratings": 1076924,
+    "num_recent_positive_ratings": 125846
+  },
+  "knn_timings": {
+    "positive_history": 0.19504408400098328,
+    "cooccurrence": 0.39582820800569607,
+    "similarity_edges": 0.18348266700195381,
+    "graph_build": 3.3133892500045476,
+    "save": 0.07231641600083094,
+    "verify": 0.26655425000353716
+  },
+  "bias_timings": {
+    "load_ratings": 0.006449500004237052,
+    "global_mean": 0.0004064169988851063,
+    "bias_fit": 0.1965859170013573
+  }
+}

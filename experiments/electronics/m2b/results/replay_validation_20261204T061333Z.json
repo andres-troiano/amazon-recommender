@@ -1,0 +1,522 @@
+{
+  "purpose": "harness gate: the final-evaluation code path, run on the Development snapshot with the stored Development artifacts, must reproduce every stored Validation result",
+  "population_check": {
+    "expected": {
+      "rule_a": 51086,
+      "rule_b": 49584,
+      "cold_users": 5261,
+      "warm_rating_pairs": 139795,
+      "catalog_size": 61195
+    },
+    "observed": {
+      "rule_a": 51086,
+      "rule_b": 49584,
+      "cold_users": 5261,
+      "warm_rating_pairs": 139795,
+      "catalog_size": 61195
+    },
+    "matches": true
+  },
+  "frozen_popularity": {
+    "history_max_timestamp_before_cutoff": true,
+    "historical_order_matches_frozen": true,
+    "recent_order_matches_frozen": true,
+    "recent_window_start_unix": 1380758400,
+    "recent_window_end_unix": 1388534400,
+    "num_history_ratings": 1348000,
+    "num_positive_ratings": 1076924,
+    "num_recent_positive_ratings": 125846
+  },
+  "ranking_comparison_vs_stored_validation": {
+    "random": {
+      "rule_b": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      },
+      "rule_a": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      },
+      "cold_users": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      }
+    },
+    "historical_popularity": {
+      "rule_b": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      },
+      "rule_a": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      },
+      "cold_users": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      }
+    },
+    "recent_popularity": {
+      "rule_b": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      },
+      "rule_a": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      },
+      "cold_users": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      }
+    },
+    "als_explicit": {
+      "rule_b": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      },
+      "rule_a": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      }
+    },
+    "als_implicit": {
+      "rule_b": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      },
+      "rule_a": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      }
+    },
+    "itemknn": {
+      "rule_b": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      },
+      "rule_a": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      }
+    },
+    "hybrid": {
+      "rule_b": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      },
+      "rule_a": {
+        "max_abs_metric_gap": 0.0,
+        "support_equal": true,
+        "references_equal": true,
+        "segments_gap": 0.0,
+        "tiers_equal": true
+      }
+    }
+  },
+  "rating_comparison_vs_stored_validation": {
+    "global_mean": {
+      "rmse": 0.0,
+      "mae": 0.0,
+      "rmse_unclipped": 0.0,
+      "mae_unclipped": 0.0,
+      "clipped_prediction_fraction": 0.0,
+      "num_pairs_equal": true
+    },
+    "user_item_bias": {
+      "rmse": 0.0,
+      "mae": 0.0,
+      "rmse_unclipped": 0.0,
+      "mae_unclipped": 0.0,
+      "clipped_prediction_fraction": 0.0,
+      "num_pairs_equal": true
+    },
+    "als_explicit": {
+      "rmse": 0.0,
+      "mae": 0.0,
+      "rmse_unclipped": 0.0,
+      "mae_unclipped": 0.0,
+      "clipped_prediction_fraction": 0.0,
+      "num_pairs_equal": true
+    }
+  },
+  "tolerances": {
+    "random": 0.0,
+    "historical_popularity": 0.0,
+    "recent_popularity": 0.0,
+    "als_explicit": 1e-12,
+    "als_implicit": 1e-12,
+    "itemknn": 0.0,
+    "hybrid": 0.0
+  },
+  "all_reproduced": true,
+  "checks": {
+    "rule_b_is_positive_history_subset_of_rule_a_same_order": true,
+    "beta_zero_control": {
+      "rule_b_items_identical_to_recent_popularity": true,
+      "rule_b_user_identity_identical": true,
+      "rule_b_relevance_denominators_identical": true,
+      "rule_b_max_abs_metric_difference_vs_recent_popularity": 0.0,
+      "rule_b_ndcg_at_10_control": 0.02381491279105739,
+      "rule_b_ndcg_at_10_recent_popularity": 0.02381491279105739,
+      "rule_a": {
+        "users_without_positive_history_receiving_historical_fallback": 1502,
+        "positive_history_rows_identical_to_recent_popularity": true,
+        "no_history_rows_equal_historical_popularity": true,
+        "metrics_equal_recent_popularity_with_historical_fallback_reconstruction": true,
+        "metric_differences_control_minus_recent_popularity": {
+          "precision_at_5": -0.000125278941392944,
+          "recall_at_5": -0.00026877794392377724,
+          "ndcg_at_5": -0.00028240511414130004,
+          "precision_at_10": -7.438437145206034e-05,
+          "recall_at_10": -0.00026023098317857346,
+          "ndcg_at_10": -0.00027629913782475923,
+          "precision_at_20": -5.87245037779547e-06,
+          "recall_at_20": -4.919700873580457e-06,
+          "ndcg_at_20": -0.00019476258334867602,
+          "catalog_coverage_at_10": 8.170602173380179e-05
+        }
+      },
+      "passed": true
+    },
+    "warm_pair_alignment": {
+      "num_pairs": 139795,
+      "arrays_equal_length": true,
+      "users_in_mapping": true,
+      "items_in_catalog": true,
+      "unique_pairs": true,
+      "ratings_in_1_to_5": true,
+      "all_users_have_history": true,
+      "pair_arrays_are_the_snapshot_arrays": true
+    }
+  },
+  "model_checks": {
+    "random": {
+      "rule_b_derived_from_rule_a_equals_direct_generation": true,
+      "per_user_ndcg_mean_equals_evaluate_ranking": true,
+      "per_user_ndcg_mean_gap": 0.0,
+      "cohort_alignment": true,
+      "relevance_denominators": {
+        "rule_b": {
+          "num_users": 49584,
+          "total_relevant_targets": 109884,
+          "equals_cohort_targets": true
+        },
+        "rule_a": {
+          "num_users": 51086,
+          "total_relevant_targets": 114020,
+          "equals_cohort_targets": true
+        },
+        "cold_users": {
+          "num_users": 5261,
+          "total_relevant_targets": 23109,
+          "equals_cohort_targets": true
+        }
+      },
+      "recommendation_source_is_model_slot_only": true
+    },
+    "historical_popularity": {
+      "rule_b_derived_from_rule_a_equals_direct_generation": true,
+      "per_user_ndcg_mean_equals_evaluate_ranking": true,
+      "per_user_ndcg_mean_gap": 0.0,
+      "cohort_alignment": true,
+      "relevance_denominators": {
+        "rule_b": {
+          "num_users": 49584,
+          "total_relevant_targets": 109884,
+          "equals_cohort_targets": true
+        },
+        "rule_a": {
+          "num_users": 51086,
+          "total_relevant_targets": 114020,
+          "equals_cohort_targets": true
+        },
+        "cold_users": {
+          "num_users": 5261,
+          "total_relevant_targets": 23109,
+          "equals_cohort_targets": true
+        }
+      },
+      "recommendation_source_is_model_slot_only": true
+    },
+    "recent_popularity": {
+      "rule_b_derived_from_rule_a_equals_direct_generation": true,
+      "per_user_ndcg_mean_equals_evaluate_ranking": true,
+      "per_user_ndcg_mean_gap": 0.0,
+      "cohort_alignment": true,
+      "relevance_denominators": {
+        "rule_b": {
+          "num_users": 49584,
+          "total_relevant_targets": 109884,
+          "equals_cohort_targets": true
+        },
+        "rule_a": {
+          "num_users": 51086,
+          "total_relevant_targets": 114020,
+          "equals_cohort_targets": true
+        },
+        "cold_users": {
+          "num_users": 5261,
+          "total_relevant_targets": 23109,
+          "equals_cohort_targets": true
+        }
+      },
+      "recommendation_source_is_model_slot_only": true
+    },
+    "als_explicit": {
+      "rule_b_derived_from_rule_a_equals_direct_generation": true,
+      "per_user_ndcg_mean_equals_evaluate_ranking": true,
+      "per_user_ndcg_mean_gap": 0.0,
+      "cohort_alignment": true,
+      "relevance_denominators": {
+        "rule_b": {
+          "num_users": 49584,
+          "total_relevant_targets": 109884,
+          "equals_cohort_targets": true
+        },
+        "rule_a": {
+          "num_users": 51086,
+          "total_relevant_targets": 114020,
+          "equals_cohort_targets": true
+        },
+        "cold_users": {
+          "num_users": 5261,
+          "total_relevant_targets": 23109,
+          "equals_cohort_targets": true
+        }
+      },
+      "cold_users": {
+        "cold_lists_equal_historical_popularity": true,
+        "cold_metrics_equal_historical_popularity": true,
+        "num_cold_users": 5261
+      }
+    },
+    "als_implicit": {
+      "rule_b_derived_from_rule_a_equals_direct_generation": true,
+      "per_user_ndcg_mean_equals_evaluate_ranking": true,
+      "per_user_ndcg_mean_gap": 0.0,
+      "cohort_alignment": true,
+      "relevance_denominators": {
+        "rule_b": {
+          "num_users": 49584,
+          "total_relevant_targets": 109884,
+          "equals_cohort_targets": true
+        },
+        "rule_a": {
+          "num_users": 51086,
+          "total_relevant_targets": 114020,
+          "equals_cohort_targets": true
+        },
+        "cold_users": {
+          "num_users": 5261,
+          "total_relevant_targets": 23109,
+          "equals_cohort_targets": true
+        }
+      },
+      "cold_users": {
+        "cold_lists_equal_historical_popularity": true,
+        "cold_metrics_equal_historical_popularity": true,
+        "num_cold_users": 5261
+      },
+      "artifact_alignment": {
+        "users_with_positive_history": 180118,
+        "users_without_positive_history": 3296,
+        "users_with_factor": 180118
+      }
+    },
+    "itemknn": {
+      "rule_b_derived_from_rule_a_equals_direct_generation": true,
+      "per_user_ndcg_mean_equals_evaluate_ranking": true,
+      "per_user_ndcg_mean_gap": 0.0,
+      "cohort_alignment": true,
+      "relevance_denominators": {
+        "rule_b": {
+          "num_users": 49584,
+          "total_relevant_targets": 109884,
+          "equals_cohort_targets": true
+        },
+        "rule_a": {
+          "num_users": 51086,
+          "total_relevant_targets": 114020,
+          "equals_cohort_targets": true
+        },
+        "cold_users": {
+          "num_users": 5261,
+          "total_relevant_targets": 23109,
+          "equals_cohort_targets": true
+        }
+      },
+      "independent_recommendation_check": {
+        "sampled_users": 100,
+        "exact_list_matches": 100,
+        "explained_near_tie_differences": 0,
+        "unexplained_differences": 0,
+        "rel_tol": 1e-09,
+        "sampled_users_without_positive_history": 1
+      },
+      "cold_users": {
+        "cold_lists_equal_historical_popularity": true,
+        "cold_metrics_equal_historical_popularity": true,
+        "num_cold_users": 5261
+      }
+    },
+    "hybrid": {
+      "rule_b_derived_from_rule_a_equals_direct_generation": true,
+      "per_user_ndcg_mean_equals_evaluate_ranking": true,
+      "per_user_ndcg_mean_gap": 0.0,
+      "cohort_alignment": true,
+      "relevance_denominators": {
+        "rule_b": {
+          "num_users": 49584,
+          "total_relevant_targets": 109884,
+          "equals_cohort_targets": true
+        },
+        "rule_a": {
+          "num_users": 51086,
+          "total_relevant_targets": 114020,
+          "equals_cohort_targets": true
+        },
+        "cold_users": {
+          "num_users": 5261,
+          "total_relevant_targets": 23109,
+          "equals_cohort_targets": true
+        }
+      },
+      "member_bits_rule_b_derived_equal_direct": true,
+      "cold_users": {
+        "cold_lists_equal_historical_popularity": true,
+        "cold_metrics_equal_historical_popularity": true,
+        "num_cold_users": 5261,
+        "users_with_pool": 0
+      },
+      "independent_hybrid_verification_300_users": {
+        "sampled_users": 300,
+        "pool_equal": 300,
+        "member_equal": 300,
+        "q2_equal": 295,
+        "source_counts_equal": 300,
+        "lists_exact": {
+          "0.1": 300
+        },
+        "explained_near_tie_users": 5,
+        "unexplained_users": [],
+        "unexplained_count": 0
+      }
+    }
+  },
+  "timings_sec": {
+    "beta_zero_control": 5.6626057920002495,
+    "rating_total": 0.03187929200794315,
+    "bootstrap": 0.07306495899683796
+  },
+  "per_model_timings": {
+    "random": {
+      "recommend": 0.9556816670010448,
+      "evaluate": 0.3258754999988014
+    },
+    "historical_popularity": {
+      "recommend": 0.23407524999493035,
+      "evaluate": 0.31248720900475746
+    },
+    "recent_popularity": {
+      "recommend": 0.2331243749940768,
+      "evaluate": 0.314666499994928
+    },
+    "als_explicit": {
+      "recommend_rule_a": 25.870783040998504,
+      "verify_float64": 0.8924987499995041,
+      "evaluate": 0.35120233400084544
+    },
+    "als_implicit": {
+      "recommend_rule_a": 21.98547545800102,
+      "verify_float64": 0.7965067090044613,
+      "evaluate": 0.3392110419954406
+    },
+    "itemknn": {
+      "recommend_rule_a": 12.441386083002726,
+      "candidate_generation_diagnostics": 13.274470541000483,
+      "verify_sample": 0.03789133299869718,
+      "evaluate": 0.33321879200229887
+    },
+    "hybrid": {
+      "pool_generation": 46.6669754579998,
+      "rerank_and_assemble_rule_a": 6.9932373330011615,
+      "candidate_report_and_size_matched_pool": 1.2587805000002845,
+      "evaluate": 0.3380849169989233,
+      "final_list_diagnostics": 0.2990067920036381,
+      "independent_verification": 14.02126883299934
+    }
+  },
+  "bootstrap_smoke": {
+    "hybrid_vs_recent_popularity": [
+      -0.0022550523348887747,
+      -0.003038551893135677,
+      -0.0016298788845773124
+    ],
+    "als_implicit_vs_recent_popularity": [
+      -0.01100116576632455,
+      -0.012151458369424913,
+      -0.010011794415396312
+    ],
+    "itemknn_vs_recent_popularity": [
+      -0.013080821978394814,
+      -0.014143565846026513,
+      -0.012191143304173339
+    ],
+    "recent_vs_historical_popularity": [
+      0.009132108314510693,
+      0.00820632811340478,
+      0.010054270468035474
+    ]
+  },
+  "wall_seconds": 224.2384272499985,
+  "peak_rss_bytes": 2011627520
+}

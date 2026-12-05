@@ -1,0 +1,388 @@
+{
+  "benchmark_id": "M2A3_20261204T045505Z_42263ea1",
+  "declaration_sha256": "56ad2b4a914dc1e4e229dc9ccdd4518be38e0d859a1ca69bad0a8d9326924a09",
+  "stage": "A",
+  "timings_sec": {
+    "positive_history_and_matrix_build": 0.18072562499946798,
+    "cooccurrence": 0.3801475420004863,
+    "graph_sample_verification": 0.338999583000259
+  },
+  "rss": {
+    "after_matrix_bytes": 369000448,
+    "after_cooccurrence_bytes": 517898240,
+    "after_graphs_bytes": 2057125888
+  },
+  "cooccurrence": {
+    "nnz_upper_bound": 12830135,
+    "off_diagonal_upper_bound": 12769300,
+    "items_with_positives": 60835,
+    "max_user_positive_count": 363,
+    "dense_item_item_cells": 3744828025,
+    "dense_item_item_bytes_float64": 29958624200,
+    "estimated_peak_bytes": 923769720,
+    "bytes_per_upper_bound_entry": 72,
+    "nnz_actual": 11541831,
+    "nnz_off_diagonal_actual": 11480996,
+    "memory_bytes_csr": 138746756,
+    "off_diagonal_support_distribution": {
+      "mean": 1.1122118673327646,
+      "min": 1.0,
+      "p05": 1.0,
+      "p25": 1.0,
+      "p50": 1.0,
+      "p75": 1.0,
+      "p95": 2.0,
+      "p99": 3.0,
+      "max": 514.0
+    },
+    "off_diagonal_support_share_eq1": 0.9330441365888464,
+    "off_diagonal_support_share_ge3": 0.01858967636605744,
+    "off_diagonal_support_share_ge10": 0.0008359901876109007,
+    "max_off_diagonal_support": 514
+  },
+  "graphs": {
+    "itemknn_L50_g0": {
+      "max_neighbors": 50,
+      "shrinkage": 0.0,
+      "nnz": 2473186,
+      "items_total": 61195,
+      "items_with_at_least_one_neighbor": 60797,
+      "items_without_neighbors": 398,
+      "items_at_neighbor_cap": 37166,
+      "neighbor_count_distribution": {
+        "mean": 40.67940852344688,
+        "min": 1.0,
+        "p05": 10.0,
+        "p25": 32.0,
+        "p50": 50.0,
+        "p75": 50.0,
+        "p95": 50.0,
+        "p99": 50.0,
+        "max": 50.0
+      },
+      "retained_edge_support_distribution": {
+        "mean": 1.086259181476848,
+        "min": 1.0,
+        "p05": 1.0,
+        "p25": 1.0,
+        "p50": 1.0,
+        "p75": 1.0,
+        "p95": 1.0,
+        "p99": 3.0,
+        "max": 514.0
+      },
+      "retained_edge_support_share_eq1": 0.9643641844972436,
+      "retained_edge_support_share_ge3": 0.01170999674104576,
+      "similarity_distribution": {
+        "mean": 0.1000966978992025,
+        "min": 0.005071635607065077,
+        "p05": 0.029578550313870463,
+        "p25": 0.05986843400892496,
+        "p50": 0.08606629658238704,
+        "p75": 0.125,
+        "p95": 0.2182178902359924,
+        "p99": 0.31622776601683794,
+        "max": 1.0
+      },
+      "sparsity_density_over_all_cells": 0.0006604271233523468,
+      "in_memory_bytes": 30167800,
+      "dense_equivalent_bytes_float64": 29958624200,
+      "asymmetric_edges_without_reverse_edge": 716620,
+      "asymmetric_edge_share": 0.289755804860613,
+      "similarity_edges_seconds": 0.1583837499965739,
+      "graph_build_seconds_from_edges": 3.3980870409977797,
+      "derived_by_truncation_of_top200": true,
+      "truncation_seconds": 0.03945570799987763,
+      "edges_before_truncation": 11480996,
+      "peak_rss_bytes_after_build": 1620721664,
+      "save_seconds": 0.034108833999198396,
+      "artifact": {
+        "file_sha256": "c38fd78dd3ee5eb123f6bfae5b438b3383519ccd7d07269abfb0b146be293bff",
+        "graph_fingerprint": "854f049d70d0cbe013d79f500b13b381de46ae4503eecb5d251627142a01c0bd",
+        "file_bytes": 30168552
+      },
+      "artifact_dir": "artifacts/protocol_v1/itemknn/dev_train_to_val/M2A3_20261204T045505Z_42263ea1/itemknn_L50_g0"
+    },
+    "itemknn_L200_g0": {
+      "max_neighbors": 200,
+      "shrinkage": 0.0,
+      "nnz": 5738656,
+      "items_total": 61195,
+      "items_with_at_least_one_neighbor": 60797,
+      "items_without_neighbors": 398,
+      "items_at_neighbor_cap": 13772,
+      "neighbor_count_distribution": {
+        "mean": 94.39044689705084,
+        "min": 1.0,
+        "p05": 10.0,
+        "p25": 32.0,
+        "p50": 70.0,
+        "p75": 177.0,
+        "p95": 200.0,
+        "p99": 200.0,
+        "max": 200.0
+      },
+      "retained_edge_support_distribution": {
+        "mean": 1.0729850334294302,
+        "min": 1.0,
+        "p05": 1.0,
+        "p25": 1.0,
+        "p50": 1.0,
+        "p75": 1.0,
+        "p95": 1.0,
+        "p99": 3.0,
+        "max": 514.0
+      },
+      "retained_edge_support_share_eq1": 0.962471177920405,
+      "retained_edge_support_share_ge3": 0.010255362928183881,
+      "similarity_distribution": {
+        "mean": 0.06813901851456858,
+        "min": 0.002491713259890793,
+        "p05": 0.015929303339984276,
+        "p25": 0.033903175181040524,
+        "p50": 0.05337605126836238,
+        "p75": 0.08606629658238704,
+        "p95": 0.1690308509457033,
+        "p99": 0.2581988897471611,
+        "max": 1.0
+      },
+      "sparsity_density_over_all_cells": 0.0015324217725592353,
+      "in_memory_bytes": 69353440,
+      "dense_equivalent_bytes_float64": 29958624200,
+      "asymmetric_edges_without_reverse_edge": 1302178,
+      "asymmetric_edge_share": 0.2269134096903526,
+      "similarity_edges_seconds": 0.1583837499965739,
+      "graph_build_seconds_from_edges": 3.358631332997902,
+      "derived_by_truncation_of_top200": false,
+      "truncation_seconds": null,
+      "edges_before_truncation": 11480996,
+      "peak_rss_bytes_after_build": 1620721664,
+      "save_seconds": 0.07171991699942737,
+      "artifact": {
+        "file_sha256": "27269d424d72e9d8d3bc66691fa65fbd605076eebcc8b677790ce2c9832a225e",
+        "graph_fingerprint": "9f2e9ce9df45db45b2f085addce1ae8d2c1422a0c3c4c52d39e14fb611fc4a64",
+        "file_bytes": 69354192
+      },
+      "artifact_dir": "artifacts/protocol_v1/itemknn/dev_train_to_val/M2A3_20261204T045505Z_42263ea1/itemknn_L200_g0"
+    },
+    "itemknn_L50_g10": {
+      "max_neighbors": 50,
+      "shrinkage": 10.0,
+      "nnz": 2473186,
+      "items_total": 61195,
+      "items_with_at_least_one_neighbor": 60797,
+      "items_without_neighbors": 398,
+      "items_at_neighbor_cap": 37166,
+      "neighbor_count_distribution": {
+        "mean": 40.67940852344688,
+        "min": 1.0,
+        "p05": 10.0,
+        "p25": 32.0,
+        "p50": 50.0,
+        "p75": 50.0,
+        "p95": 50.0,
+        "p99": 50.0,
+        "max": 50.0
+      },
+      "retained_edge_support_distribution": {
+        "mean": 1.1844746007781057,
+        "min": 1.0,
+        "p05": 1.0,
+        "p25": 1.0,
+        "p50": 1.0,
+        "p75": 1.0,
+        "p95": 2.0,
+        "p99": 5.0,
+        "max": 514.0
+      },
+      "retained_edge_support_share_eq1": 0.9217576033504961,
+      "retained_edge_support_share_ge3": 0.030044242527654613,
+      "similarity_distribution": {
+        "mean": 0.009790113331970798,
+        "min": 0.0004610577824604615,
+        "p05": 0.0027225124919794536,
+        "p25": 0.005681818181818182,
+        "p50": 0.008098825512497708,
+        "p75": 0.011736313170325505,
+        "p95": 0.02142747821777417,
+        "p99": 0.036323202370082526,
+        "max": 0.4898550724637681
+      },
+      "sparsity_density_over_all_cells": 0.0006604271233523468,
+      "in_memory_bytes": 30167800,
+      "dense_equivalent_bytes_float64": 29958624200,
+      "asymmetric_edges_without_reverse_edge": 752288,
+      "asymmetric_edge_share": 0.3041776882126941,
+      "similarity_edges_seconds": 0.16091416600102093,
+      "graph_build_seconds_from_edges": 3.323170376002963,
+      "derived_by_truncation_of_top200": true,
+      "truncation_seconds": 0.016597084002569318,
+      "edges_before_truncation": 11480996,
+      "peak_rss_bytes_after_build": 1911963648,
+      "save_seconds": 0.02982716599944979,
+      "artifact": {
+        "file_sha256": "503f7bc3106fd4c09dcb6e60bcc54a00fe8ebf2d2c2e83906b7c257a5b1eb4c7",
+        "graph_fingerprint": "edc3308d448df910264d2b2cabd2483bbec835ceefe0fd316534be5b6ff65c67",
+        "file_bytes": 30168552
+      },
+      "artifact_dir": "artifacts/protocol_v1/itemknn/dev_train_to_val/M2A3_20261204T045505Z_42263ea1/itemknn_L50_g10"
+    },
+    "itemknn_L200_g10": {
+      "max_neighbors": 200,
+      "shrinkage": 10.0,
+      "nnz": 5738656,
+      "items_total": 61195,
+      "items_with_at_least_one_neighbor": 60797,
+      "items_without_neighbors": 398,
+      "items_at_neighbor_cap": 13772,
+      "neighbor_count_distribution": {
+        "mean": 94.39044689705084,
+        "min": 1.0,
+        "p05": 10.0,
+        "p25": 32.0,
+        "p50": 70.0,
+        "p75": 177.0,
+        "p95": 200.0,
+        "p99": 200.0,
+        "max": 200.0
+      },
+      "retained_edge_support_distribution": {
+        "mean": 1.133616128933325,
+        "min": 1.0,
+        "p05": 1.0,
+        "p25": 1.0,
+        "p50": 1.0,
+        "p75": 1.0,
+        "p95": 2.0,
+        "p99": 4.0,
+        "max": 514.0
+      },
+      "retained_edge_support_share_eq1": 0.9337682899968216,
+      "retained_edge_support_share_ge3": 0.022567304957815906,
+      "similarity_distribution": {
+        "mean": 0.006597379315584565,
+        "min": 0.00022651938726279936,
+        "p05": 0.0014609644239391478,
+        "p25": 0.00320412444022837,
+        "p50": 0.00505050505050505,
+        "p75": 0.008131156281817417,
+        "p95": 0.016597653257732305,
+        "p99": 0.026243194054073903,
+        "max": 0.4898550724637681
+      },
+      "sparsity_density_over_all_cells": 0.0015324217725592353,
+      "in_memory_bytes": 69353440,
+      "dense_equivalent_bytes_float64": 29958624200,
+      "asymmetric_edges_without_reverse_edge": 1413348,
+      "asymmetric_edge_share": 0.24628554142293946,
+      "similarity_edges_seconds": 0.16091416600102093,
+      "graph_build_seconds_from_edges": 3.306573292000394,
+      "derived_by_truncation_of_top200": false,
+      "truncation_seconds": null,
+      "edges_before_truncation": 11480996,
+      "peak_rss_bytes_after_build": 2057076736,
+      "save_seconds": 0.07328079100261675,
+      "artifact": {
+        "file_sha256": "e87c5c27cab19107b8c21e4d09b748218302fe4207d73d6aff23a1b5b881f8f7",
+        "graph_fingerprint": "6192001c2603741e8ed358b6b7d27be5944f704c088a9d9d0f646f29cfe6f2e4",
+        "file_bytes": 69354192
+      },
+      "artifact_dir": "artifacts/protocol_v1/itemknn/dev_train_to_val/M2A3_20261204T045505Z_42263ea1/itemknn_L200_g10"
+    }
+  },
+  "graph_verification_L50_g0": {
+    "sampled_sources": 25,
+    "neighbor_list_mismatches": 0,
+    "mismatching_sources": [],
+    "max_abs_similarity_error": 0.0,
+    "zero_support_items": 360,
+    "zero_support_items_have_no_neighbors": true
+  },
+  "graph_verification_L200_g10": {
+    "sampled_sources": 25,
+    "neighbor_list_mismatches": 0,
+    "mismatching_sources": [],
+    "max_abs_similarity_error": 0.0,
+    "zero_support_items": 360,
+    "zero_support_items_have_no_neighbors": true
+  },
+  "cold_equivalence": {
+    "users": 5261,
+    "all_slots_are_no_history_fallback": true,
+    "users_with_positive_history": 0,
+    "max_abs_metric_difference_vs_stored_historical_popularity": 0.0,
+    "reused_reference_run": null
+  },
+  "runs": [
+    {
+      "run": 1,
+      "config_id": "itemknn_L50_g0",
+      "max_neighbors": 50,
+      "shrinkage": 0.0,
+      "status": "ok",
+      "run_id": "20261204T045642Z_a3d61ea7",
+      "run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/itemknn/20261204T045642Z_a3d61ea7",
+      "mlflow_run_id": "122a4f9a0dac44438e9135c719c4c86c",
+      "ndcg_at_10_rule_b": 0.0033402640372821226,
+      "timings_sec": {
+        "recommend_rule_a": 3.0321725840003637,
+        "evaluate_ranking": 0.3165142500001821,
+        "candidate_generation_diagnostics": 3.238355417001003,
+        "verify_sample": 0.0076363339976524
+      }
+    },
+    {
+      "run": 2,
+      "config_id": "itemknn_L50_g10",
+      "max_neighbors": 50,
+      "shrinkage": 10.0,
+      "status": "ok",
+      "run_id": "20261204T045649Z_c7f2a093",
+      "run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/itemknn/20261204T045649Z_c7f2a093",
+      "mlflow_run_id": "06db61d2facd465db2b92aaa85f4e638",
+      "ndcg_at_10_rule_b": 0.010094923996864806,
+      "timings_sec": {
+        "recommend_rule_a": 2.9878118749984424,
+        "evaluate_ranking": 0.316598833000171,
+        "candidate_generation_diagnostics": 3.215185125001881,
+        "verify_sample": 0.007700250000198139
+      }
+    },
+    {
+      "run": 3,
+      "config_id": "itemknn_L200_g0",
+      "max_neighbors": 200,
+      "shrinkage": 0.0,
+      "status": "ok",
+      "run_id": "20261204T045714Z_3fd3f641",
+      "run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/itemknn/20261204T045714Z_3fd3f641",
+      "mlflow_run_id": "5acfb05ea9a04799aff177cc10c52619",
+      "ndcg_at_10_rule_b": 0.00348246425543394,
+      "timings_sec": {
+        "recommend_rule_a": 11.488856083000428,
+        "evaluate_ranking": 0.31636654199974146,
+        "candidate_generation_diagnostics": 12.407250291998935,
+        "verify_sample": 0.023557332999189384
+      }
+    },
+    {
+      "run": 4,
+      "config_id": "itemknn_L200_g10",
+      "max_neighbors": 200,
+      "shrinkage": 10.0,
+      "status": "ok",
+      "run_id": "20261204T045738Z_490d17cc",
+      "run_dir": "artifacts/protocol_v1/runs/dev_train_to_val/itemknn/20261204T045738Z_490d17cc",
+      "mlflow_run_id": "f922859b6c864fc28b6421ea988f7b84",
+      "ndcg_at_10_rule_b": 0.010309665376761661,
+      "timings_sec": {
+        "recommend_rule_a": 11.367330957997183,
+        "evaluate_ranking": 0.31794012500176905,
+        "candidate_generation_diagnostics": 12.240550582999276,
+        "verify_sample": 0.023509790997195523
+      }
+    }
+  ],
+  "peak_rss_bytes_end": 2095890432,
+  "finished_utc": "2026-12-04T04:57:38Z"
+}

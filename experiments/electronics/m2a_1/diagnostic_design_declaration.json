@@ -1,0 +1,87 @@
+{
+  "milestone": "M2a.1",
+  "diagnostic_id": "DIAG_M2A1_20261204",
+  "scope": "Validation only (dev_train_to_val); read-only diagnostics over existing M2a Implicit ALS factors; zero model training; zero Final/Test access",
+  "canonical_m2a_benchmark_id": "M2A_20261203T224805Z_6b8e6b22",
+  "canonical_m1_2_summary_run_id": "20261203T222723Z_60db58f1",
+  "expected_git_head": "576a52f",
+  "snapshot_path": "data/processed/protocol_v1/snapshots/dev_train_to_val",
+  "implicit_configs": [
+    "als_implicit_r32_reg0.05_a10",
+    "als_implicit_r32_reg0.05_a40",
+    "als_implicit_r32_reg0.2_a10",
+    "als_implicit_r32_reg0.2_a40",
+    "als_implicit_r64_reg0.05_a10",
+    "als_implicit_r64_reg0.05_a40",
+    "als_implicit_r64_reg0.2_a10",
+    "als_implicit_r64_reg0.2_a40"
+  ],
+  "experiment_a_personalization_ablation": {
+    "model_config_id": "als_implicit_r64_reg0.05_a40",
+    "cohort": "rule_b (49,584 users, identical batch order to rule_a factor users)",
+    "permutation_unit": "within each of the 5 total historical activity bins (1-2, 3-4, 5-9, 10-19, 20+)",
+    "permutation_type": "uniform deterministic derangement (zero fixed points, rejection-sampled Fisher-Yates via np.random.default_rng)",
+    "seeds": [42, 43, 44],
+    "preserved_invariants": [
+      "canonical user identities and row ordering",
+      "item factors",
+      "each user's actual all-rating seen-item history",
+      "candidate universe and relevant target sets",
+      "exact full-catalog float32 scoring and metric semantics"
+    ],
+    "paired_bootstrap": {
+      "enabled": true,
+      "num_replicates": 2000,
+      "seed": 20261204,
+      "comparison": "original per-user NDCG@10 minus mean across seeds {42, 43, 44} per-user NDCG@10",
+      "interpretation_note": "Exploratory diagnostic variability interval only; not confirmatory Test evidence or formal permutation-test p-value"
+    }
+  },
+  "experiment_b_objective_decomposition": {
+    "models": "all 8 implicit ALS configurations",
+    "precision": "float64",
+    "matrix_domain": "factorized submatrix U_model (180,118) x I_model (60,835), positives P (1,076,924), unknown pairs N_unk (10,956,399,606)",
+    "formulas": {
+      "L_positive": "(1 + alpha) * sum_P((1 - dot(x_u, y_i))^2)",
+      "L_unknown": "trace((X.T @ X) @ (Y.T @ Y)) - sum_P(dot(x_u, y_i)^2)",
+      "L_reg": "regParam * (sum_u(n_u * ||x_u||^2) + sum_i(n_i * ||y_i||^2)) with positive training counts n_u, n_i",
+      "L_total": "L_positive + L_unknown + L_reg"
+    },
+    "checks": [
+      "synthetic dense-matrix brute-force agreement",
+      "Gram trace symmetry and non-negativity",
+      "numerical cancellation ratio sum_P(s^2) / trace((X.T@X)(Y.T@Y))",
+      "finiteness and runtime warning capture"
+    ]
+  },
+  "experiment_c_score_distribution_and_temporal": {
+    "summary_models": "all 8 implicit ALS configurations",
+    "detailed_model": "als_implicit_r64_reg0.05_a40",
+    "pair_domain": "Rule B users (49,584) x factor-backed items (60,835); excluded factorless pairs reported explicitly",
+    "populations": {
+      "A_hist_pos": "All historical positive training interactions for Rule B users (320,246 pairs, 100% factor-backed)",
+      "B_hist_low": "All historical low-rating (1-3) interactions for Rule B users on factor-backed items (70,435 of 70,749)",
+      "C_matched_D": "Sampled unobserved historical pairs (no historical interaction of any rating), 5 factor-backed items per Population D pair matched to user u, seed=101 (546,385 pairs); separately tracks overlap with future Validation interactions D and E",
+      "C_uniform_rule_b": "Sampled unobserved historical pairs uniform across Rule B users, 5 factor-backed items per Rule B user, seed=102 (247,920 pairs); separately tracks overlap with D and E",
+      "D_val_pos": "Eligible future positive Validation targets for Rule B users on factor-backed items (109,277 of 109,884)",
+      "E_val_low": "Eligible future low-rating (1-3) warm Validation interactions for Rule B users on factor-backed items (15,776 of 15,988)"
+    },
+    "popularity_matched_comparison": {
+      "model": "als_implicit_r64_reg0.05_a40",
+      "seed": 103,
+      "design": "For each factor-backed target (u, i_pos) in D (109,277 pairs), sample 1 within-user control j not in S_u and not in any Validation warm interaction (D_u or E_u), factor-backed, in the same pop_tier and within +/-10% caliper on hist_pos_count (|c_j - c_i| <= floor(0.10 * c_i)); fallback to nearest same-tier eligible item if caliper empty, reporting caliper vs fallback counts separately",
+      "metrics": "mean/median/quantiles of score difference, within-user pairwise win rate P(s(u,i_pos) > s(u,j_ctrl)), pair-level AUC, stratified by item tier and user activity segment, plus secondary recent-popularity balance check"
+    },
+    "user_factor_vs_item_popularity_diagnostic": {
+      "model": "als_implicit_r64_reg0.05_a40",
+      "shuffled_seed": 42,
+      "paired_comparison": "Original vs shuffled (seed 42) scores on D, C_popmatch, and C_matched_D (1st match per D pair)",
+      "balanced_anova_grid": {
+        "n_users": 2000,
+        "n_items": 2000,
+        "seed": 104,
+        "sampling": "2,000 Rule B users uniformly without replacement x 2,000 factor-backed items uniformly without replacement; exact two-way ANOVA variance decomposition (user main effect, item main effect, user x item interaction residual) without fitting a separate predictive model"
+      }
+    }
+  }
+}

@@ -1,0 +1,1310 @@
+{
+  "benchmark_id": "M2A_20261203T224805Z_6b8e6b22",
+  "summary_run_id": "20261203T230116Z_b154ce65",
+  "selection": {
+    "basis": "Validation only (dev_train_to_val); provisional pending owner review before M2b",
+    "ranking_by_family": {
+      "als_explicit": {
+        "config_id": "als_explicit_r64_reg0.05",
+        "run_id": "20261203T225809Z_a511c196",
+        "rule_b_ndcg_at_10": 0.00022011744348959727,
+        "abs_diff_vs_recent_popularity": -0.023594795347567792,
+        "rel_lift_vs_recent_popularity": -0.9907571593723302,
+        "config": {
+          "family": "als_explicit",
+          "rank": 64,
+          "reg_param": 0.05,
+          "alpha": null,
+          "max_iter": 10,
+          "seed": 42,
+          "config_id": "als_explicit_r64_reg0.05",
+          "implicitPrefs": false,
+          "alpha_active": false
+        },
+        "grid_boundary": {
+          "rank": {
+            "value": 64,
+            "declared_values": [
+              32,
+              64
+            ],
+            "at_lower_edge": false,
+            "at_upper_edge": true,
+            "at_boundary": true,
+            "two_valued_dimension": true
+          },
+          "regParam": {
+            "value": 0.05,
+            "declared_values": [
+              0.05,
+              0.2,
+              0.8
+            ],
+            "at_lower_edge": true,
+            "at_upper_edge": false,
+            "at_boundary": true,
+            "two_valued_dimension": false
+          }
+        },
+        "num_configs_considered": 6
+      },
+      "als_implicit": {
+        "config_id": "als_implicit_r64_reg0.05_a40",
+        "run_id": "20261203T230045Z_5d86705f",
+        "rule_b_ndcg_at_10": 0.012813747024732838,
+        "abs_diff_vs_recent_popularity": -0.011001165766324553,
+        "rel_lift_vs_recent_popularity": -0.46194440697072553,
+        "config": {
+          "family": "als_implicit",
+          "rank": 64,
+          "reg_param": 0.05,
+          "alpha": 40.0,
+          "max_iter": 10,
+          "seed": 42,
+          "config_id": "als_implicit_r64_reg0.05_a40",
+          "implicitPrefs": true,
+          "alpha_active": true
+        },
+        "grid_boundary": {
+          "rank": {
+            "value": 64,
+            "declared_values": [
+              32,
+              64
+            ],
+            "at_lower_edge": false,
+            "at_upper_edge": true,
+            "at_boundary": true,
+            "two_valued_dimension": true
+          },
+          "regParam": {
+            "value": 0.05,
+            "declared_values": [
+              0.05,
+              0.2
+            ],
+            "at_lower_edge": true,
+            "at_upper_edge": false,
+            "at_boundary": true,
+            "two_valued_dimension": true
+          },
+          "alpha": {
+            "value": 40.0,
+            "declared_values": [
+              10.0,
+              40.0
+            ],
+            "at_lower_edge": false,
+            "at_upper_edge": true,
+            "at_boundary": true,
+            "two_valued_dimension": true
+          }
+        },
+        "num_configs_considered": 8
+      }
+    },
+    "explicit_rating": {
+      "config_id": "als_explicit_r64_reg0.2",
+      "run_id": "20261203T224944Z_3fc2066f",
+      "rmse": 1.417176794645767,
+      "mae": 1.1604053859453156,
+      "vs_global_mean": {
+        "rmse": {
+          "abs_diff": 0.26028559601822465,
+          "rel_diff": 0.22498710019318147
+        },
+        "mae": {
+          "abs_diff": 0.23980782752387553,
+          "rel_diff": 0.2604914876540374
+        }
+      },
+      "vs_user_item_bias": {
+        "lambda": 5.0,
+        "rmse": {
+          "abs_diff": 0.33251256903280724,
+          "rel_diff": 0.30655806763139026
+        },
+        "mae": {
+          "abs_diff": 0.3573253774222339,
+          "rel_diff": 0.444943683854588
+        }
+      },
+      "config": {
+        "family": "als_explicit",
+        "rank": 64,
+        "reg_param": 0.2,
+        "alpha": null,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_explicit_r64_reg0.2",
+        "implicitPrefs": false,
+        "alpha_active": false
+      },
+      "grid_boundary": {
+        "rank": {
+          "value": 64,
+          "declared_values": [
+            32,
+            64
+          ],
+          "at_lower_edge": false,
+          "at_upper_edge": true,
+          "at_boundary": true,
+          "two_valued_dimension": true
+        },
+        "regParam": {
+          "value": 0.2,
+          "declared_values": [
+            0.05,
+            0.2,
+            0.8
+          ],
+          "at_lower_edge": false,
+          "at_upper_edge": false,
+          "at_boundary": false,
+          "two_valued_dimension": false
+        }
+      },
+      "same_as_explicit_ranking_selection": false
+    },
+    "rules": {
+      "ranking": "max Rule B macro NDCG@10; exact ties -> lower rank -> predeclared order",
+      "rating": "min clipped Validation RMSE over the common warm pairs; exact ties -> lower rank -> predeclared order",
+      "labels": "ranking and rating selections are separate and not jointly optimized"
+    }
+  },
+  "attempt_counts": {
+    "declared": 14,
+    "ok": 14,
+    "failed": 0,
+    "not_run": 0
+  },
+  "configs": {
+    "als_explicit_r32_reg0.05": {
+      "status": "ok",
+      "config": {
+        "family": "als_explicit",
+        "rank": 32,
+        "reg_param": 0.05,
+        "alpha": null,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_explicit_r32_reg0.05",
+        "implicitPrefs": false,
+        "alpha_active": false
+      },
+      "run_id": "20261203T225654Z_2ef06130",
+      "rule_b": {
+        "precision_at_5": 2.4201355275895448e-05,
+        "recall_at_5": 6.050338818973863e-05,
+        "ndcg_at_5": 5.1436191723034455e-05,
+        "precision_at_10": 2.8234914488544695e-05,
+        "recall_at_10": 0.00013680488329568678,
+        "ndcg_at_10": 8.102874969018416e-05,
+        "precision_at_20": 2.9243304291707003e-05,
+        "recall_at_20": 0.00032570990642142623,
+        "ndcg_at_20": 0.00013519719038599355,
+        "catalog_coverage_at_10": 0.16993218400196095
+      },
+      "rule_a": {
+        "precision_at_5": 2.740476842970677e-05,
+        "recall_at_5": 6.3618212426105e-05,
+        "ndcg_at_5": 5.4745224114936975e-05,
+        "precision_at_10": 2.9362251888971542e-05,
+        "recall_at_10": 0.00013767633663495544,
+        "ndcg_at_10": 8.346771940216146e-05,
+        "precision_at_20": 3.1319735348236305e-05,
+        "recall_at_20": 0.00032820472667005965,
+        "ndcg_at_20": 0.00013908726100292064,
+        "catalog_coverage_at_10": 0.17267750633221668
+      },
+      "rating": {
+        "snapshot_id": "dev_train_to_val",
+        "num_pairs": 139795,
+        "clip_range": [
+          1.0,
+          5.0
+        ],
+        "rmse": 1.754535832605614,
+        "mae": 1.458788212017082,
+        "clipped_prediction_fraction": 0.06802818412675704,
+        "rmse_unclipped": 1.7810604873078264,
+        "mae_unclipped": 1.4839331605463346,
+        "num_unique_users": 58338,
+        "num_unique_items": 29068,
+        "missing_predictions_count": 0
+      },
+      "segments_ndcg_at_10": {
+        "1-2": 6.012539731233266e-05,
+        "3-4": 0.00020459660414941854,
+        "5-9": 2.0607142619074886e-05,
+        "10-19": 3.267262700416652e-05,
+        "20+": 0.0
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 16,
+          "recommended_slot_share": 3.2268473701193935e-05
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 3,
+          "target_level_recall": 6.393044367727913e-05,
+          "recommended_slots": 8040,
+          "recommended_slot_share": 0.016214908034849953
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 11,
+          "target_level_recall": 0.0002913367057764123,
+          "recommended_slots": 487784,
+          "recommended_slot_share": 0.9837528234914489
+        }
+      }
+    },
+    "als_explicit_r32_reg0.2": {
+      "status": "ok",
+      "config": {
+        "family": "als_explicit",
+        "rank": 32,
+        "reg_param": 0.2,
+        "alpha": null,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_explicit_r32_reg0.2",
+        "implicitPrefs": false,
+        "alpha_active": false
+      },
+      "run_id": "20261203T225721Z_73cb9152",
+      "rule_b": {
+        "precision_at_5": 3.226847370119393e-05,
+        "recall_at_5": 6.352855759922556e-05,
+        "ndcg_at_5": 4.82991512917517e-05,
+        "precision_at_10": 4.235237173281704e-05,
+        "recall_at_10": 0.00020694399627119858,
+        "ndcg_at_10": 0.00010032619417174035,
+        "precision_at_20": 3.3276863504356246e-05,
+        "recall_at_20": 0.00033318479591470875,
+        "ndcg_at_20": 0.00013583448813217106,
+        "catalog_coverage_at_10": 0.23529700138900236
+      },
+      "rule_a": {
+        "precision_at_5": 3.523470226676584e-05,
+        "recall_at_5": 6.557569588536978e-05,
+        "ndcg_at_5": 4.944740623972436e-05,
+        "precision_at_10": 4.306463610382492e-05,
+        "recall_at_10": 0.0002047745196553089,
+        "ndcg_at_10": 9.9944781140115e-05,
+        "precision_at_20": 3.3277218807501076e-05,
+        "recall_at_20": 0.00032730366285547746,
+        "ndcg_at_20": 0.00013440908149117003,
+        "catalog_coverage_at_10": 0.2392515728409184
+      },
+      "rating": {
+        "snapshot_id": "dev_train_to_val",
+        "num_pairs": 139795,
+        "clip_range": [
+          1.0,
+          5.0
+        ],
+        "rmse": 1.422321692526042,
+        "mae": 1.159329225232451,
+        "clipped_prediction_fraction": 0.02281912800887013,
+        "rmse_unclipped": 1.4340432969730674,
+        "mae_unclipped": 1.1650641426315549,
+        "num_unique_users": 58338,
+        "num_unique_items": 29068,
+        "missing_predictions_count": 0
+      },
+      "segments_ndcg_at_10": {
+        "1-2": 9.417465529012056e-05,
+        "3-4": 0.0001266603012199254,
+        "5-9": 3.855433064914711e-05,
+        "10-19": 0.00021327741115938993,
+        "20+": 8.221104465335476e-05
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 2,
+          "target_level_recall": 7.93619300821396e-05,
+          "recommended_slots": 356,
+          "recommended_slot_share": 0.000717973539851565
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 5,
+          "target_level_recall": 0.00010655073946213187,
+          "recommended_slots": 26847,
+          "recommended_slot_share": 0.05414448209099709
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 14,
+          "target_level_recall": 0.0003707921709881611,
+          "recommended_slots": 468637,
+          "recommended_slot_share": 0.9451375443691513
+        }
+      }
+    },
+    "als_explicit_r32_reg0.8": {
+      "status": "ok",
+      "config": {
+        "family": "als_explicit",
+        "rank": 32,
+        "reg_param": 0.8,
+        "alpha": null,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_explicit_r32_reg0.8",
+        "implicitPrefs": false,
+        "alpha_active": false
+      },
+      "run_id": "20261203T225741Z_6396109f",
+      "rule_b": {
+        "precision_at_5": 2.823491448854469e-05,
+        "recall_at_5": 0.00010588092933204259,
+        "ndcg_at_5": 6.956279125455977e-05,
+        "precision_at_10": 2.6218134882220077e-05,
+        "recall_at_10": 0.00015245893452573028,
+        "ndcg_at_10": 8.796981310067182e-05,
+        "precision_at_20": 5.041949015811552e-05,
+        "recall_at_20": 0.0005101377205763964,
+        "ndcg_at_20": 0.00019674321114808882,
+        "catalog_coverage_at_10": 0.0020589917476918048
+      },
+      "rule_a": {
+        "precision_at_5": 3.131973534823631e-05,
+        "recall_at_5": 0.00012234271620404808,
+        "ndcg_at_5": 7.730496499170206e-05,
+        "precision_at_10": 2.740476842970677e-05,
+        "recall_at_10": 0.00016755126276325822,
+        "ndcg_at_10": 9.51707945970268e-05,
+        "precision_at_20": 5.0894569940884e-05,
+        "recall_at_20": 0.0005175101961382214,
+        "ndcg_at_20": 0.00020206248336980363,
+        "catalog_coverage_at_10": 0.002108015360732086
+      },
+      "rating": {
+        "snapshot_id": "dev_train_to_val",
+        "num_pairs": 139795,
+        "clip_range": [
+          1.0,
+          5.0
+        ],
+        "rmse": 1.4428834185438226,
+        "mae": 1.2344168029392901,
+        "clipped_prediction_fraction": 0.016495582817697342,
+        "rmse_unclipped": 1.4486942728149015,
+        "mae_unclipped": 1.237324708022918,
+        "num_unique_users": 58338,
+        "num_unique_items": 29068,
+        "missing_predictions_count": 0
+      },
+      "segments_ndcg_at_10": {
+        "1-2": 8.560250304562683e-05,
+        "3-4": 0.00011184328338497839,
+        "5-9": 0.00010312040318267644,
+        "10-19": 4.434098877389777e-05,
+        "20+": 0.0
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 13,
+          "target_level_recall": 0.0003443070159175782,
+          "recommended_slots": 495840,
+          "recommended_slot_share": 1.0
+        }
+      }
+    },
+    "als_explicit_r64_reg0.05": {
+      "status": "ok",
+      "config": {
+        "family": "als_explicit",
+        "rank": 64,
+        "reg_param": 0.05,
+        "alpha": null,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_explicit_r64_reg0.05",
+        "implicitPrefs": false,
+        "alpha_active": false
+      },
+      "run_id": "20261203T225809Z_a511c196",
+      "rule_b": {
+        "precision_at_5": 8.067118425298485e-05,
+        "recall_at_5": 0.00023932451328385497,
+        "ndcg_at_5": 0.00019832230096008123,
+        "precision_at_10": 5.243626976444015e-05,
+        "recall_at_10": 0.00029209691298268255,
+        "ndcg_at_10": 0.00022011744348959727,
+        "precision_at_20": 4.134398192965473e-05,
+        "recall_at_20": 0.0004146883019099863,
+        "ndcg_at_20": 0.0002603000413444066,
+        "catalog_coverage_at_10": 0.15190783560748428
+      },
+      "rule_a": {
+        "precision_at_5": 8.221430528912031e-05,
+        "recall_at_5": 0.00023620300408461547,
+        "ndcg_at_5": 0.00019913035227025572,
+        "precision_at_10": 5.480953685941354e-05,
+        "recall_at_10": 0.0002923175299168722,
+        "ndcg_at_10": 0.00022249361203873356,
+        "precision_at_20": 4.208589437419254e-05,
+        "recall_at_20": 0.0004113045601907521,
+        "ndcg_at_20": 0.0002614947851983637,
+        "catalog_coverage_at_10": 0.15574801862897295
+      },
+      "rating": {
+        "snapshot_id": "dev_train_to_val",
+        "num_pairs": 139795,
+        "clip_range": [
+          1.0,
+          5.0
+        ],
+        "rmse": 1.6535788616002118,
+        "mae": 1.3771113368206696,
+        "clipped_prediction_fraction": 0.05263421438534998,
+        "rmse_unclipped": 1.6728553484185302,
+        "mae_unclipped": 1.3943500392597918,
+        "num_unique_users": 58338,
+        "num_unique_items": 29068,
+        "missing_predictions_count": 0
+      },
+      "segments_ndcg_at_10": {
+        "1-2": 0.00023690709302503373,
+        "3-4": 0.00031401537686374784,
+        "5-9": 0.000205732547703871,
+        "10-19": 0.00014293378654399384,
+        "20+": 0.0
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 1,
+          "target_level_recall": 3.96809650410698e-05,
+          "recommended_slots": 38,
+          "recommended_slot_share": 7.663762504033559e-05
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 6,
+          "target_level_recall": 0.00012786088735455825,
+          "recommended_slots": 4702,
+          "recommended_slot_share": 0.009482897708938367
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 19,
+          "target_level_recall": 0.0005032179463410758,
+          "recommended_slots": 491100,
+          "recommended_slot_share": 0.9904404646660213
+        }
+      }
+    },
+    "als_explicit_r64_reg0.2": {
+      "status": "ok",
+      "config": {
+        "family": "als_explicit",
+        "rank": 64,
+        "reg_param": 0.2,
+        "alpha": null,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_explicit_r64_reg0.2",
+        "implicitPrefs": false,
+        "alpha_active": false
+      },
+      "run_id": "20261203T224944Z_3fc2066f",
+      "rule_b": {
+        "precision_at_5": 5.243626976444013e-05,
+        "recall_at_5": 0.00012222201537303182,
+        "ndcg_at_5": 8.211968958090261e-05,
+        "precision_at_10": 5.848660858341401e-05,
+        "recall_at_10": 0.00029552100583078315,
+        "ndcg_at_10": 0.00014336514031380946,
+        "precision_at_20": 4.8402710551790896e-05,
+        "recall_at_20": 0.0004851463073873529,
+        "ndcg_at_20": 0.00019849589017405508,
+        "catalog_coverage_at_10": 0.20835035542119454
+      },
+      "rule_a": {
+        "precision_at_5": 5.0894569940883995e-05,
+        "recall_at_5": 0.0001186285168198021,
+        "ndcg_at_5": 7.970525561170331e-05,
+        "precision_at_10": 5.872450377794308e-05,
+        "recall_at_10": 0.0002966196913658057,
+        "ndcg_at_10": 0.00014293629411066047,
+        "precision_at_20": 4.893708648161923e-05,
+        "recall_at_20": 0.00048458471020425373,
+        "ndcg_at_20": 0.00019803823880115956,
+        "catalog_coverage_at_10": 0.2135631996078111
+      },
+      "rating": {
+        "snapshot_id": "dev_train_to_val",
+        "num_pairs": 139795,
+        "clip_range": [
+          1.0,
+          5.0
+        ],
+        "rmse": 1.417176794645767,
+        "mae": 1.1604053859453156,
+        "clipped_prediction_fraction": 0.021080868414464035,
+        "rmse_unclipped": 1.4290140883357885,
+        "mae_unclipped": 1.1659804581910578,
+        "num_unique_users": 58338,
+        "num_unique_items": 29068,
+        "missing_predictions_count": 0
+      },
+      "segments_ndcg_at_10": {
+        "1-2": 0.000182277113621919,
+        "3-4": 0.00010235485097380187,
+        "5-9": 0.00012479534075812444,
+        "10-19": 0.00028507674166895796,
+        "20+": 2.9201590994932463e-05
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 2,
+          "target_level_recall": 7.93619300821396e-05,
+          "recommended_slots": 420,
+          "recommended_slot_share": 0.0008470474346563407
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 9,
+          "target_level_recall": 0.00019179133103183735,
+          "recommended_slots": 22654,
+          "recommended_slot_share": 0.04568812520167796
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 18,
+          "target_level_recall": 0.00047673279127049287,
+          "recommended_slots": 472766,
+          "recommended_slot_share": 0.9534648273636657
+        }
+      }
+    },
+    "als_explicit_r64_reg0.8": {
+      "status": "ok",
+      "config": {
+        "family": "als_explicit",
+        "rank": 64,
+        "reg_param": 0.8,
+        "alpha": null,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_explicit_r64_reg0.8",
+        "implicitPrefs": false,
+        "alpha_active": false
+      },
+      "run_id": "20261203T225829Z_fe6bd011",
+      "rule_b": {
+        "precision_at_5": 2.823491448854469e-05,
+        "recall_at_5": 0.00010588092933204259,
+        "ndcg_at_5": 6.956279125455977e-05,
+        "precision_at_10": 2.6218134882220073e-05,
+        "recall_at_10": 0.0001692654312451021,
+        "ndcg_at_10": 9.199683243960655e-05,
+        "precision_at_20": 4.7394320748628586e-05,
+        "recall_at_20": 0.00047904570164555854,
+        "ndcg_at_20": 0.0001885005850786884,
+        "catalog_coverage_at_10": 0.0015524144129422338
+      },
+      "rule_a": {
+        "precision_at_5": 3.131973534823631e-05,
+        "recall_at_5": 0.00012234271620404808,
+        "ndcg_at_5": 7.730496499170206e-05,
+        "precision_at_10": 2.740476842970677e-05,
+        "recall_at_10": 0.00018386362492379794,
+        "ndcg_at_10": 9.907941392329504e-05,
+        "precision_at_20": 4.795834475198685e-05,
+        "recall_at_20": 0.000487332326141223,
+        "ndcg_at_20": 0.00019409098566672395,
+        "catalog_coverage_at_10": 0.0016668028433695563
+      },
+      "rating": {
+        "snapshot_id": "dev_train_to_val",
+        "num_pairs": 139795,
+        "clip_range": [
+          1.0,
+          5.0
+        ],
+        "rmse": 1.44278647036725,
+        "mae": 1.2343041169200408,
+        "clipped_prediction_fraction": 0.0165456561393469,
+        "rmse_unclipped": 1.448893193929011,
+        "mae_unclipped": 1.237323297954163,
+        "num_unique_users": 58338,
+        "num_unique_items": 29068,
+        "missing_predictions_count": 0
+      },
+      "segments_ndcg_at_10": {
+        "1-2": 8.560250304562683e-05,
+        "3-4": 0.00011227376649336649,
+        "5-9": 0.00011443056594827525,
+        "10-19": 4.434098877389777e-05,
+        "20+": 0.0
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 13,
+          "target_level_recall": 0.0003443070159175782,
+          "recommended_slots": 495840,
+          "recommended_slot_share": 1.0
+        }
+      }
+    },
+    "als_implicit_r32_reg0.05_a10": {
+      "status": "ok",
+      "config": {
+        "family": "als_implicit",
+        "rank": 32,
+        "reg_param": 0.05,
+        "alpha": 10.0,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_implicit_r32_reg0.05_a10",
+        "implicitPrefs": true,
+        "alpha_active": true
+      },
+      "run_id": "20261203T225852Z_9010a194",
+      "rule_b": {
+        "precision_at_5": 0.005574378831881254,
+        "recall_at_5": 0.012025585323129659,
+        "ndcg_at_5": 0.010188478776573128,
+        "precision_at_10": 0.004434898354307842,
+        "recall_at_10": 0.019186453626176894,
+        "ndcg_at_10": 0.012751337840635448,
+        "precision_at_20": 0.0034265085511455315,
+        "recall_at_20": 0.029567351466167353,
+        "ndcg_at_20": 0.015918745611914132,
+        "catalog_coverage_at_10": 0.00969033417762889
+      },
+      "rule_a": {
+        "precision_at_5": 0.005621892495008418,
+        "recall_at_5": 0.01202315150726532,
+        "ndcg_at_5": 0.01020660736257,
+        "precision_at_10": 0.0044845946051755865,
+        "recall_at_10": 0.019237251141965516,
+        "ndcg_at_10": 0.012795931153233735,
+        "precision_at_20": 0.0035048741338135694,
+        "recall_at_20": 0.02997951692346217,
+        "ndcg_at_20": 0.01608867823923533,
+        "catalog_coverage_at_10": 0.00969033417762889
+      },
+      "rating": null,
+      "segments_ndcg_at_10": {
+        "1-2": 0.014115538030690489,
+        "3-4": 0.01314035475089,
+        "5-9": 0.01274857022416342,
+        "10-19": 0.011823967984818077,
+        "20+": 0.009721216457542724
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 2166,
+          "target_level_recall": 0.08594897027895719,
+          "recommended_slots": 492847,
+          "recommended_slot_share": 0.9939637786382705
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 33,
+          "target_level_recall": 0.0007032348804500703,
+          "recommended_slots": 2993,
+          "recommended_slot_share": 0.00603622136172959
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        }
+      }
+    },
+    "als_implicit_r32_reg0.05_a40": {
+      "status": "ok",
+      "config": {
+        "family": "als_implicit",
+        "rank": 32,
+        "reg_param": 0.05,
+        "alpha": 40.0,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_implicit_r32_reg0.05_a40",
+        "implicitPrefs": true,
+        "alpha_active": true
+      },
+      "run_id": "20261203T225914Z_c467fdfa",
+      "rule_b": {
+        "precision_at_5": 0.005255727654081961,
+        "recall_at_5": 0.011367727029598037,
+        "ndcg_at_5": 0.009706198563512144,
+        "precision_at_10": 0.004249354630525977,
+        "recall_at_10": 0.018271723693318982,
+        "ndcg_at_10": 0.012206233538805643,
+        "precision_at_20": 0.003334745079057761,
+        "recall_at_20": 0.02883162882310005,
+        "ndcg_at_20": 0.015419829345600858,
+        "catalog_coverage_at_10": 0.018302148868371598
+      },
+      "rule_a": {
+        "precision_at_5": 0.005312610108444585,
+        "recall_at_5": 0.01138463516959019,
+        "ndcg_at_5": 0.009738506863716774,
+        "precision_at_10": 0.004304506126923227,
+        "recall_at_10": 0.018349415551180828,
+        "ndcg_at_10": 0.01226685368187311,
+        "precision_at_20": 0.003415808636417022,
+        "recall_at_20": 0.029265425557259122,
+        "ndcg_at_20": 0.015604430810411836,
+        "catalog_coverage_at_10": 0.018302148868371598
+      },
+      "rating": null,
+      "segments_ndcg_at_10": {
+        "1-2": 0.012995568561173608,
+        "3-4": 0.012837891062009308,
+        "5-9": 0.01185337922636835,
+        "10-19": 0.011712242643437778,
+        "20+": 0.010394599339158863
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 2016,
+          "target_level_recall": 0.07999682552279672,
+          "recommended_slots": 479435,
+          "recommended_slot_share": 0.9669147305582446
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 91,
+          "target_level_recall": 0.0019392234582108,
+          "recommended_slots": 16405,
+          "recommended_slot_share": 0.033085269441755404
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        }
+      }
+    },
+    "als_implicit_r32_reg0.2_a10": {
+      "status": "ok",
+      "config": {
+        "family": "als_implicit",
+        "rank": 32,
+        "reg_param": 0.2,
+        "alpha": 10.0,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_implicit_r32_reg0.2_a10",
+        "implicitPrefs": true,
+        "alpha_active": true
+      },
+      "run_id": "20261203T225936Z_d1892cf4",
+      "rule_b": {
+        "precision_at_5": 0.0055864795095191995,
+        "recall_at_5": 0.012223485095993126,
+        "ndcg_at_5": 0.010177061106887826,
+        "precision_at_10": 0.004406663439819297,
+        "recall_at_10": 0.019010205438521006,
+        "ndcg_at_10": 0.01262691103647932,
+        "precision_at_20": 0.0034103743142949337,
+        "recall_at_20": 0.029404329155790818,
+        "ndcg_at_20": 0.015798572421050785,
+        "catalog_coverage_at_10": 0.01003349946891086
+      },
+      "rule_a": {
+        "precision_at_5": 0.005633637395764007,
+        "recall_at_5": 0.012215232749438565,
+        "ndcg_at_5": 0.010195525388375972,
+        "precision_at_10": 0.0044571898367458795,
+        "recall_at_10": 0.0190661848980488,
+        "ndcg_at_10": 0.012675162671511201,
+        "precision_at_20": 0.0034892142661394517,
+        "recall_at_20": 0.02982128769749596,
+        "ndcg_at_20": 0.015972038308613084,
+        "catalog_coverage_at_10": 0.01003349946891086
+      },
+      "rating": null,
+      "segments_ndcg_at_10": {
+        "1-2": 0.01403861611996377,
+        "3-4": 0.013257755955113566,
+        "5-9": 0.012630181959946862,
+        "10-19": 0.011343834697998477,
+        "20+": 0.009126885346616482
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 2147,
+          "target_level_recall": 0.08519503194317686,
+          "recommended_slots": 492130,
+          "recommended_slot_share": 0.9925177476605357
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 38,
+          "target_level_recall": 0.0008097856199122022,
+          "recommended_slots": 3710,
+          "recommended_slot_share": 0.007482252339464343
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        }
+      }
+    },
+    "als_implicit_r32_reg0.2_a40": {
+      "status": "ok",
+      "config": {
+        "family": "als_implicit",
+        "rank": 32,
+        "reg_param": 0.2,
+        "alpha": 40.0,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_implicit_r32_reg0.2_a40",
+        "implicitPrefs": true,
+        "alpha_active": true
+      },
+      "run_id": "20261203T225959Z_edffc5af",
+      "rule_b": {
+        "precision_at_5": 0.00527186189093256,
+        "recall_at_5": 0.011361908780495667,
+        "ndcg_at_5": 0.009727030528389668,
+        "precision_at_10": 0.004239270732494353,
+        "recall_at_10": 0.01816221161783828,
+        "ndcg_at_10": 0.012190044712174636,
+        "precision_at_20": 0.003332728299451436,
+        "recall_at_20": 0.028638182108509182,
+        "ndcg_at_20": 0.015396760362800353,
+        "catalog_coverage_at_10": 0.018220442846637798
+      },
+      "rule_a": {
+        "precision_at_5": 0.0053282699761187016,
+        "recall_at_5": 0.01137898798516604,
+        "ndcg_at_5": 0.00975872633962969,
+        "precision_at_10": 0.0042947187096269036,
+        "recall_at_10": 0.0182431232842068,
+        "ndcg_at_10": 0.012251140829434633,
+        "precision_at_20": 0.0034138511529577583,
+        "recall_at_20": 0.02907766644720404,
+        "ndcg_at_20": 0.015582040088038185,
+        "catalog_coverage_at_10": 0.018220442846637798
+      },
+      "rating": null,
+      "segments_ndcg_at_10": {
+        "1-2": 0.012999449851952168,
+        "3-4": 0.012768458245123435,
+        "5-9": 0.012014568064696364,
+        "10-19": 0.01159363418664218,
+        "20+": 0.00985188932860206
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 2005,
+          "target_level_recall": 0.07956033490734495,
+          "recommended_slots": 478724,
+          "recommended_slot_share": 0.9654808002581478
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 97,
+          "target_level_recall": 0.0020670843455653583,
+          "recommended_slots": 17116,
+          "recommended_slot_share": 0.03451919974185221
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        }
+      }
+    },
+    "als_implicit_r64_reg0.05_a10": {
+      "status": "ok",
+      "config": {
+        "family": "als_implicit",
+        "rank": 64,
+        "reg_param": 0.05,
+        "alpha": 10.0,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_implicit_r64_reg0.05_a10",
+        "implicitPrefs": true,
+        "alpha_active": true
+      },
+      "run_id": "20261203T230022Z_b53f4896",
+      "rule_b": {
+        "precision_at_5": 0.00547353985156502,
+        "recall_at_5": 0.011859464540676124,
+        "ndcg_at_5": 0.010217501181828067,
+        "precision_at_10": 0.004194901581155212,
+        "recall_at_10": 0.018145679738834183,
+        "ndcg_at_10": 0.0124230723379278,
+        "precision_at_20": 0.003300459825750242,
+        "recall_at_20": 0.029091942716202825,
+        "ndcg_at_20": 0.015702384209067385,
+        "catalog_coverage_at_10": 0.016717052046735844
+      },
+      "rule_a": {
+        "precision_at_5": 0.005524018322045178,
+        "recall_at_5": 0.011861914908643856,
+        "ndcg_at_5": 0.010234776468433852,
+        "precision_at_10": 0.00425165407352308,
+        "recall_at_10": 0.01822707746561581,
+        "ndcg_at_10": 0.012477317116388885,
+        "precision_at_20": 0.0033825314176095214,
+        "recall_at_20": 0.029518085857059614,
+        "ndcg_at_20": 0.015878678164875374,
+        "catalog_coverage_at_10": 0.016717052046735844
+      },
+      "rating": null,
+      "segments_ndcg_at_10": {
+        "1-2": 0.012602242433897484,
+        "3-4": 0.01286922776983908,
+        "5-9": 0.013003404408444854,
+        "10-19": 0.010598991373530467,
+        "20+": 0.010824672989117282
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 1947,
+          "target_level_recall": 0.0772588389349629,
+          "recommended_slots": 473490,
+          "recommended_slot_share": 0.9549249757986448
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 133,
+          "target_level_recall": 0.0028342496696927076,
+          "recommended_slots": 22350,
+          "recommended_slot_share": 0.04507502420135528
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        }
+      }
+    },
+    "als_implicit_r64_reg0.05_a40": {
+      "status": "ok",
+      "config": {
+        "family": "als_implicit",
+        "rank": 64,
+        "reg_param": 0.05,
+        "alpha": 40.0,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_implicit_r64_reg0.05_a40",
+        "implicitPrefs": true,
+        "alpha_active": true
+      },
+      "run_id": "20261203T230045Z_5d86705f",
+      "rule_b": {
+        "precision_at_5": 0.0056792513714101316,
+        "recall_at_5": 0.011892180944007808,
+        "ndcg_at_5": 0.01033036966795162,
+        "precision_at_10": 0.004402629880606647,
+        "recall_at_10": 0.018988368852771872,
+        "ndcg_at_10": 0.012813747024732838,
+        "precision_at_20": 0.0032853339787028073,
+        "recall_at_20": 0.02847341836913443,
+        "ndcg_at_20": 0.015690045411511762,
+        "catalog_coverage_at_10": 0.03173461884140861
+      },
+      "rule_a": {
+        "precision_at_5": 0.005723681634890185,
+        "recall_at_5": 0.01189366940386365,
+        "ndcg_at_5": 0.010344326462873627,
+        "precision_at_10": 0.00445327486982735,
+        "recall_at_10": 0.019044990338525927,
+        "ndcg_at_10": 0.012856505419848561,
+        "precision_at_20": 0.003367850291665036,
+        "recall_at_20": 0.028917746992692873,
+        "ndcg_at_20": 0.015866702145261428,
+        "catalog_coverage_at_10": 0.03173461884140861
+      },
+      "rating": null,
+      "segments_ndcg_at_10": {
+        "1-2": 0.013271482551468079,
+        "3-4": 0.014017185433709433,
+        "5-9": 0.012448804248009416,
+        "10-19": 0.011900736217079915,
+        "20+": 0.0101984872965611
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 1947,
+          "target_level_recall": 0.0772588389349629,
+          "recommended_slots": 446558,
+          "recommended_slot_share": 0.90060906744111
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 236,
+          "target_level_recall": 0.005029194902612624,
+          "recommended_slots": 49282,
+          "recommended_slot_share": 0.09939093255888996
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        }
+      }
+    },
+    "als_implicit_r64_reg0.2_a10": {
+      "status": "ok",
+      "config": {
+        "family": "als_implicit",
+        "rank": 64,
+        "reg_param": 0.2,
+        "alpha": 10.0,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_implicit_r64_reg0.2_a10",
+        "implicitPrefs": true,
+        "alpha_active": true
+      },
+      "run_id": "20261203T225007Z_08810808",
+      "rule_b": {
+        "precision_at_5": 0.005469506292352371,
+        "recall_at_5": 0.011775596445984289,
+        "ndcg_at_5": 0.010204939860885316,
+        "precision_at_10": 0.004180784123910939,
+        "recall_at_10": 0.018194793282040204,
+        "ndcg_at_10": 0.012441558647511144,
+        "precision_at_20": 0.003284325588899645,
+        "recall_at_20": 0.02891334498023973,
+        "ndcg_at_20": 0.015675651599815738,
+        "catalog_coverage_at_10": 0.01706021733801781
+      },
+      "rule_a": {
+        "precision_at_5": 0.0055201033551266505,
+        "recall_at_5": 0.011780512653481977,
+        "ndcg_at_5": 0.01022258446793224,
+        "precision_at_10": 0.004237951689308226,
+        "recall_at_10": 0.01827474700181609,
+        "ndcg_at_10": 0.01249525990256084,
+        "precision_at_20": 0.0033668715499354032,
+        "recall_at_20": 0.029344739144848943,
+        "ndcg_at_20": 0.01585273153180303,
+        "catalog_coverage_at_10": 0.01706021733801781
+      },
+      "rating": null,
+      "segments_ndcg_at_10": {
+        "1-2": 0.012596664132723772,
+        "3-4": 0.012822754380133994,
+        "5-9": 0.013092399657323589,
+        "10-19": 0.010636862267502855,
+        "20+": 0.010778764765500822
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 1937,
+          "target_level_recall": 0.0768620292845522,
+          "recommended_slots": 471874,
+          "recommended_slot_share": 0.9516658599548241
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 136,
+          "target_level_recall": 0.0028981801133699868,
+          "recommended_slots": 23966,
+          "recommended_slot_share": 0.04833414004517586
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        }
+      }
+    },
+    "als_implicit_r64_reg0.2_a40": {
+      "status": "ok",
+      "config": {
+        "family": "als_implicit",
+        "rank": 64,
+        "reg_param": 0.2,
+        "alpha": 40.0,
+        "max_iter": 10,
+        "seed": 42,
+        "config_id": "als_implicit_r64_reg0.2_a40",
+        "implicitPrefs": true,
+        "alpha_active": true
+      },
+      "run_id": "20261203T230108Z_ba451f10",
+      "rule_b": {
+        "precision_at_5": 0.0056469828977089385,
+        "recall_at_5": 0.011901040004930035,
+        "ndcg_at_5": 0.0103345262458796,
+        "precision_at_10": 0.004358260729267507,
+        "recall_at_10": 0.01890572739541913,
+        "ndcg_at_10": 0.012763869487549885,
+        "precision_at_20": 0.003293401097128107,
+        "recall_at_20": 0.028619237438666022,
+        "ndcg_at_20": 0.015703740308677404,
+        "catalog_coverage_at_10": 0.03209412533703734
+      },
+      "rule_a": {
+        "precision_at_5": 0.005692361899541948,
+        "recall_at_5": 0.011902267995978275,
+        "ndcg_at_5": 0.010348360831584838,
+        "precision_at_10": 0.004410210233723526,
+        "recall_at_10": 0.01896477865584617,
+        "ndcg_at_10": 0.012808094352165053,
+        "precision_at_20": 0.0033756802255020943,
+        "recall_at_20": 0.029059278777206328,
+        "ndcg_at_20": 0.0158799943932562,
+        "catalog_coverage_at_10": 0.03209412533703734
+      },
+      "rating": null,
+      "segments_ndcg_at_10": {
+        "1-2": 0.013219037601874435,
+        "3-4": 0.0139043442247417,
+        "5-9": 0.012537370267668926,
+        "10-19": 0.011629649904266341,
+        "20+": 0.010178140887768595
+      },
+      "tiers": {
+        "head": {
+          "catalog_items": 611,
+          "relevant_targets": 25201,
+          "retrieved_targets": 1920,
+          "target_level_recall": 0.07618745287885402,
+          "recommended_slots": 443258,
+          "recommended_slot_share": 0.8939536947402388
+        },
+        "mid_tail": {
+          "catalog_items": 11628,
+          "relevant_targets": 46926,
+          "retrieved_targets": 241,
+          "target_level_recall": 0.005135745642074756,
+          "recommended_slots": 52582,
+          "recommended_slot_share": 0.10604630525976122
+        },
+        "tail": {
+          "catalog_items": 48956,
+          "relevant_targets": 37757,
+          "retrieved_targets": 0,
+          "target_level_recall": 0.0,
+          "recommended_slots": 0,
+          "recommended_slot_share": 0.0
+        }
+      }
+    }
+  },
+  "references": {
+    "baseline_summary_run_id": "20261203T222723Z_60db58f1",
+    "run_ids": {
+      "recent_popularity": "20261203T222721Z_9a6a3f32",
+      "historical_popularity": "20261203T222720Z_8e2d5682",
+      "global_mean": "20261203T222721Z_3819c8a9",
+      "user_item_bias": "20261203T222722Z_e39efbe3"
+    },
+    "recent_popularity_rule_b_ndcg_at_10": 0.02381491279105739,
+    "historical_popularity_rule_b_ndcg_at_10": 0.014682804476546692,
+    "global_mean_rmse": 1.1568911986275423,
+    "user_item_bias_rmse": 1.0846642256129597,
+    "user_item_bias_lambda": 5.0
+  }
+}

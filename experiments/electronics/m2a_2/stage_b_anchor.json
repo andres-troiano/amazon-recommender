@@ -1,0 +1,104 @@
+{
+  "declaration_sha256": "fb806b2cd057090d6b357708b8b0573325d789bf29feea59ef7cbe124d30f057",
+  "benchmark_id": "M2A2_20261204T042014Z_59163d3a",
+  "stage_a_table": [
+    {
+      "run": 1,
+      "config_id": "als_implicit_r64_reg1_a40",
+      "rank": 64,
+      "status": "ok",
+      "ndcg_at_10_rule_b": 0.012749607174900257,
+      "degenerate": false,
+      "meaningful": true,
+      "degeneracy_flags": {
+        "D1_collapsed_norms": false,
+        "D2_positives_not_fitted": false,
+        "D3_effectively_constant_scores": false,
+        "D4_excessive_ties": false
+      }
+    },
+    {
+      "run": 2,
+      "config_id": "als_implicit_r64_reg3_a40",
+      "rank": 64,
+      "status": "ok",
+      "ndcg_at_10_rule_b": 0.012301599984126457,
+      "degenerate": false,
+      "meaningful": true,
+      "degeneracy_flags": {
+        "D1_collapsed_norms": false,
+        "D2_positives_not_fitted": false,
+        "D3_effectively_constant_scores": false,
+        "D4_excessive_ties": false
+      }
+    },
+    {
+      "run": 3,
+      "config_id": "als_implicit_r64_reg1_a120",
+      "rank": 64,
+      "status": "ok",
+      "ndcg_at_10_rule_b": 0.012035700699521057,
+      "degenerate": false,
+      "meaningful": true,
+      "degeneracy_flags": {
+        "D1_collapsed_norms": false,
+        "D2_positives_not_fitted": false,
+        "D3_effectively_constant_scores": false,
+        "D4_excessive_ties": false
+      }
+    },
+    {
+      "run": 4,
+      "config_id": "als_implicit_r64_reg3_a120",
+      "rank": 64,
+      "status": "ok",
+      "ndcg_at_10_rule_b": 0.012140645671759166,
+      "degenerate": false,
+      "meaningful": true,
+      "degeneracy_flags": {
+        "D1_collapsed_norms": false,
+        "D2_positives_not_fitted": false,
+        "D3_effectively_constant_scores": false,
+        "D4_excessive_ties": false
+      }
+    },
+    {
+      "run": 5,
+      "config_id": "als_implicit_r64_reg1_a400",
+      "rank": 64,
+      "status": "ok",
+      "ndcg_at_10_rule_b": 0.010378438603864462,
+      "degenerate": false,
+      "meaningful": true,
+      "degeneracy_flags": {
+        "D1_collapsed_norms": false,
+        "D2_positives_not_fitted": false,
+        "D3_effectively_constant_scores": false,
+        "D4_excessive_ties": false
+      }
+    },
+    {
+      "run": 6,
+      "config_id": "als_implicit_r64_reg3_a400",
+      "rank": 64,
+      "status": "ok",
+      "ndcg_at_10_rule_b": 0.01041406245943364,
+      "degenerate": false,
+      "meaningful": true,
+      "degeneracy_flags": {
+        "D1_collapsed_norms": false,
+        "D2_positives_not_fitted": false,
+        "D3_effectively_constant_scores": false,
+        "D4_excessive_ties": false
+      }
+    }
+  ],
+  "status": "anchor_selected",
+  "anchor_run": 1,
+  "anchor_config_id": "als_implicit_r64_reg1_a40",
+  "anchor_ndcg_at_10_rule_b": 0.012749607174900257,
+  "exact_tie_with_another_run": false,
+  "run_7_config_id": "als_implicit_r64_reg1_a40_it30",
+  "run_8_config_id": "als_implicit_r32_reg1_a40",
+  "note": "anchor fixed here; not to be redefined after observing run 7 or 8"
+}

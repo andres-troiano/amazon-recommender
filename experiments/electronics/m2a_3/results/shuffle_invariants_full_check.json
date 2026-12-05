@@ -1,0 +1,10 @@
+{
+  "users": 49584,
+  "users_with_a_recommended_item_in_recipient_seen_mask": 0,
+  "fixed_points": 0,
+  "donor_in_same_activity_bin_for_all_users": true,
+  "donor_histories_nonempty_for_all_users": true,
+  "recipient_identity_preserved": true,
+  "donor_is_permutation_of_cohort": true,
+  "max_donor_history_timestamp_before_cutoff": true
+}

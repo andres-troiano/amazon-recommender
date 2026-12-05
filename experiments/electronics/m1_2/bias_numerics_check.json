@@ -1,0 +1,58 @@
+{
+  "1.0": {
+    "objective_reported": 1247967.6057668838,
+    "objective_independent_np_sum": 1247967.6057668831,
+    "abs_diff": 6.984919309616089e-10,
+    "max_abs_gradient_user": 0.0002698162896622447,
+    "max_abs_gradient_item": 5.623501664331343e-12,
+    "all_finite": true,
+    "n_warnings": 414,
+    "warning_kinds": [
+      "divide by zero encountered in matmul",
+      "invalid value encountered in matmul",
+      "overflow encountered in matmul"
+    ]
+  },
+  "5.0": {
+    "objective_reported": 1425029.9071666033,
+    "objective_independent_np_sum": 1425029.9071666035,
+    "abs_diff": 2.3283064365386963e-10,
+    "max_abs_gradient_user": 0.0001571167031835241,
+    "max_abs_gradient_item": 1.970867913314578e-12,
+    "all_finite": true,
+    "n_warnings": 162,
+    "warning_kinds": [
+      "divide by zero encountered in matmul",
+      "invalid value encountered in matmul",
+      "overflow encountered in matmul"
+    ]
+  },
+  "20.0": {
+    "objective_reported": 1628665.6114876464,
+    "objective_independent_np_sum": 1628665.611487646,
+    "abs_diff": 4.656612873077393e-10,
+    "max_abs_gradient_user": 6.224350738248674e-05,
+    "max_abs_gradient_item": 2.1156409957256983e-12,
+    "all_finite": true,
+    "n_warnings": 90,
+    "warning_kinds": [
+      "divide by zero encountered in matmul",
+      "invalid value encountered in matmul",
+      "overflow encountered in matmul"
+    ]
+  },
+  "50.0": {
+    "objective_reported": 1738673.6624841674,
+    "objective_independent_np_sum": 1738673.6624841671,
+    "abs_diff": 2.3283064365386963e-10,
+    "max_abs_gradient_user": 1.2643811002188698e-05,
+    "max_abs_gradient_item": 2.6965096822095802e-12,
+    "all_finite": true,
+    "n_warnings": 72,
+    "warning_kinds": [
+      "divide by zero encountered in matmul",
+      "invalid value encountered in matmul",
+      "overflow encountered in matmul"
+    ]
+  }
+}
