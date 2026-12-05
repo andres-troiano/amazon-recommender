@@ -28,6 +28,26 @@ from ranker import rank_category_conditioned_popularity
 from src.evaluation.baselines import recommend_popularity_cohort
 from src.evaluation.snapshots import CohortTargets, HistoryArtifacts, load_history_artifacts
 
+ITEM_CATEGORIES_DEV = (
+    REPO / "experiments/electronics/electronics_reformulation/results/item_categories_dev.parquet"
+)
+
+
+def _require_dev_category_artifacts() -> None:
+    """Skip integration checks that need gitignored derived category tables / local snapshots."""
+    pop = DEV_SNAPSHOT_DIR / "history" / "item_popularity.parquet"
+    if not ITEM_CATEGORIES_DEV.is_file():
+        pytest.skip(
+            "optional private artifact missing: "
+            "experiments/electronics/electronics_reformulation/results/item_categories_dev.parquet "
+            "(gitignored derived category table; regenerate via reformulation pipeline)"
+        )
+    if not pop.is_file():
+        pytest.skip(
+            "optional local snapshot missing: "
+            f"{pop.relative_to(REPO)} (run build-snapshots for Electronics g1)"
+        )
+
 
 def _make_toy_history() -> Tuple[HistoryArtifacts, np.ndarray]:
     n_users = 5
@@ -175,6 +195,7 @@ def test_disabled_personalization_matches_recent_popularity_toy():
 
 
 def test_disabled_personalization_matches_recent_popularity_real_history():
+    _require_dev_category_artifacts()
     hist = load_history_artifacts(DEV_SNAPSHOT_DIR)
     item_pop = (
         pq.read_table(

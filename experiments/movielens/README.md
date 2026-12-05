@@ -2,6 +2,8 @@
 
 Public copies of the MovieLens 1M experimental research program migrated from the private `docs/local/` archive (Stage 4d).
 
+Scientific reports: [`../../docs/research/README.md`](../../docs/research/README.md) · Reproducibility: [`../../docs/reproducibility.md`](../../docs/reproducibility.md) · Project overview: [`../../README.md`](../../README.md)
+
 Public availability of these scripts and aggregates is **not** verified end-to-end reproduction. Experimental research remains closed: no new training, scoring, tuning, or model selection is authorized here.
 
 ## Research progression

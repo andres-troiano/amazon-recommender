@@ -2,6 +2,8 @@
 
 Public scientific documentation for the Amazon Electronics and MovieLens 1M research programs.
 
+Project overview: [`../../README.md`](../../README.md) · Reproducibility: [`../reproducibility.md`](../reproducibility.md) · Datasets: [`../../data/README.md`](../../data/README.md)
+
 Experimental assets live under [`experiments/electronics/`](../../experiments/electronics/) and [`experiments/movielens/`](../../experiments/movielens/). This directory holds **reports and navigation**, not duplicated figure or result trees.
 
 **Recommended detailed starting points**

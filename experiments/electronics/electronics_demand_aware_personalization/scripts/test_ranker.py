@@ -21,7 +21,15 @@ from data_ops import (
     load_dev_snapshot,
     load_l2_categories,
 )
-from lib import DEV_SNAPSHOT_DIR, FINAL_SNAPSHOT_DIR, ML1M_DATA_DIR, derangement_within_strata, install_read_guard
+from lib import (
+    DEV_SNAPSHOT_DIR,
+    FINAL_SNAPSHOT_DIR,
+    ITEM_CATEGORIES_PARQUET,
+    ML1M_DATA_DIR,
+    REPO,
+    derangement_within_strata,
+    install_read_guard,
+)
 from ranker import (
     category_affinity,
     category_demand_prior,
@@ -42,6 +50,22 @@ assert _spec is not None and _spec.loader is not None
 _stage_c_mod = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(_stage_c_mod)
 rank_category_conditioned_popularity = _stage_c_mod.rank_category_conditioned_popularity
+
+
+def _require_dev_category_artifacts() -> None:
+    """Skip integration checks that need gitignored derived category tables / local snapshots."""
+    pop = DEV_SNAPSHOT_DIR / "history" / "item_popularity.parquet"
+    if not ITEM_CATEGORIES_PARQUET.is_file():
+        pytest.skip(
+            "optional private artifact missing: "
+            "experiments/electronics/electronics_reformulation/results/item_categories_dev.parquet "
+            "(gitignored derived category table; regenerate via reformulation pipeline)"
+        )
+    if not pop.is_file():
+        pytest.skip(
+            "optional local snapshot missing: "
+            f"{pop.relative_to(REPO)} (run build-snapshots for Electronics g1)"
+        )
 
 
 def _make_toy_history() -> Tuple[HistoryArtifacts, np.ndarray, np.ndarray]:
@@ -217,6 +241,7 @@ def test_beta1_matches_stage_c_ranking_toy():
 
 
 def test_beta_zero_matches_real_demand_estimators():
+    _require_dev_category_artifacts()
     snapshot = load_dev_snapshot()
     hist = snapshot.history
     demands = compute_demand_scores(hist)
@@ -259,6 +284,7 @@ def test_beta_zero_matches_real_demand_estimators():
 
 
 def test_stage_c_equivalence_recent90_beta1_sample():
+    _require_dev_category_artifacts()
     snapshot = load_dev_snapshot()
     hist = snapshot.history
     demands = compute_demand_scores(hist)
@@ -295,6 +321,7 @@ def test_stage_c_equivalence_recent90_beta1_sample():
 
 
 def test_categories_exhaustive_mutually_exclusive():
+    _require_dev_category_artifacts()
     hist = load_history_artifacts(DEV_SNAPSHOT_DIR)
     item_cat, n_cats = load_l2_categories(hist)
     assert n_cats == 67
@@ -316,6 +343,7 @@ def test_derangement_and_read_guard():
 
 
 def test_bruteforce_sample_real_users():
+    _require_dev_category_artifacts()
     snapshot = load_dev_snapshot()
     hist = snapshot.history
     demands = compute_demand_scores(hist)

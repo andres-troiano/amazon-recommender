@@ -2,6 +2,8 @@
 
 Public copies of Electronics research assets migrated from the private `docs/local/` archive (Stages 4b–4c).
 
+Scientific reports: [`../../docs/research/README.md`](../../docs/research/README.md) · Reproducibility: [`../../docs/reproducibility.md`](../../docs/reproducibility.md) · Project overview: [`../../README.md`](../../README.md)
+
 Public availability of these scripts and aggregates is **not** verified end-to-end reproduction.
 
 ## Namespaces
@@ -34,7 +36,7 @@ Dependency order: **reformulation → demand-aware → (headroom ∥ contextual)
 
 Selected Electronics ranking policy (frozen): **`recent_30d_pos`**. Subsequent-round Test Rule B NDCG@10 ≈ **0.021113** vs RP90 ≈ **0.020475** (historical evidence; not re-run here).
 
-MovieLens is **not** in this tree yet.
+MovieLens experiments live under [`../movielens/`](../movielens/).
 
 ## Publication sanitization
 
