@@ -1,0 +1,3460 @@
+{
+  "stage": "Stage A",
+  "local_metadata": {
+    "path": "data/raw/meta_Electronics.json.gz",
+    "exists": true,
+    "size_bytes": 186594679,
+    "size_mib": 177.95,
+    "sha256": "4d01fff21369dabed5a893861cd0f72359a77971c69181d680a44faa55d91ac8",
+    "format": "gzipped line-delimited Python dictionary literals (ast.literal_eval)",
+    "official_source_note": "UCSD / Stanford SNAP Amazon Product Graph 2014 Electronics metadata (meta_Electronics.json.gz), McAuley et al. 2015 / He & McAuley 2016"
+  },
+  "raw_file_scan": {
+    "total_lines": 498196,
+    "empty_lines": 0,
+    "parse_errors": 0,
+    "parse_error_examples": [],
+    "json_fallback_parsed": 0,
+    "non_dict_records": 0,
+    "missing_asin_records": 0,
+    "unique_meta_asins": 498196,
+    "duplicate_asin_rows_total": 0,
+    "duplicate_asins_count": 0,
+    "duplicate_conflicts_categories": 0,
+    "duplicate_conflicts_title": 0,
+    "duplicate_conflicts_brand": 0,
+    "meta_key_presence_counts": {
+      "asin": 498196,
+      "categories": 498196,
+      "imUrl": 498021,
+      "title": 491194,
+      "description": 459470,
+      "price": 389693,
+      "related": 366959,
+      "brand": 142532,
+      "salesRank": 128706
+    }
+  },
+  "catalog_coverage": {
+    "full_5core_catalog_size": 63001,
+    "full_5core_covered": 63001,
+    "full_5core_coverage_share": 1.0,
+    "train_catalog_size": 61195,
+    "train_covered": 61195,
+    "train_coverage_share": 1.0,
+    "train_missing_count": 0,
+    "train_duplicate_asin_records": 0,
+    "train_total_interactions": 1348000,
+    "train_positive_interactions": 1076924,
+    "train_zero_positive_items": 360
+  },
+  "train_interaction_weighted_audit": {
+    "num_items": 61195,
+    "total_weight": 1348000,
+    "meta_covered_items": 61195,
+    "meta_covered_item_share": 1.0,
+    "meta_covered_weight": 1348000,
+    "meta_covered_weight_share": 1.0,
+    "fields": {
+      "title_items": 60054,
+      "title_item_share": 0.9813546858403465,
+      "title_weight_share": 0.9730393175074183,
+      "brand_items": 28700,
+      "brand_item_share": 0.4689925647520222,
+      "brand_weight_share": 0.543656528189911,
+      "unique_nonempty_brands": 3457,
+      "top_10_brands_by_weight": [
+        {
+          "brand": "Logitech",
+          "weight": 27956,
+          "weight_share": 0.020738872403560833
+        },
+        {
+          "brand": "Canon",
+          "weight": 19827,
+          "weight_share": 0.014708456973293768
+        },
+        {
+          "brand": "SanDisk",
+          "weight": 19780,
+          "weight_share": 0.014673590504451038
+        },
+        {
+          "brand": "Sony",
+          "weight": 17012,
+          "weight_share": 0.012620178041543027
+        },
+        {
+          "brand": "Generic",
+          "weight": 14564,
+          "weight_share": 0.010804154302670623
+        },
+        {
+          "brand": "BELKIN",
+          "weight": 13485,
+          "weight_share": 0.010003709198813056
+        },
+        {
+          "brand": "Nikon",
+          "weight": 11870,
+          "weight_share": 0.008805637982195845
+        },
+        {
+          "brand": "Western Digital",
+          "weight": 10804,
+          "weight_share": 0.008014836795252226
+        },
+        {
+          "brand": "Apple",
+          "weight": 9892,
+          "weight_share": 0.007338278931750742
+        },
+        {
+          "brand": "Asus",
+          "weight": 9253,
+          "weight_share": 0.006864243323442137
+        }
+      ],
+      "description_items": 52690,
+      "description_item_share": 0.8610180570308031,
+      "description_weight_share": 0.758683234421365,
+      "price_items": 57222,
+      "price_item_share": 0.9350763951303211,
+      "salesRank_items": 11542,
+      "salesRank_item_share": 0.18861018057030804,
+      "related_items": 58880,
+      "related_item_share": 0.9621701119372498,
+      "related_subkeys": {
+        "also_viewed": 16543,
+        "buy_after_viewing": 56056,
+        "also_bought": 42341,
+        "bought_together": 38182
+      }
+    },
+    "categories_structure": {
+      "has_categories_field_items": 61195,
+      "valid_nonempty_paths_items": 61195,
+      "valid_nonempty_paths_item_share": 1.0,
+      "valid_nonempty_paths_weight_share": 1.0,
+      "num_paths_per_item_dist": {
+        "1": 59998,
+        "2": 945,
+        "3": 160,
+        "4": 48,
+        "5": 17,
+        "6": 11,
+        "7": 7,
+        "8": 4,
+        "9": 3,
+        "10": 1,
+        "12": 1
+      },
+      "path_depth_dist_all_paths": {
+        "2": 1338,
+        "3": 7648,
+        "4": 29220,
+        "5": 20235,
+        "6": 4400
+      },
+      "min_depth_per_item_dist": {
+        "2": 1306,
+        "3": 7089,
+        "4": 28543,
+        "5": 19875,
+        "6": 4382
+      },
+      "max_depth_per_item_dist": {
+        "2": 1008,
+        "3": 6889,
+        "4": 28732,
+        "5": 20167,
+        "6": 4399
+      },
+      "root_node_top10": [
+        [
+          "Electronics",
+          61641
+        ],
+        [
+          "Cell Phones & Accessories",
+          594
+        ],
+        [
+          "Kindle Store",
+          232
+        ],
+        [
+          "Video Games",
+          151
+        ],
+        [
+          "Software",
+          101
+        ],
+        [
+          "Clothing, Shoes & Jewelry",
+          47
+        ],
+        [
+          "Office Products",
+          32
+        ],
+        [
+          "Sports & Outdoors",
+          12
+        ],
+        [
+          "Automotive",
+          11
+        ],
+        [
+          "Musical Instruments",
+          4
+        ]
+      ],
+      "non_electronics_root_items": 0,
+      "mixed_root_items": 906,
+      "multi_path_items": 1197,
+      "multi_path_item_share": 0.019560421603072146,
+      "multi_path_weight_share": 0.03760459940652819,
+      "multi_root_conflict_items": 906,
+      "multi_l1_conflict_items": 1089,
+      "multi_l1_conflict_item_share": 0.017795571533622028,
+      "multi_l1_conflict_weight_share": 0.035939169139465876,
+      "multi_l2_conflict_items": 887,
+      "multi_l2_conflict_item_share": 0.014494648255576436,
+      "multi_l2_conflict_weight_share": 0.028422106824925818,
+      "multi_l3_conflict_items": 364
+    },
+    "hierarchy_levels": {
+      "level_0": {
+        "items_with_any_path_at_level": 61195,
+        "items_with_any_path_share": 1.0,
+        "weight_with_any_path": 1348000,
+        "weight_with_any_path_share": 1.0,
+        "items_with_first_path_at_level": 61195,
+        "items_with_first_path_share": 1.0,
+        "weight_with_first_path_share": 1.0,
+        "unique_node_labels_first_path": 4,
+        "unique_prefix_paths_first_path": 4,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics",
+            "items": 60673,
+            "item_share": 0.9914698913309911,
+            "weight": 1323365,
+            "weight_share": 0.9817247774480712
+          },
+          {
+            "path": "Cell Phones & Accessories",
+            "items": 511,
+            "item_share": 0.008350355421194541,
+            "weight": 24297,
+            "weight_share": 0.018024480712166172
+          },
+          {
+            "path": "Automotive",
+            "items": 8,
+            "item_share": 0.00013072963477408285,
+            "weight": 269,
+            "weight_share": 0.00019955489614243324
+          },
+          {
+            "path": "Clothing, Shoes & Jewelry",
+            "items": 3,
+            "item_share": 4.902361304028107e-05,
+            "weight": 69,
+            "weight_share": 5.118694362017804e-05
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics",
+            "weight": 1323365,
+            "weight_share": 0.9817247774480712,
+            "items": 60673,
+            "item_share": 0.9914698913309911
+          },
+          {
+            "path": "Cell Phones & Accessories",
+            "weight": 24297,
+            "weight_share": 0.018024480712166172,
+            "items": 511,
+            "item_share": 0.008350355421194541
+          },
+          {
+            "path": "Automotive",
+            "weight": 269,
+            "weight_share": 0.00019955489614243324,
+            "items": 8,
+            "item_share": 0.00013072963477408285
+          },
+          {
+            "path": "Clothing, Shoes & Jewelry",
+            "weight": 69,
+            "weight_share": 5.118694362017804e-05,
+            "items": 3,
+            "item_share": 4.902361304028107e-05
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 3,
+          "p25": 6.75,
+          "median": 259.5,
+          "p75": 15551.5,
+          "max": 60673,
+          "count_lt_5_items": 1,
+          "count_lt_20_items": 2
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 69,
+          "median": 12283.0,
+          "max": 1323365,
+          "count_lt_50_interactions": 0,
+          "count_lt_200_interactions": 1
+        }
+      },
+      "level_1": {
+        "items_with_any_path_at_level": 61195,
+        "items_with_any_path_share": 1.0,
+        "weight_with_any_path": 1348000,
+        "weight_with_any_path_share": 1.0,
+        "items_with_first_path_at_level": 61195,
+        "items_with_first_path_share": 1.0,
+        "weight_with_first_path_share": 1.0,
+        "unique_node_labels_first_path": 20,
+        "unique_prefix_paths_first_path": 20,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Computers & Accessories",
+            "items": 26367,
+            "item_share": 0.43086853501103034,
+            "weight": 627181,
+            "weight_share": 0.4652678041543027
+          },
+          {
+            "path": "Electronics > Camera & Photo",
+            "items": 12113,
+            "item_share": 0.1979410082523082,
+            "weight": 224119,
+            "weight_share": 0.16626038575667657
+          },
+          {
+            "path": "Electronics > Accessories & Supplies",
+            "items": 8849,
+            "item_share": 0.1446033172644824,
+            "weight": 208617,
+            "weight_share": 0.15476038575667656
+          },
+          {
+            "path": "Electronics > Portable Audio & Video",
+            "items": 4391,
+            "item_share": 0.07175422828662473,
+            "weight": 89481,
+            "weight_share": 0.06638056379821959
+          },
+          {
+            "path": "Electronics > Television & Video",
+            "items": 2669,
+            "item_share": 0.04361467440150339,
+            "weight": 64315,
+            "weight_share": 0.04771142433234422
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics",
+            "items": 2452,
+            "item_share": 0.04006863305825639,
+            "weight": 31092,
+            "weight_share": 0.023065281899109794
+          },
+          {
+            "path": "Electronics > Home Audio",
+            "items": 1695,
+            "item_share": 0.027698341367758804,
+            "weight": 29527,
+            "weight_share": 0.021904302670623144
+          },
+          {
+            "path": "Electronics > GPS & Navigation",
+            "items": 1119,
+            "item_share": 0.01828580766402484,
+            "weight": 29766,
+            "weight_share": 0.02208160237388724
+          },
+          {
+            "path": "Electronics > eBook Readers & Accessories",
+            "items": 512,
+            "item_share": 0.008366696625541303,
+            "weight": 12009,
+            "weight_share": 0.008908753709198813
+          },
+          {
+            "path": "Electronics > Security & Surveillance",
+            "items": 381,
+            "item_share": 0.006225998856115696,
+            "weight": 4771,
+            "weight_share": 0.003539317507418398
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories",
+            "weight": 627181,
+            "weight_share": 0.4652678041543027,
+            "items": 26367,
+            "item_share": 0.43086853501103034
+          },
+          {
+            "path": "Electronics > Camera & Photo",
+            "weight": 224119,
+            "weight_share": 0.16626038575667657,
+            "items": 12113,
+            "item_share": 0.1979410082523082
+          },
+          {
+            "path": "Electronics > Accessories & Supplies",
+            "weight": 208617,
+            "weight_share": 0.15476038575667656,
+            "items": 8849,
+            "item_share": 0.1446033172644824
+          },
+          {
+            "path": "Electronics > Portable Audio & Video",
+            "weight": 89481,
+            "weight_share": 0.06638056379821959,
+            "items": 4391,
+            "item_share": 0.07175422828662473
+          },
+          {
+            "path": "Electronics > Television & Video",
+            "weight": 64315,
+            "weight_share": 0.04771142433234422,
+            "items": 2669,
+            "item_share": 0.04361467440150339
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics",
+            "weight": 31092,
+            "weight_share": 0.023065281899109794,
+            "items": 2452,
+            "item_share": 0.04006863305825639
+          },
+          {
+            "path": "Electronics > GPS & Navigation",
+            "weight": 29766,
+            "weight_share": 0.02208160237388724,
+            "items": 1119,
+            "item_share": 0.01828580766402484
+          },
+          {
+            "path": "Electronics > Home Audio",
+            "weight": 29527,
+            "weight_share": 0.021904302670623144,
+            "items": 1695,
+            "item_share": 0.027698341367758804
+          },
+          {
+            "path": "Cell Phones & Accessories > Accessories",
+            "weight": 20990,
+            "weight_share": 0.015571216617210682,
+            "items": 332,
+            "item_share": 0.005425279843124438
+          },
+          {
+            "path": "Electronics > eBook Readers & Accessories",
+            "weight": 12009,
+            "weight_share": 0.008908753709198813,
+            "items": 512,
+            "item_share": 0.008366696625541303
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 2,
+          "p25": 4.75,
+          "median": 356.5,
+          "p75": 2506.25,
+          "max": 26367,
+          "count_lt_5_items": 5,
+          "count_lt_20_items": 7
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 14,
+          "median": 8390.0,
+          "max": 627181,
+          "count_lt_50_interactions": 2,
+          "count_lt_200_interactions": 6
+        }
+      },
+      "level_2": {
+        "items_with_any_path_at_level": 60187,
+        "items_with_any_path_share": 0.9835280660184655,
+        "weight_with_any_path": 1330394,
+        "weight_with_any_path_share": 0.9869391691394659,
+        "items_with_first_path_at_level": 60086,
+        "items_with_first_path_share": 0.9818776043794427,
+        "weight_with_first_path_share": 0.9831275964391691,
+        "unique_node_labels_first_path": 121,
+        "unique_prefix_paths_first_path": 125,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories",
+            "items": 7283,
+            "item_share": 0.11901299125745568,
+            "weight": 209668,
+            "weight_share": 0.15554005934718101
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories",
+            "items": 7104,
+            "item_share": 0.11608791567938558,
+            "weight": 179535,
+            "weight_share": 0.13318620178041543
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories",
+            "items": 4749,
+            "item_share": 0.07760437944276494,
+            "weight": 79381,
+            "weight_share": 0.0588879821958457
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Computer Components",
+            "items": 3972,
+            "item_share": 0.06490726366533213,
+            "weight": 68953,
+            "weight_share": 0.05115207715133531
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories",
+            "items": 3922,
+            "item_share": 0.06409020344799411,
+            "weight": 91631,
+            "weight_share": 0.06797551928783382
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories",
+            "items": 3478,
+            "item_share": 0.05683470871803252,
+            "weight": 50335,
+            "weight_share": 0.03734050445103858
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories",
+            "items": 3407,
+            "item_share": 0.05567448320941253,
+            "weight": 71755,
+            "weight_share": 0.05323071216617211
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Data Storage",
+            "items": 1923,
+            "item_share": 0.03142413595882017,
+            "weight": 65836,
+            "weight_share": 0.04883976261127596
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products",
+            "items": 1659,
+            "item_share": 0.02711005801127543,
+            "weight": 55069,
+            "weight_share": 0.040852373887240355
+          },
+          {
+            "path": "Electronics > Camera & Photo > Bags & Cases",
+            "items": 1573,
+            "item_share": 0.025704714437454042,
+            "weight": 26421,
+            "weight_share": 0.019600148367952524
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories",
+            "weight": 209668,
+            "weight_share": 0.15554005934718101,
+            "items": 7283,
+            "item_share": 0.11901299125745568
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories",
+            "weight": 179535,
+            "weight_share": 0.13318620178041543,
+            "items": 7104,
+            "item_share": 0.11608791567938558
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories",
+            "weight": 91631,
+            "weight_share": 0.06797551928783382,
+            "items": 3922,
+            "item_share": 0.06409020344799411
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories",
+            "weight": 79381,
+            "weight_share": 0.0588879821958457,
+            "items": 4749,
+            "item_share": 0.07760437944276494
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories",
+            "weight": 71755,
+            "weight_share": 0.05323071216617211,
+            "items": 3407,
+            "item_share": 0.05567448320941253
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Computer Components",
+            "weight": 68953,
+            "weight_share": 0.05115207715133531,
+            "items": 3972,
+            "item_share": 0.06490726366533213
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Data Storage",
+            "weight": 65836,
+            "weight_share": 0.04883976261127596,
+            "items": 1923,
+            "item_share": 0.03142413595882017
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products",
+            "weight": 55069,
+            "weight_share": 0.040852373887240355,
+            "items": 1659,
+            "item_share": 0.02711005801127543
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories",
+            "weight": 50335,
+            "weight_share": 0.03734050445103858,
+            "items": 3478,
+            "item_share": 0.05683470871803252
+          },
+          {
+            "path": "Electronics > Camera & Photo > Digital Cameras",
+            "weight": 37541,
+            "weight_share": 0.027849406528189912,
+            "items": 1492,
+            "item_share": 0.024381076885366452
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 14.0,
+          "median": 43.0,
+          "p75": 315.0,
+          "max": 7283,
+          "count_lt_5_items": 21,
+          "count_lt_20_items": 43
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 3,
+          "median": 970.0,
+          "max": 209668,
+          "count_lt_50_interactions": 18,
+          "count_lt_200_interactions": 33
+        }
+      },
+      "level_3": {
+        "items_with_any_path_at_level": 53298,
+        "items_with_any_path_share": 0.8709535092736335,
+        "weight_with_any_path": 1179342,
+        "weight_with_any_path_share": 0.8748827893175074,
+        "items_with_first_path_at_level": 53022,
+        "items_with_first_path_share": 0.8664433368739276,
+        "weight_with_first_path_share": 0.8658642433234421,
+        "unique_node_labels_first_path": 293,
+        "unique_prefix_paths_first_path": 306,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories",
+            "items": 2671,
+            "item_share": 0.043647356810196915,
+            "weight": 51585,
+            "weight_share": 0.03826780415430267
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves",
+            "items": 2586,
+            "item_share": 0.04225835444072228,
+            "weight": 60145,
+            "weight_share": 0.04461795252225519
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Headphones",
+            "items": 2072,
+            "item_share": 0.03385897540648746,
+            "weight": 56387,
+            "weight_share": 0.04183011869436202
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects",
+            "items": 1775,
+            "item_share": 0.029005637715499633,
+            "weight": 56355,
+            "weight_share": 0.04180637982195846
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers",
+            "items": 1547,
+            "item_share": 0.025279843124438272,
+            "weight": 26908,
+            "weight_share": 0.019961424332344213
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects",
+            "items": 1474,
+            "item_share": 0.024086935207124766,
+            "weight": 36174,
+            "weight_share": 0.026835311572700297
+          },
+          {
+            "path": "Electronics > Camera & Photo > Digital Cameras > Point & Shoot Digital Cameras",
+            "items": 1129,
+            "item_share": 0.018449219707492442,
+            "weight": 26526,
+            "weight_share": 0.019678041543026707
+          },
+          {
+            "path": "Electronics > Camera & Photo > Bags & Cases > Camera Cases",
+            "items": 1095,
+            "item_share": 0.01789361875970259,
+            "weight": 19152,
+            "weight_share": 0.014207715133531158
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio",
+            "items": 1034,
+            "item_share": 0.016896805294550208,
+            "weight": 11617,
+            "weight_share": 0.008617952522255192
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories > Chargers & Adapters",
+            "items": 1013,
+            "item_share": 0.01655364000326824,
+            "weight": 12127,
+            "weight_share": 0.008996290801186944
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves",
+            "weight": 60145,
+            "weight_share": 0.04461795252225519,
+            "items": 2586,
+            "item_share": 0.04225835444072228
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Headphones",
+            "weight": 56387,
+            "weight_share": 0.04183011869436202,
+            "items": 2072,
+            "item_share": 0.03385897540648746
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects",
+            "weight": 56355,
+            "weight_share": 0.04180637982195846,
+            "items": 1775,
+            "item_share": 0.029005637715499633
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories",
+            "weight": 51585,
+            "weight_share": 0.03826780415430267,
+            "items": 2671,
+            "item_share": 0.043647356810196915
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects",
+            "weight": 36174,
+            "weight_share": 0.026835311572700297,
+            "items": 1474,
+            "item_share": 0.024086935207124766
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Memory Cards",
+            "weight": 35692,
+            "weight_share": 0.026477744807121662,
+            "items": 785,
+            "item_share": 0.012827845412206879
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers",
+            "weight": 26908,
+            "weight_share": 0.019961424332344213,
+            "items": 1547,
+            "item_share": 0.025279843124438272
+          },
+          {
+            "path": "Electronics > Camera & Photo > Digital Cameras > Point & Shoot Digital Cameras",
+            "weight": 26526,
+            "weight_share": 0.019678041543026707,
+            "items": 1129,
+            "item_share": 0.018449219707492442
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Data Storage > External Hard Drives",
+            "weight": 23845,
+            "weight_share": 0.017689169139465874,
+            "items": 587,
+            "item_share": 0.00959228695154833
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products > Network Adapters",
+            "weight": 22923,
+            "weight_share": 0.01700519287833828,
+            "items": 707,
+            "item_share": 0.011553231473159571
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 8.0,
+          "median": 41.5,
+          "p75": 166.5,
+          "max": 2671,
+          "count_lt_5_items": 63,
+          "count_lt_20_items": 121
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 1,
+          "median": 655.5,
+          "max": 60145,
+          "count_lt_50_interactions": 56,
+          "count_lt_200_interactions": 94
+        }
+      },
+      "level_4": {
+        "items_with_any_path_at_level": 24566,
+        "items_with_any_path_share": 0.40143802598251493,
+        "weight_with_any_path": 527230,
+        "weight_with_any_path_share": 0.39112017804154303,
+        "items_with_first_path_at_level": 24388,
+        "items_with_first_path_share": 0.3985292916087916,
+        "weight_with_first_path_share": 0.3867678041543027,
+        "unique_node_labels_first_path": 275,
+        "unique_prefix_paths_first_path": 294,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves > Cases",
+            "items": 2323,
+            "item_share": 0.037960617697524304,
+            "weight": 56007,
+            "weight_share": 0.04154821958456973
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables",
+            "items": 966,
+            "item_share": 0.015785603398970505,
+            "weight": 36922,
+            "weight_share": 0.027390207715133532
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries",
+            "items": 966,
+            "item_share": 0.015785603398970505,
+            "weight": 17270,
+            "weight_share": 0.012811572700296736
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Cases",
+            "items": 830,
+            "item_share": 0.013563199607811096,
+            "weight": 12239,
+            "weight_share": 0.009079376854599407
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Speaker Systems",
+            "items": 679,
+            "item_share": 0.011095677751450282,
+            "weight": 14590,
+            "weight_share": 0.010823442136498516
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects > USB Cables",
+            "items": 669,
+            "item_share": 0.010932265707982678,
+            "weight": 17429,
+            "weight_share": 0.012929525222551929
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables",
+            "items": 632,
+            "item_share": 0.010327641147152546,
+            "weight": 15541,
+            "weight_share": 0.01152893175074184
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products > Network Adapters > USB Network Adapters",
+            "items": 461,
+            "item_share": 0.007533295203856524,
+            "weight": 15111,
+            "weight_share": 0.011209940652818991
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lenses > Camera Lenses > Digital Camera Lenses",
+            "items": 443,
+            "item_share": 0.007239153525614838,
+            "weight": 15213,
+            "weight_share": 0.011285608308605342
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories > Bags & Cases > Sleeves & Slipcases",
+            "items": 425,
+            "item_share": 0.006945011847373152,
+            "weight": 6681,
+            "weight_share": 0.004956231454005935
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves > Cases",
+            "weight": 56007,
+            "weight_share": 0.04154821958456973,
+            "items": 2323,
+            "item_share": 0.037960617697524304
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables",
+            "weight": 36922,
+            "weight_share": 0.027390207715133532,
+            "items": 966,
+            "item_share": 0.015785603398970505
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Memory Cards > SD & SDHC Cards",
+            "weight": 17448,
+            "weight_share": 0.012943620178041543,
+            "items": 322,
+            "item_share": 0.005261867799656835
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects > USB Cables",
+            "weight": 17429,
+            "weight_share": 0.012929525222551929,
+            "items": 669,
+            "item_share": 0.010932265707982678
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries",
+            "weight": 17270,
+            "weight_share": 0.012811572700296736,
+            "items": 966,
+            "item_share": 0.015785603398970505
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables",
+            "weight": 15541,
+            "weight_share": 0.01152893175074184,
+            "items": 632,
+            "item_share": 0.010327641147152546
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lenses > Camera Lenses > Digital Camera Lenses",
+            "weight": 15213,
+            "weight_share": 0.011285608308605342,
+            "items": 443,
+            "item_share": 0.007239153525614838
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products > Network Adapters > USB Network Adapters",
+            "weight": 15111,
+            "weight_share": 0.011209940652818991,
+            "items": 461,
+            "item_share": 0.007533295203856524
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Speaker Systems",
+            "weight": 14590,
+            "weight_share": 0.010823442136498516,
+            "items": 679,
+            "item_share": 0.011095677751450282
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Memory Cards > Micro SD Cards",
+            "weight": 12731,
+            "weight_share": 0.009444362017804154,
+            "items": 200,
+            "item_share": 0.003268240869352071
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 7.0,
+          "median": 27.0,
+          "p75": 84.75,
+          "max": 2323,
+          "count_lt_5_items": 49,
+          "count_lt_20_items": 133
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 1,
+          "median": 392.5,
+          "max": 56007,
+          "count_lt_50_interactions": 53,
+          "count_lt_200_interactions": 120
+        }
+      },
+      "level_5": {
+        "items_with_any_path_at_level": 4399,
+        "items_with_any_path_share": 0.0718849579213988,
+        "weight_with_any_path": 96652,
+        "weight_with_any_path_share": 0.07170029673590504,
+        "items_with_first_path_at_level": 4388,
+        "items_with_first_path_share": 0.07170520467358445,
+        "weight_with_first_path_share": 0.07154896142433234,
+        "unique_node_labels_first_path": 68,
+        "unique_prefix_paths_first_path": 69,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camera Batteries",
+            "items": 802,
+            "item_share": 0.013105645886101806,
+            "weight": 14463,
+            "weight_share": 0.010729228486646885
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables > HDMI Cables",
+            "items": 700,
+            "item_share": 0.011438843042732249,
+            "weight": 31858,
+            "weight_share": 0.02363353115727003
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Battery Chargers > Camera",
+            "items": 339,
+            "item_share": 0.00553966827355176,
+            "weight": 6137,
+            "weight_share": 0.004552670623145401
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio > Speakers > Coaxial Speakers",
+            "items": 241,
+            "item_share": 0.0039382302475692455,
+            "weight": 2890,
+            "weight_share": 0.0021439169139465877
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Storage & Presentation Materials > Digital Picture Frames",
+            "items": 185,
+            "item_share": 0.003023122804150666,
+            "weight": 2575,
+            "weight_share": 0.0019102373887240356
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > RCA Cables",
+            "items": 169,
+            "item_share": 0.0027616635346025,
+            "weight": 2857,
+            "weight_share": 0.0021194362017804154
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Stereo Jack Cables",
+            "items": 150,
+            "item_share": 0.0024511806520140533,
+            "weight": 4713,
+            "weight_share": 0.0034962908011869436
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camcorder Batteries",
+            "items": 145,
+            "item_share": 0.0023694746302802515,
+            "weight": 2460,
+            "weight_share": 0.0018249258160237388
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Speaker Cables",
+            "items": 133,
+            "item_share": 0.0021733801781191275,
+            "weight": 2435,
+            "weight_share": 0.001806379821958457
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio > Subwoofers > Component Subwoofers",
+            "items": 105,
+            "item_share": 0.0017158264564098374,
+            "weight": 1091,
+            "weight_share": 0.0008093471810089021
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables > HDMI Cables",
+            "weight": 31858,
+            "weight_share": 0.02363353115727003,
+            "items": 700,
+            "item_share": 0.011438843042732249
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camera Batteries",
+            "weight": 14463,
+            "weight_share": 0.010729228486646885,
+            "items": 802,
+            "item_share": 0.013105645886101806
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Battery Chargers > Camera",
+            "weight": 6137,
+            "weight_share": 0.004552670623145401,
+            "items": 339,
+            "item_share": 0.00553966827355176
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Stereo Jack Cables",
+            "weight": 4713,
+            "weight_share": 0.0034962908011869436,
+            "items": 150,
+            "item_share": 0.0024511806520140533
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Fiber Optic Cables",
+            "weight": 3286,
+            "weight_share": 0.0024376854599406526,
+            "items": 95,
+            "item_share": 0.0015524144129422338
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio > Speakers > Coaxial Speakers",
+            "weight": 2890,
+            "weight_share": 0.0021439169139465877,
+            "items": 241,
+            "item_share": 0.0039382302475692455
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > RCA Cables",
+            "weight": 2857,
+            "weight_share": 0.0021194362017804154,
+            "items": 169,
+            "item_share": 0.0027616635346025
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Storage & Presentation Materials > Digital Picture Frames",
+            "weight": 2575,
+            "weight_share": 0.0019102373887240356,
+            "items": 185,
+            "item_share": 0.003023122804150666
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camcorder Batteries",
+            "weight": 2460,
+            "weight_share": 0.0018249258160237388,
+            "items": 145,
+            "item_share": 0.0023694746302802515
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Speaker Cables",
+            "weight": 2435,
+            "weight_share": 0.001806379821958457,
+            "items": 133,
+            "item_share": 0.0021733801781191275
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 5.0,
+          "median": 22.0,
+          "p75": 59.0,
+          "max": 802,
+          "count_lt_5_items": 16,
+          "count_lt_20_items": 33
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 2,
+          "median": 256.0,
+          "max": 31858,
+          "count_lt_50_interactions": 16,
+          "count_lt_200_interactions": 32
+        }
+      }
+    }
+  },
+  "train_positive_weighted_audit": {
+    "num_items": 61195,
+    "total_weight": 1076924,
+    "meta_covered_items": 61195,
+    "meta_covered_item_share": 1.0,
+    "meta_covered_weight": 1076924,
+    "meta_covered_weight_share": 1.0,
+    "fields": {
+      "title_items": 60054,
+      "title_item_share": 0.9813546858403465,
+      "title_weight_share": 0.9727464519316126,
+      "brand_items": 28700,
+      "brand_item_share": 0.4689925647520222,
+      "brand_weight_share": 0.5485168869855255,
+      "unique_nonempty_brands": 3457,
+      "top_10_brands_by_weight": [
+        {
+          "brand": "Logitech",
+          "weight": 22683,
+          "weight_share": 0.02106276766048486
+        },
+        {
+          "brand": "Canon",
+          "weight": 17459,
+          "weight_share": 0.016211914675501708
+        },
+        {
+          "brand": "SanDisk",
+          "weight": 17445,
+          "weight_share": 0.016198914686644555
+        },
+        {
+          "brand": "Sony",
+          "weight": 13780,
+          "weight_share": 0.012795703317968584
+        },
+        {
+          "brand": "BELKIN",
+          "weight": 10703,
+          "weight_share": 0.009938491481293017
+        },
+        {
+          "brand": "Generic",
+          "weight": 10586,
+          "weight_share": 0.009829848717272528
+        },
+        {
+          "brand": "Nikon",
+          "weight": 10381,
+          "weight_share": 0.00963949173757851
+        },
+        {
+          "brand": "Western Digital",
+          "weight": 9104,
+          "weight_share": 0.008453707039679681
+        },
+        {
+          "brand": "Apple",
+          "weight": 8289,
+          "weight_share": 0.007696921974066879
+        },
+        {
+          "brand": "Panasonic",
+          "weight": 7518,
+          "weight_share": 0.006980994016290844
+        }
+      ],
+      "description_items": 52690,
+      "description_item_share": 0.8610180570308031,
+      "description_weight_share": 0.7563709231106374,
+      "price_items": 57222,
+      "price_item_share": 0.9350763951303211,
+      "salesRank_items": 11542,
+      "salesRank_item_share": 0.18861018057030804,
+      "related_items": 58880,
+      "related_item_share": 0.9621701119372498,
+      "related_subkeys": {
+        "also_viewed": 16543,
+        "buy_after_viewing": 56056,
+        "also_bought": 42341,
+        "bought_together": 38182
+      }
+    },
+    "categories_structure": {
+      "has_categories_field_items": 61195,
+      "valid_nonempty_paths_items": 61195,
+      "valid_nonempty_paths_item_share": 1.0,
+      "valid_nonempty_paths_weight_share": 1.0,
+      "num_paths_per_item_dist": {
+        "1": 59998,
+        "2": 945,
+        "3": 160,
+        "4": 48,
+        "5": 17,
+        "6": 11,
+        "7": 7,
+        "8": 4,
+        "9": 3,
+        "10": 1,
+        "12": 1
+      },
+      "path_depth_dist_all_paths": {
+        "2": 1338,
+        "3": 7648,
+        "4": 29220,
+        "5": 20235,
+        "6": 4400
+      },
+      "min_depth_per_item_dist": {
+        "2": 1306,
+        "3": 7089,
+        "4": 28543,
+        "5": 19875,
+        "6": 4382
+      },
+      "max_depth_per_item_dist": {
+        "2": 1008,
+        "3": 6889,
+        "4": 28732,
+        "5": 20167,
+        "6": 4399
+      },
+      "root_node_top10": [
+        [
+          "Electronics",
+          61641
+        ],
+        [
+          "Cell Phones & Accessories",
+          594
+        ],
+        [
+          "Kindle Store",
+          232
+        ],
+        [
+          "Video Games",
+          151
+        ],
+        [
+          "Software",
+          101
+        ],
+        [
+          "Clothing, Shoes & Jewelry",
+          47
+        ],
+        [
+          "Office Products",
+          32
+        ],
+        [
+          "Sports & Outdoors",
+          12
+        ],
+        [
+          "Automotive",
+          11
+        ],
+        [
+          "Musical Instruments",
+          4
+        ]
+      ],
+      "non_electronics_root_items": 0,
+      "mixed_root_items": 906,
+      "multi_path_items": 1197,
+      "multi_path_item_share": 0.019560421603072146,
+      "multi_path_weight_share": 0.03787175325278293,
+      "multi_root_conflict_items": 906,
+      "multi_l1_conflict_items": 1089,
+      "multi_l1_conflict_item_share": 0.017795571533622028,
+      "multi_l1_conflict_weight_share": 0.03624396893374091,
+      "multi_l2_conflict_items": 887,
+      "multi_l2_conflict_item_share": 0.014494648255576436,
+      "multi_l2_conflict_weight_share": 0.02870954682038844,
+      "multi_l3_conflict_items": 364
+    },
+    "hierarchy_levels": {
+      "level_0": {
+        "items_with_any_path_at_level": 61195,
+        "items_with_any_path_share": 1.0,
+        "weight_with_any_path": 1076924,
+        "weight_with_any_path_share": 1.0,
+        "items_with_first_path_at_level": 61195,
+        "items_with_first_path_share": 1.0,
+        "weight_with_first_path_share": 1.0,
+        "unique_node_labels_first_path": 4,
+        "unique_prefix_paths_first_path": 4,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics",
+            "items": 60673,
+            "item_share": 0.9914698913309911,
+            "weight": 1057176,
+            "weight_share": 0.9816625871463539
+          },
+          {
+            "path": "Cell Phones & Accessories",
+            "items": 511,
+            "item_share": 0.008350355421194541,
+            "weight": 19459,
+            "weight_share": 0.018069055940809195
+          },
+          {
+            "path": "Automotive",
+            "items": 8,
+            "item_share": 0.00013072963477408285,
+            "weight": 224,
+            "weight_share": 0.00020799982171443854
+          },
+          {
+            "path": "Clothing, Shoes & Jewelry",
+            "items": 3,
+            "item_share": 4.902361304028107e-05,
+            "weight": 65,
+            "weight_share": 6.0357091122493325e-05
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics",
+            "weight": 1057176,
+            "weight_share": 0.9816625871463539,
+            "items": 60673,
+            "item_share": 0.9914698913309911
+          },
+          {
+            "path": "Cell Phones & Accessories",
+            "weight": 19459,
+            "weight_share": 0.018069055940809195,
+            "items": 511,
+            "item_share": 0.008350355421194541
+          },
+          {
+            "path": "Automotive",
+            "weight": 224,
+            "weight_share": 0.00020799982171443854,
+            "items": 8,
+            "item_share": 0.00013072963477408285
+          },
+          {
+            "path": "Clothing, Shoes & Jewelry",
+            "weight": 65,
+            "weight_share": 6.0357091122493325e-05,
+            "items": 3,
+            "item_share": 4.902361304028107e-05
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 3,
+          "p25": 6.75,
+          "median": 259.5,
+          "p75": 15551.5,
+          "max": 60673,
+          "count_lt_5_items": 1,
+          "count_lt_20_items": 2
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 65,
+          "median": 9841.5,
+          "max": 1057176,
+          "count_lt_50_interactions": 0,
+          "count_lt_200_interactions": 1
+        }
+      },
+      "level_1": {
+        "items_with_any_path_at_level": 61195,
+        "items_with_any_path_share": 1.0,
+        "weight_with_any_path": 1076924,
+        "weight_with_any_path_share": 1.0,
+        "items_with_first_path_at_level": 61195,
+        "items_with_first_path_share": 1.0,
+        "weight_with_first_path_share": 1.0,
+        "unique_node_labels_first_path": 20,
+        "unique_prefix_paths_first_path": 20,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Computers & Accessories",
+            "items": 26367,
+            "item_share": 0.43086853501103034,
+            "weight": 502964,
+            "weight_share": 0.46703759968205744
+          },
+          {
+            "path": "Electronics > Camera & Photo",
+            "items": 12113,
+            "item_share": 0.1979410082523082,
+            "weight": 184464,
+            "weight_share": 0.17128785318184012
+          },
+          {
+            "path": "Electronics > Accessories & Supplies",
+            "items": 8849,
+            "item_share": 0.1446033172644824,
+            "weight": 167658,
+            "weight_share": 0.15568229512946133
+          },
+          {
+            "path": "Electronics > Portable Audio & Video",
+            "items": 4391,
+            "item_share": 0.07175422828662473,
+            "weight": 66643,
+            "weight_share": 0.06188273267194343
+          },
+          {
+            "path": "Electronics > Television & Video",
+            "items": 2669,
+            "item_share": 0.04361467440150339,
+            "weight": 48956,
+            "weight_share": 0.045459103892196664
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics",
+            "items": 2452,
+            "item_share": 0.04006863305825639,
+            "weight": 24087,
+            "weight_share": 0.022366480828730717
+          },
+          {
+            "path": "Electronics > Home Audio",
+            "items": 1695,
+            "item_share": 0.027698341367758804,
+            "weight": 24157,
+            "weight_share": 0.02243148077301648
+          },
+          {
+            "path": "Electronics > GPS & Navigation",
+            "items": 1119,
+            "item_share": 0.01828580766402484,
+            "weight": 22651,
+            "weight_share": 0.02103305340023994
+          },
+          {
+            "path": "Electronics > eBook Readers & Accessories",
+            "items": 512,
+            "item_share": 0.008366696625541303,
+            "weight": 10075,
+            "weight_share": 0.009355349123986466
+          },
+          {
+            "path": "Electronics > Security & Surveillance",
+            "items": 381,
+            "item_share": 0.006225998856115696,
+            "weight": 3443,
+            "weight_share": 0.0031970686882268388
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories",
+            "weight": 502964,
+            "weight_share": 0.46703759968205744,
+            "items": 26367,
+            "item_share": 0.43086853501103034
+          },
+          {
+            "path": "Electronics > Camera & Photo",
+            "weight": 184464,
+            "weight_share": 0.17128785318184012,
+            "items": 12113,
+            "item_share": 0.1979410082523082
+          },
+          {
+            "path": "Electronics > Accessories & Supplies",
+            "weight": 167658,
+            "weight_share": 0.15568229512946133,
+            "items": 8849,
+            "item_share": 0.1446033172644824
+          },
+          {
+            "path": "Electronics > Portable Audio & Video",
+            "weight": 66643,
+            "weight_share": 0.06188273267194343,
+            "items": 4391,
+            "item_share": 0.07175422828662473
+          },
+          {
+            "path": "Electronics > Television & Video",
+            "weight": 48956,
+            "weight_share": 0.045459103892196664,
+            "items": 2669,
+            "item_share": 0.04361467440150339
+          },
+          {
+            "path": "Electronics > Home Audio",
+            "weight": 24157,
+            "weight_share": 0.02243148077301648,
+            "items": 1695,
+            "item_share": 0.027698341367758804
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics",
+            "weight": 24087,
+            "weight_share": 0.022366480828730717,
+            "items": 2452,
+            "item_share": 0.04006863305825639
+          },
+          {
+            "path": "Electronics > GPS & Navigation",
+            "weight": 22651,
+            "weight_share": 0.02103305340023994,
+            "items": 1119,
+            "item_share": 0.01828580766402484
+          },
+          {
+            "path": "Cell Phones & Accessories > Accessories",
+            "weight": 16935,
+            "weight_share": 0.015725343663991146,
+            "items": 332,
+            "item_share": 0.005425279843124438
+          },
+          {
+            "path": "Electronics > eBook Readers & Accessories",
+            "weight": 10075,
+            "weight_share": 0.009355349123986466,
+            "items": 512,
+            "item_share": 0.008366696625541303
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 2,
+          "p25": 4.75,
+          "median": 356.5,
+          "p75": 2506.25,
+          "max": 26367,
+          "count_lt_5_items": 5,
+          "count_lt_20_items": 7
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 13,
+          "median": 6759.0,
+          "max": 502964,
+          "count_lt_50_interactions": 3,
+          "count_lt_200_interactions": 6
+        }
+      },
+      "level_2": {
+        "items_with_any_path_at_level": 60187,
+        "items_with_any_path_share": 0.9835280660184655,
+        "weight_with_any_path": 1063119,
+        "weight_with_any_path_share": 0.987181082416215,
+        "items_with_first_path_at_level": 60086,
+        "items_with_first_path_share": 0.9818776043794427,
+        "weight_with_first_path_share": 0.9832114429616203,
+        "unique_node_labels_first_path": 121,
+        "unique_prefix_paths_first_path": 125,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories",
+            "items": 7283,
+            "item_share": 0.11901299125745568,
+            "weight": 170555,
+            "weight_share": 0.1583723642522592
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories",
+            "items": 7104,
+            "item_share": 0.11608791567938558,
+            "weight": 143776,
+            "weight_share": 0.1335061712804246
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories",
+            "items": 4749,
+            "item_share": 0.07760437944276494,
+            "weight": 66371,
+            "weight_share": 0.0616301614598616
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Computer Components",
+            "items": 3972,
+            "item_share": 0.06490726366533213,
+            "weight": 58905,
+            "weight_share": 0.05469745311646876
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories",
+            "items": 3922,
+            "item_share": 0.06409020344799411,
+            "weight": 72384,
+            "weight_share": 0.06721365667400857
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories",
+            "items": 3478,
+            "item_share": 0.05683470871803252,
+            "weight": 39914,
+            "weight_share": 0.03706296823174152
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories",
+            "items": 3407,
+            "item_share": 0.05567448320941253,
+            "weight": 53428,
+            "weight_share": 0.049611671761424204
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Data Storage",
+            "items": 1923,
+            "item_share": 0.03142413595882017,
+            "weight": 53453,
+            "weight_share": 0.049634886027240546
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products",
+            "items": 1659,
+            "item_share": 0.02711005801127543,
+            "weight": 42539,
+            "weight_share": 0.03950046614245759
+          },
+          {
+            "path": "Electronics > Camera & Photo > Bags & Cases",
+            "items": 1573,
+            "item_share": 0.025704714437454042,
+            "weight": 22474,
+            "weight_share": 0.02086869639826023
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories",
+            "weight": 170555,
+            "weight_share": 0.1583723642522592,
+            "items": 7283,
+            "item_share": 0.11901299125745568
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories",
+            "weight": 143776,
+            "weight_share": 0.1335061712804246,
+            "items": 7104,
+            "item_share": 0.11608791567938558
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories",
+            "weight": 72384,
+            "weight_share": 0.06721365667400857,
+            "items": 3922,
+            "item_share": 0.06409020344799411
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories",
+            "weight": 66371,
+            "weight_share": 0.0616301614598616,
+            "items": 4749,
+            "item_share": 0.07760437944276494
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Computer Components",
+            "weight": 58905,
+            "weight_share": 0.05469745311646876,
+            "items": 3972,
+            "item_share": 0.06490726366533213
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Data Storage",
+            "weight": 53453,
+            "weight_share": 0.049634886027240546,
+            "items": 1923,
+            "item_share": 0.03142413595882017
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories",
+            "weight": 53428,
+            "weight_share": 0.049611671761424204,
+            "items": 3407,
+            "item_share": 0.05567448320941253
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products",
+            "weight": 42539,
+            "weight_share": 0.03950046614245759,
+            "items": 1659,
+            "item_share": 0.02711005801127543
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories",
+            "weight": 39914,
+            "weight_share": 0.03706296823174152,
+            "items": 3478,
+            "item_share": 0.05683470871803252
+          },
+          {
+            "path": "Electronics > Camera & Photo > Digital Cameras",
+            "weight": 30971,
+            "weight_share": 0.02875876106391909,
+            "items": 1492,
+            "item_share": 0.024381076885366452
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 14.0,
+          "median": 43.0,
+          "p75": 315.0,
+          "max": 7283,
+          "count_lt_5_items": 21,
+          "count_lt_20_items": 43
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 2,
+          "median": 681.0,
+          "max": 170555,
+          "count_lt_50_interactions": 19,
+          "count_lt_200_interactions": 38
+        }
+      },
+      "level_3": {
+        "items_with_any_path_at_level": 53298,
+        "items_with_any_path_share": 0.8709535092736335,
+        "weight_with_any_path": 947889,
+        "weight_with_any_path_share": 0.8801818884155242,
+        "items_with_first_path_at_level": 53022,
+        "items_with_first_path_share": 0.8664433368739276,
+        "weight_with_first_path_share": 0.8707912536074969,
+        "unique_node_labels_first_path": 293,
+        "unique_prefix_paths_first_path": 306,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories",
+            "items": 2671,
+            "item_share": 0.043647356810196915,
+            "weight": 38239,
+            "weight_share": 0.035507612422046496
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves",
+            "items": 2586,
+            "item_share": 0.04225835444072228,
+            "weight": 47840,
+            "weight_share": 0.044422819066155084
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Headphones",
+            "items": 2072,
+            "item_share": 0.03385897540648746,
+            "weight": 41107,
+            "weight_share": 0.03817075299649743
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects",
+            "items": 1775,
+            "item_share": 0.029005637715499633,
+            "weight": 49658,
+            "weight_share": 0.046110960476319594
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers",
+            "items": 1547,
+            "item_share": 0.025279843124438272,
+            "weight": 23019,
+            "weight_share": 0.02137476739305652
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects",
+            "items": 1474,
+            "item_share": 0.024086935207124766,
+            "weight": 30598,
+            "weight_share": 0.028412404217939242
+          },
+          {
+            "path": "Electronics > Camera & Photo > Digital Cameras > Point & Shoot Digital Cameras",
+            "items": 1129,
+            "item_share": 0.018449219707492442,
+            "weight": 21083,
+            "weight_share": 0.019577054648238872
+          },
+          {
+            "path": "Electronics > Camera & Photo > Bags & Cases > Camera Cases",
+            "items": 1095,
+            "item_share": 0.01789361875970259,
+            "weight": 16326,
+            "weight_share": 0.015159844148705016
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio",
+            "items": 1034,
+            "item_share": 0.016896805294550208,
+            "weight": 9363,
+            "weight_share": 0.008694206833537
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories > Chargers & Adapters",
+            "items": 1013,
+            "item_share": 0.01655364000326824,
+            "weight": 9371,
+            "weight_share": 0.00870163539859823
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects",
+            "weight": 49658,
+            "weight_share": 0.046110960476319594,
+            "items": 1775,
+            "item_share": 0.029005637715499633
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves",
+            "weight": 47840,
+            "weight_share": 0.044422819066155084,
+            "items": 2586,
+            "item_share": 0.04225835444072228
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Headphones",
+            "weight": 41107,
+            "weight_share": 0.03817075299649743,
+            "items": 2072,
+            "item_share": 0.03385897540648746
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories",
+            "weight": 38239,
+            "weight_share": 0.035507612422046496,
+            "items": 2671,
+            "item_share": 0.043647356810196915
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Memory Cards",
+            "weight": 31658,
+            "weight_share": 0.02939668908855221,
+            "items": 785,
+            "item_share": 0.012827845412206879
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects",
+            "weight": 30598,
+            "weight_share": 0.028412404217939242,
+            "items": 1474,
+            "item_share": 0.024086935207124766
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers",
+            "weight": 23019,
+            "weight_share": 0.02137476739305652,
+            "items": 1547,
+            "item_share": 0.025279843124438272
+          },
+          {
+            "path": "Electronics > Camera & Photo > Digital Cameras > Point & Shoot Digital Cameras",
+            "weight": 21083,
+            "weight_share": 0.019577054648238872,
+            "items": 1129,
+            "item_share": 0.018449219707492442
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Data Storage > External Hard Drives",
+            "weight": 18860,
+            "weight_share": 0.0175128421318496,
+            "items": 587,
+            "item_share": 0.00959228695154833
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products > Network Adapters",
+            "weight": 17284,
+            "weight_share": 0.0160494148147873,
+            "items": 707,
+            "item_share": 0.011553231473159571
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 8.0,
+          "median": 41.5,
+          "p75": 166.5,
+          "max": 2671,
+          "count_lt_5_items": 63,
+          "count_lt_20_items": 121
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 1,
+          "median": 536.0,
+          "max": 49658,
+          "count_lt_50_interactions": 59,
+          "count_lt_200_interactions": 105
+        }
+      },
+      "level_4": {
+        "items_with_any_path_at_level": 24566,
+        "items_with_any_path_share": 0.40143802598251493,
+        "weight_with_any_path": 430081,
+        "weight_with_any_path_share": 0.39936058626235466,
+        "items_with_first_path_at_level": 24388,
+        "items_with_first_path_share": 0.3985292916087916,
+        "weight_with_first_path_share": 0.39506408994506576,
+        "unique_node_labels_first_path": 275,
+        "unique_prefix_paths_first_path": 294,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves > Cases",
+            "items": 2323,
+            "item_share": 0.037960617697524304,
+            "weight": 44559,
+            "weight_share": 0.04137617882041816
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables",
+            "items": 966,
+            "item_share": 0.015785603398970505,
+            "weight": 32685,
+            "weight_share": 0.030350331128287604
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries",
+            "items": 966,
+            "item_share": 0.015785603398970505,
+            "weight": 14867,
+            "weight_share": 0.013805059595663204
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Cases",
+            "items": 830,
+            "item_share": 0.013563199607811096,
+            "weight": 9349,
+            "weight_share": 0.008681206844679847
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Speaker Systems",
+            "items": 679,
+            "item_share": 0.011095677751450282,
+            "weight": 11399,
+            "weight_share": 0.010584776641620022
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects > USB Cables",
+            "items": 669,
+            "item_share": 0.010932265707982678,
+            "weight": 14501,
+            "weight_share": 0.013465202744111934
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables",
+            "items": 632,
+            "item_share": 0.010327641147152546,
+            "weight": 13691,
+            "weight_share": 0.012713060531662402
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products > Network Adapters > USB Network Adapters",
+            "items": 461,
+            "item_share": 0.007533295203856524,
+            "weight": 11184,
+            "weight_share": 0.010385133955599467
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lenses > Camera Lenses > Digital Camera Lenses",
+            "items": 443,
+            "item_share": 0.007239153525614838,
+            "weight": 13583,
+            "weight_share": 0.012612774903335797
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories > Bags & Cases > Sleeves & Slipcases",
+            "items": 425,
+            "item_share": 0.006945011847373152,
+            "weight": 5676,
+            "weight_share": 0.005270566910942648
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves > Cases",
+            "weight": 44559,
+            "weight_share": 0.04137617882041816,
+            "items": 2323,
+            "item_share": 0.037960617697524304
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables",
+            "weight": 32685,
+            "weight_share": 0.030350331128287604,
+            "items": 966,
+            "item_share": 0.015785603398970505
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Memory Cards > SD & SDHC Cards",
+            "weight": 15415,
+            "weight_share": 0.014313916302357454,
+            "items": 322,
+            "item_share": 0.005261867799656835
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries",
+            "weight": 14867,
+            "weight_share": 0.013805059595663204,
+            "items": 966,
+            "item_share": 0.015785603398970505
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects > USB Cables",
+            "weight": 14501,
+            "weight_share": 0.013465202744111934,
+            "items": 669,
+            "item_share": 0.010932265707982678
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables",
+            "weight": 13691,
+            "weight_share": 0.012713060531662402,
+            "items": 632,
+            "item_share": 0.010327641147152546
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lenses > Camera Lenses > Digital Camera Lenses",
+            "weight": 13583,
+            "weight_share": 0.012612774903335797,
+            "items": 443,
+            "item_share": 0.007239153525614838
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Speaker Systems",
+            "weight": 11399,
+            "weight_share": 0.010584776641620022,
+            "items": 679,
+            "item_share": 0.011095677751450282
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Memory Cards > Micro SD Cards",
+            "weight": 11353,
+            "weight_share": 0.01054206239251795,
+            "items": 200,
+            "item_share": 0.003268240869352071
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products > Network Adapters > USB Network Adapters",
+            "weight": 11184,
+            "weight_share": 0.010385133955599467,
+            "items": 461,
+            "item_share": 0.007533295203856524
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 7.0,
+          "median": 27.0,
+          "p75": 84.75,
+          "max": 2323,
+          "count_lt_5_items": 49,
+          "count_lt_20_items": 133
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 1,
+          "median": 302.5,
+          "max": 44559,
+          "count_lt_50_interactions": 65,
+          "count_lt_200_interactions": 125
+        }
+      },
+      "level_5": {
+        "items_with_any_path_at_level": 4399,
+        "items_with_any_path_share": 0.0718849579213988,
+        "weight_with_any_path": 83146,
+        "weight_with_any_path_share": 0.07720693382262815,
+        "items_with_first_path_at_level": 4388,
+        "items_with_first_path_share": 0.07170520467358445,
+        "weight_with_first_path_share": 0.07705557680950559,
+        "unique_node_labels_first_path": 68,
+        "unique_prefix_paths_first_path": 69,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camera Batteries",
+            "items": 802,
+            "item_share": 0.013105645886101806,
+            "weight": 12405,
+            "weight_share": 0.011518918698069687
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables > HDMI Cables",
+            "items": 700,
+            "item_share": 0.011438843042732249,
+            "weight": 28331,
+            "weight_share": 0.026307334593713205
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Battery Chargers > Camera",
+            "items": 339,
+            "item_share": 0.00553966827355176,
+            "weight": 5261,
+            "weight_share": 0.004885210098391345
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio > Speakers > Coaxial Speakers",
+            "items": 241,
+            "item_share": 0.0039382302475692455,
+            "weight": 2428,
+            "weight_share": 0.002254569496083289
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Storage & Presentation Materials > Digital Picture Frames",
+            "items": 185,
+            "item_share": 0.003023122804150666,
+            "weight": 1758,
+            "weight_share": 0.001632427172205281
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > RCA Cables",
+            "items": 169,
+            "item_share": 0.0027616635346025,
+            "weight": 2468,
+            "weight_share": 0.002291712321389439
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Stereo Jack Cables",
+            "items": 150,
+            "item_share": 0.0024511806520140533,
+            "weight": 3980,
+            "weight_share": 0.003695711117961899
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camcorder Batteries",
+            "items": 145,
+            "item_share": 0.0023694746302802515,
+            "weight": 2166,
+            "weight_share": 0.0020112839903280084
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Speaker Cables",
+            "items": 133,
+            "item_share": 0.0021733801781191275,
+            "weight": 2184,
+            "weight_share": 0.002027998261715776
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio > Subwoofers > Component Subwoofers",
+            "items": 105,
+            "item_share": 0.0017158264564098374,
+            "weight": 906,
+            "weight_share": 0.0008412849931842915
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables > HDMI Cables",
+            "weight": 28331,
+            "weight_share": 0.026307334593713205,
+            "items": 700,
+            "item_share": 0.011438843042732249
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camera Batteries",
+            "weight": 12405,
+            "weight_share": 0.011518918698069687,
+            "items": 802,
+            "item_share": 0.013105645886101806
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Battery Chargers > Camera",
+            "weight": 5261,
+            "weight_share": 0.004885210098391345,
+            "items": 339,
+            "item_share": 0.00553966827355176
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Stereo Jack Cables",
+            "weight": 3980,
+            "weight_share": 0.003695711117961899,
+            "items": 150,
+            "item_share": 0.0024511806520140533
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Fiber Optic Cables",
+            "weight": 3020,
+            "weight_share": 0.002804283310614305,
+            "items": 95,
+            "item_share": 0.0015524144129422338
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > RCA Cables",
+            "weight": 2468,
+            "weight_share": 0.002291712321389439,
+            "items": 169,
+            "item_share": 0.0027616635346025
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio > Speakers > Coaxial Speakers",
+            "weight": 2428,
+            "weight_share": 0.002254569496083289,
+            "items": 241,
+            "item_share": 0.0039382302475692455
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Speaker Cables",
+            "weight": 2184,
+            "weight_share": 0.002027998261715776,
+            "items": 133,
+            "item_share": 0.0021733801781191275
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camcorder Batteries",
+            "weight": 2166,
+            "weight_share": 0.0020112839903280084,
+            "items": 145,
+            "item_share": 0.0023694746302802515
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Chargers > Car Chargers",
+            "weight": 1912,
+            "weight_share": 0.0017754270496339575,
+            "items": 53,
+            "item_share": 0.0008660838303782989
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 5.0,
+          "median": 22.0,
+          "p75": 59.0,
+          "max": 802,
+          "count_lt_5_items": 16,
+          "count_lt_20_items": 33
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 1,
+          "median": 240.0,
+          "max": 28331,
+          "count_lt_50_interactions": 21,
+          "count_lt_200_interactions": 33
+        }
+      }
+    }
+  },
+  "full_catalog_unweighted_audit": {
+    "num_items": 63001,
+    "total_weight": 63001,
+    "meta_covered_items": 63001,
+    "meta_covered_item_share": 1.0,
+    "meta_covered_weight": 63001,
+    "meta_covered_weight_share": 1.0,
+    "fields": {
+      "title_items": 61820,
+      "title_item_share": 0.9812542658053047,
+      "title_weight_share": 0.9812542658053047,
+      "brand_items": 29644,
+      "brand_item_share": 0.47053221377438453,
+      "brand_weight_share": 0.47053221377438453,
+      "unique_nonempty_brands": 3524,
+      "top_10_brands_by_weight": [
+        {
+          "brand": "Sony",
+          "weight": 701,
+          "weight_share": 0.011126807510991888
+        },
+        {
+          "brand": "Generic",
+          "weight": 575,
+          "weight_share": 0.009126839256519737
+        },
+        {
+          "brand": "BELKIN",
+          "weight": 425,
+          "weight_share": 0.006745924667862415
+        },
+        {
+          "brand": "Canon",
+          "weight": 393,
+          "weight_share": 0.006237996222282186
+        },
+        {
+          "brand": "eForCity",
+          "weight": 380,
+          "weight_share": 0.006031650291265218
+        },
+        {
+          "brand": "StarTech",
+          "weight": 342,
+          "weight_share": 0.005428485262138696
+        },
+        {
+          "brand": "Nikon",
+          "weight": 322,
+          "weight_share": 0.005111029983651053
+        },
+        {
+          "brand": "Neewer",
+          "weight": 319,
+          "weight_share": 0.005063411691877907
+        },
+        {
+          "brand": "Samsung",
+          "weight": 314,
+          "weight_share": 0.004984047872255996
+        },
+        {
+          "brand": "Logitech",
+          "weight": 291,
+          "weight_share": 0.004618974301995206
+        }
+      ],
+      "description_items": 54040,
+      "description_item_share": 0.8577641624736115,
+      "description_weight_share": 0.8577641624736115,
+      "price_items": 58969,
+      "price_item_share": 0.9360010158568911,
+      "salesRank_items": 11941,
+      "salesRank_item_share": 0.1895366740210473,
+      "related_items": 60682,
+      "related_item_share": 0.9631910604593578,
+      "related_subkeys": {
+        "also_viewed": 16842,
+        "buy_after_viewing": 57765,
+        "also_bought": 43880,
+        "bought_together": 39676
+      }
+    },
+    "categories_structure": {
+      "has_categories_field_items": 63001,
+      "valid_nonempty_paths_items": 63001,
+      "valid_nonempty_paths_item_share": 1.0,
+      "valid_nonempty_paths_weight_share": 1.0,
+      "num_paths_per_item_dist": {
+        "1": 61709,
+        "2": 1018,
+        "3": 174,
+        "4": 54,
+        "5": 17,
+        "6": 11,
+        "7": 8,
+        "8": 4,
+        "9": 3,
+        "10": 2,
+        "12": 1
+      },
+      "path_depth_dist_all_paths": {
+        "2": 1380,
+        "3": 7981,
+        "4": 30064,
+        "5": 20884,
+        "6": 4472
+      },
+      "min_depth_per_item_dist": {
+        "2": 1344,
+        "3": 7397,
+        "4": 29309,
+        "5": 20499,
+        "6": 4452
+      },
+      "max_depth_per_item_dist": {
+        "2": 1031,
+        "3": 7175,
+        "4": 29513,
+        "5": 20811,
+        "6": 4471
+      },
+      "root_node_top10": [
+        [
+          "Electronics",
+          63463
+        ],
+        [
+          "Cell Phones & Accessories",
+          659
+        ],
+        [
+          "Kindle Store",
+          263
+        ],
+        [
+          "Video Games",
+          157
+        ],
+        [
+          "Software",
+          114
+        ],
+        [
+          "Clothing, Shoes & Jewelry",
+          47
+        ],
+        [
+          "Office Products",
+          32
+        ],
+        [
+          "Sports & Outdoors",
+          14
+        ],
+        [
+          "Automotive",
+          11
+        ],
+        [
+          "Musical Instruments",
+          4
+        ]
+      ],
+      "non_electronics_root_items": 0,
+      "mixed_root_items": 992,
+      "multi_path_items": 1292,
+      "multi_path_item_share": 0.020507610990301742,
+      "multi_path_weight_share": 0.020507610990301742,
+      "multi_root_conflict_items": 992,
+      "multi_l1_conflict_items": 1176,
+      "multi_l1_conflict_item_share": 0.01866637037507341,
+      "multi_l1_conflict_weight_share": 0.01866637037507341,
+      "multi_l2_conflict_items": 961,
+      "multi_l2_conflict_item_share": 0.015253726131331248,
+      "multi_l2_conflict_weight_share": 0.015253726131331248,
+      "multi_l3_conflict_items": 409
+    },
+    "hierarchy_levels": {
+      "level_0": {
+        "items_with_any_path_at_level": 63001,
+        "items_with_any_path_share": 1.0,
+        "weight_with_any_path": 63001,
+        "weight_with_any_path_share": 1.0,
+        "items_with_first_path_at_level": 63001,
+        "items_with_first_path_share": 1.0,
+        "weight_with_first_path_share": 1.0,
+        "unique_node_labels_first_path": 4,
+        "unique_prefix_paths_first_path": 4,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics",
+            "items": 62429,
+            "item_share": 0.9909207790352534,
+            "weight": 62429,
+            "weight_share": 0.9909207790352534
+          },
+          {
+            "path": "Cell Phones & Accessories",
+            "items": 561,
+            "item_share": 0.008904620561578388,
+            "weight": 561,
+            "weight_share": 0.008904620561578388
+          },
+          {
+            "path": "Automotive",
+            "items": 8,
+            "item_share": 0.00012698211139505723,
+            "weight": 8,
+            "weight_share": 0.00012698211139505723
+          },
+          {
+            "path": "Clothing, Shoes & Jewelry",
+            "items": 3,
+            "item_share": 4.761829177314646e-05,
+            "weight": 3,
+            "weight_share": 4.761829177314646e-05
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics",
+            "weight": 62429,
+            "weight_share": 0.9909207790352534,
+            "items": 62429,
+            "item_share": 0.9909207790352534
+          },
+          {
+            "path": "Cell Phones & Accessories",
+            "weight": 561,
+            "weight_share": 0.008904620561578388,
+            "items": 561,
+            "item_share": 0.008904620561578388
+          },
+          {
+            "path": "Automotive",
+            "weight": 8,
+            "weight_share": 0.00012698211139505723,
+            "items": 8,
+            "item_share": 0.00012698211139505723
+          },
+          {
+            "path": "Clothing, Shoes & Jewelry",
+            "weight": 3,
+            "weight_share": 4.761829177314646e-05,
+            "items": 3,
+            "item_share": 4.761829177314646e-05
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 3,
+          "p25": 6.75,
+          "median": 284.5,
+          "p75": 16028.0,
+          "max": 62429,
+          "count_lt_5_items": 1,
+          "count_lt_20_items": 2
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 3,
+          "median": 284.5,
+          "max": 62429,
+          "count_lt_50_interactions": 2,
+          "count_lt_200_interactions": 2
+        }
+      },
+      "level_1": {
+        "items_with_any_path_at_level": 63001,
+        "items_with_any_path_share": 1.0,
+        "weight_with_any_path": 63001,
+        "weight_with_any_path_share": 1.0,
+        "items_with_first_path_at_level": 63001,
+        "items_with_first_path_share": 1.0,
+        "weight_with_first_path_share": 1.0,
+        "unique_node_labels_first_path": 20,
+        "unique_prefix_paths_first_path": 20,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Computers & Accessories",
+            "items": 27333,
+            "item_share": 0.43385025634513735,
+            "weight": 27333,
+            "weight_share": 0.43385025634513735
+          },
+          {
+            "path": "Electronics > Camera & Photo",
+            "items": 12391,
+            "item_share": 0.19667941778701925,
+            "weight": 12391,
+            "weight_share": 0.19667941778701925
+          },
+          {
+            "path": "Electronics > Accessories & Supplies",
+            "items": 9046,
+            "item_share": 0.14358502245996096,
+            "weight": 9046,
+            "weight_share": 0.14358502245996096
+          },
+          {
+            "path": "Electronics > Portable Audio & Video",
+            "items": 4484,
+            "item_share": 0.07117347343692958,
+            "weight": 4484,
+            "weight_share": 0.07117347343692958
+          },
+          {
+            "path": "Electronics > Television & Video",
+            "items": 2727,
+            "item_share": 0.04328502722179013,
+            "weight": 2727,
+            "weight_share": 0.04328502722179013
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics",
+            "items": 2502,
+            "item_share": 0.039713655338804145,
+            "weight": 2502,
+            "weight_share": 0.039713655338804145
+          },
+          {
+            "path": "Electronics > Home Audio",
+            "items": 1740,
+            "item_share": 0.027618609228424944,
+            "weight": 1740,
+            "weight_share": 0.027618609228424944
+          },
+          {
+            "path": "Electronics > GPS & Navigation",
+            "items": 1143,
+            "item_share": 0.0181425691655688,
+            "weight": 1143,
+            "weight_share": 0.0181425691655688
+          },
+          {
+            "path": "Electronics > eBook Readers & Accessories",
+            "items": 535,
+            "item_share": 0.008491928699544451,
+            "weight": 535,
+            "weight_share": 0.008491928699544451
+          },
+          {
+            "path": "Electronics > Security & Surveillance",
+            "items": 394,
+            "item_share": 0.006253868986206568,
+            "weight": 394,
+            "weight_share": 0.006253868986206568
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories",
+            "weight": 27333,
+            "weight_share": 0.43385025634513735,
+            "items": 27333,
+            "item_share": 0.43385025634513735
+          },
+          {
+            "path": "Electronics > Camera & Photo",
+            "weight": 12391,
+            "weight_share": 0.19667941778701925,
+            "items": 12391,
+            "item_share": 0.19667941778701925
+          },
+          {
+            "path": "Electronics > Accessories & Supplies",
+            "weight": 9046,
+            "weight_share": 0.14358502245996096,
+            "items": 9046,
+            "item_share": 0.14358502245996096
+          },
+          {
+            "path": "Electronics > Portable Audio & Video",
+            "weight": 4484,
+            "weight_share": 0.07117347343692958,
+            "items": 4484,
+            "item_share": 0.07117347343692958
+          },
+          {
+            "path": "Electronics > Television & Video",
+            "weight": 2727,
+            "weight_share": 0.04328502722179013,
+            "items": 2727,
+            "item_share": 0.04328502722179013
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics",
+            "weight": 2502,
+            "weight_share": 0.039713655338804145,
+            "items": 2502,
+            "item_share": 0.039713655338804145
+          },
+          {
+            "path": "Electronics > Home Audio",
+            "weight": 1740,
+            "weight_share": 0.027618609228424944,
+            "items": 1740,
+            "item_share": 0.027618609228424944
+          },
+          {
+            "path": "Electronics > GPS & Navigation",
+            "weight": 1143,
+            "weight_share": 0.0181425691655688,
+            "items": 1143,
+            "item_share": 0.0181425691655688
+          },
+          {
+            "path": "Electronics > eBook Readers & Accessories",
+            "weight": 535,
+            "weight_share": 0.008491928699544451,
+            "items": 535,
+            "item_share": 0.008491928699544451
+          },
+          {
+            "path": "Electronics > Security & Surveillance",
+            "weight": 394,
+            "weight_share": 0.006253868986206568,
+            "items": 394,
+            "item_share": 0.006253868986206568
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 2,
+          "p25": 5.0,
+          "median": 385.0,
+          "p75": 2558.25,
+          "max": 27333,
+          "count_lt_5_items": 4,
+          "count_lt_20_items": 7
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 2,
+          "median": 385.0,
+          "max": 27333,
+          "count_lt_50_interactions": 7,
+          "count_lt_200_interactions": 9
+        }
+      },
+      "level_2": {
+        "items_with_any_path_at_level": 61970,
+        "items_with_any_path_share": 0.983635180393962,
+        "weight_with_any_path": 61970,
+        "weight_with_any_path_share": 0.983635180393962,
+        "items_with_first_path_at_level": 61862,
+        "items_with_first_path_share": 0.9819209218901287,
+        "weight_with_first_path_share": 0.9819209218901287,
+        "unique_node_labels_first_path": 121,
+        "unique_prefix_paths_first_path": 125,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories",
+            "items": 7483,
+            "item_share": 0.11877589244615165,
+            "weight": 7483,
+            "weight_share": 0.11877589244615165
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories",
+            "items": 7283,
+            "item_share": 0.11560133966127521,
+            "weight": 7283,
+            "weight_share": 0.11560133966127521
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories",
+            "items": 4850,
+            "item_share": 0.07698290503325345,
+            "weight": 4850,
+            "weight_share": 0.07698290503325345
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories",
+            "items": 4148,
+            "item_share": 0.06584022475833717,
+            "weight": 4148,
+            "weight_share": 0.06584022475833717
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Computer Components",
+            "items": 4097,
+            "item_share": 0.06503071379819368,
+            "weight": 4097,
+            "weight_share": 0.06503071379819368
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories",
+            "items": 3548,
+            "item_share": 0.05631656640370788,
+            "weight": 3548,
+            "weight_share": 0.05631656640370788
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories",
+            "items": 3472,
+            "item_share": 0.05511023634545483,
+            "weight": 3472,
+            "weight_share": 0.05511023634545483
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Data Storage",
+            "items": 1988,
+            "item_share": 0.03155505468167172,
+            "weight": 1988,
+            "weight_share": 0.03155505468167172
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products",
+            "items": 1732,
+            "item_share": 0.027491627117029887,
+            "weight": 1732,
+            "weight_share": 0.027491627117029887
+          },
+          {
+            "path": "Electronics > Camera & Photo > Bags & Cases",
+            "items": 1603,
+            "item_share": 0.02544404057078459,
+            "weight": 1603,
+            "weight_share": 0.02544404057078459
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories",
+            "weight": 7483,
+            "weight_share": 0.11877589244615165,
+            "items": 7483,
+            "item_share": 0.11877589244615165
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories",
+            "weight": 7283,
+            "weight_share": 0.11560133966127521,
+            "items": 7283,
+            "item_share": 0.11560133966127521
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories",
+            "weight": 4850,
+            "weight_share": 0.07698290503325345,
+            "items": 4850,
+            "item_share": 0.07698290503325345
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories",
+            "weight": 4148,
+            "weight_share": 0.06584022475833717,
+            "items": 4148,
+            "item_share": 0.06584022475833717
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Computer Components",
+            "weight": 4097,
+            "weight_share": 0.06503071379819368,
+            "items": 4097,
+            "item_share": 0.06503071379819368
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories",
+            "weight": 3548,
+            "weight_share": 0.05631656640370788,
+            "items": 3548,
+            "item_share": 0.05631656640370788
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories",
+            "weight": 3472,
+            "weight_share": 0.05511023634545483,
+            "items": 3472,
+            "item_share": 0.05511023634545483
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Data Storage",
+            "weight": 1988,
+            "weight_share": 0.03155505468167172,
+            "items": 1988,
+            "item_share": 0.03155505468167172
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products",
+            "weight": 1732,
+            "weight_share": 0.027491627117029887,
+            "items": 1732,
+            "item_share": 0.027491627117029887
+          },
+          {
+            "path": "Electronics > Camera & Photo > Bags & Cases",
+            "weight": 1603,
+            "weight_share": 0.02544404057078459,
+            "items": 1603,
+            "item_share": 0.02544404057078459
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 15.0,
+          "median": 47.0,
+          "p75": 326.0,
+          "max": 7483,
+          "count_lt_5_items": 21,
+          "count_lt_20_items": 43
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 1,
+          "median": 47.0,
+          "max": 7483,
+          "count_lt_50_interactions": 63,
+          "count_lt_200_interactions": 85
+        }
+      },
+      "level_3": {
+        "items_with_any_path_at_level": 54795,
+        "items_with_any_path_share": 0.8697480992365201,
+        "weight_with_any_path": 54795,
+        "weight_with_any_path_share": 0.8697480992365201,
+        "items_with_first_path_at_level": 54489,
+        "items_with_first_path_share": 0.8648910334756591,
+        "weight_with_first_path_share": 0.8648910334756591,
+        "unique_node_labels_first_path": 293,
+        "unique_prefix_paths_first_path": 306,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves",
+            "items": 2739,
+            "item_share": 0.04347550038888272,
+            "weight": 2739,
+            "weight_share": 0.04347550038888272
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories",
+            "items": 2730,
+            "item_share": 0.04333264551356328,
+            "weight": 2730,
+            "weight_share": 0.04333264551356328
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Headphones",
+            "items": 2135,
+            "item_share": 0.033888350978555894,
+            "weight": 2135,
+            "weight_share": 0.033888350978555894
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects",
+            "items": 1816,
+            "item_share": 0.028824939286677988,
+            "weight": 1816,
+            "weight_share": 0.028824939286677988
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers",
+            "items": 1576,
+            "item_share": 0.02501547594482627,
+            "weight": 1576,
+            "weight_share": 0.02501547594482627
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects",
+            "items": 1504,
+            "item_share": 0.023872636942270757,
+            "weight": 1504,
+            "weight_share": 0.023872636942270757
+          },
+          {
+            "path": "Electronics > Camera & Photo > Digital Cameras > Point & Shoot Digital Cameras",
+            "items": 1146,
+            "item_share": 0.018190187457341946,
+            "weight": 1146,
+            "weight_share": 0.018190187457341946
+          },
+          {
+            "path": "Electronics > Camera & Photo > Bags & Cases > Camera Cases",
+            "items": 1108,
+            "item_share": 0.017587022428215426,
+            "weight": 1108,
+            "weight_share": 0.017587022428215426
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio",
+            "items": 1049,
+            "item_share": 0.01665052935667688,
+            "weight": 1049,
+            "weight_share": 0.01665052935667688
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories > Chargers & Adapters",
+            "items": 1031,
+            "item_share": 0.016364819606038,
+            "weight": 1031,
+            "weight_share": 0.016364819606038
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves",
+            "weight": 2739,
+            "weight_share": 0.04347550038888272,
+            "items": 2739,
+            "item_share": 0.04347550038888272
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories",
+            "weight": 2730,
+            "weight_share": 0.04333264551356328,
+            "items": 2730,
+            "item_share": 0.04333264551356328
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Headphones",
+            "weight": 2135,
+            "weight_share": 0.033888350978555894,
+            "items": 2135,
+            "item_share": 0.033888350978555894
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects",
+            "weight": 1816,
+            "weight_share": 0.028824939286677988,
+            "items": 1816,
+            "item_share": 0.028824939286677988
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers",
+            "weight": 1576,
+            "weight_share": 0.02501547594482627,
+            "items": 1576,
+            "item_share": 0.02501547594482627
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects",
+            "weight": 1504,
+            "weight_share": 0.023872636942270757,
+            "items": 1504,
+            "item_share": 0.023872636942270757
+          },
+          {
+            "path": "Electronics > Camera & Photo > Digital Cameras > Point & Shoot Digital Cameras",
+            "weight": 1146,
+            "weight_share": 0.018190187457341946,
+            "items": 1146,
+            "item_share": 0.018190187457341946
+          },
+          {
+            "path": "Electronics > Camera & Photo > Bags & Cases > Camera Cases",
+            "weight": 1108,
+            "weight_share": 0.017587022428215426,
+            "items": 1108,
+            "item_share": 0.017587022428215426
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio",
+            "weight": 1049,
+            "weight_share": 0.01665052935667688,
+            "items": 1049,
+            "item_share": 0.01665052935667688
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Laptop & Netbook Computer Accessories > Chargers & Adapters",
+            "weight": 1031,
+            "weight_share": 0.016364819606038,
+            "items": 1031,
+            "item_share": 0.016364819606038
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 8.0,
+          "median": 43.0,
+          "p75": 171.0,
+          "max": 2739,
+          "count_lt_5_items": 60,
+          "count_lt_20_items": 118
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 1,
+          "median": 43.0,
+          "max": 2739,
+          "count_lt_50_interactions": 163,
+          "count_lt_200_interactions": 238
+        }
+      },
+      "level_4": {
+        "items_with_any_path_at_level": 25282,
+        "items_with_any_path_share": 0.4012952175362296,
+        "weight_with_any_path": 25282,
+        "weight_with_any_path_share": 0.4012952175362296,
+        "items_with_first_path_at_level": 25085,
+        "items_with_first_path_share": 0.3981682830431263,
+        "weight_with_first_path_share": 0.3981682830431263,
+        "unique_node_labels_first_path": 275,
+        "unique_prefix_paths_first_path": 294,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves > Cases",
+            "items": 2469,
+            "item_share": 0.03918985412929953,
+            "weight": 2469,
+            "weight_share": 0.03918985412929953
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables",
+            "items": 984,
+            "item_share": 0.015618799701592039,
+            "weight": 984,
+            "weight_share": 0.015618799701592039
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries",
+            "items": 983,
+            "item_share": 0.015602926937667657,
+            "weight": 983,
+            "weight_share": 0.015602926937667657
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Cases",
+            "items": 833,
+            "item_share": 0.013222012349010333,
+            "weight": 833,
+            "weight_share": 0.013222012349010333
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Speaker Systems",
+            "items": 717,
+            "item_share": 0.011380771733782004,
+            "weight": 717,
+            "weight_share": 0.011380771733782004
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects > USB Cables",
+            "items": 681,
+            "item_share": 0.010809352232504246,
+            "weight": 681,
+            "weight_share": 0.010809352232504246
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables",
+            "items": 648,
+            "item_share": 0.010285551022999636,
+            "weight": 648,
+            "weight_share": 0.010285551022999636
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products > Network Adapters > USB Network Adapters",
+            "items": 477,
+            "item_share": 0.0075713083919302865,
+            "weight": 477,
+            "weight_share": 0.0075713083919302865
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lenses > Camera Lenses > Digital Camera Lenses",
+            "items": 450,
+            "item_share": 0.007142743765971969,
+            "weight": 450,
+            "weight_share": 0.007142743765971969
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Battery Chargers",
+            "items": 436,
+            "item_share": 0.006920525071030618,
+            "weight": 436,
+            "weight_share": 0.006920525071030618
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Computers & Accessories > Touch Screen Tablet Accessories > Cases & Sleeves > Cases",
+            "weight": 2469,
+            "weight_share": 0.03918985412929953,
+            "items": 2469,
+            "item_share": 0.03918985412929953
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables",
+            "weight": 984,
+            "weight_share": 0.015618799701592039,
+            "items": 984,
+            "item_share": 0.015618799701592039
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries",
+            "weight": 983,
+            "weight_share": 0.015602926937667657,
+            "items": 983,
+            "item_share": 0.015602926937667657
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Cases",
+            "weight": 833,
+            "weight_share": 0.013222012349010333,
+            "items": 833,
+            "item_share": 0.013222012349010333
+          },
+          {
+            "path": "Electronics > Portable Audio & Video > MP3 Players & Accessories > MP3 Player Accessories > Speaker Systems",
+            "weight": 717,
+            "weight_share": 0.011380771733782004,
+            "items": 717,
+            "item_share": 0.011380771733782004
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Cables & Accessories > Cables & Interconnects > USB Cables",
+            "weight": 681,
+            "weight_share": 0.010809352232504246,
+            "items": 681,
+            "item_share": 0.010809352232504246
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables",
+            "weight": 648,
+            "weight_share": 0.010285551022999636,
+            "items": 648,
+            "item_share": 0.010285551022999636
+          },
+          {
+            "path": "Electronics > Computers & Accessories > Networking Products > Network Adapters > USB Network Adapters",
+            "weight": 477,
+            "weight_share": 0.0075713083919302865,
+            "items": 477,
+            "item_share": 0.0075713083919302865
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lenses > Camera Lenses > Digital Camera Lenses",
+            "weight": 450,
+            "weight_share": 0.007142743765971969,
+            "items": 450,
+            "item_share": 0.007142743765971969
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Battery Chargers",
+            "weight": 436,
+            "weight_share": 0.006920525071030618,
+            "items": 436,
+            "item_share": 0.006920525071030618
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 7.0,
+          "median": 27.5,
+          "p75": 87.75,
+          "max": 2469,
+          "count_lt_5_items": 49,
+          "count_lt_20_items": 131
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 1,
+          "median": 27.5,
+          "max": 2469,
+          "count_lt_50_interactions": 185,
+          "count_lt_200_interactions": 262
+        }
+      },
+      "level_5": {
+        "items_with_any_path_at_level": 4471,
+        "items_with_any_path_share": 0.07096712750591261,
+        "weight_with_any_path": 4471,
+        "weight_with_any_path_share": 0.07096712750591261,
+        "items_with_first_path_at_level": 4459,
+        "items_with_first_path_share": 0.07077665433882002,
+        "weight_with_first_path_share": 0.07077665433882002,
+        "unique_node_labels_first_path": 68,
+        "unique_prefix_paths_first_path": 69,
+        "top_10_prefix_paths_by_items": [
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camera Batteries",
+            "items": 811,
+            "item_share": 0.012872811542673926,
+            "weight": 811,
+            "weight_share": 0.012872811542673926
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables > HDMI Cables",
+            "items": 713,
+            "item_share": 0.011317280678084475,
+            "weight": 713,
+            "weight_share": 0.011317280678084475
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Battery Chargers > Camera",
+            "items": 345,
+            "item_share": 0.005476103553911843,
+            "weight": 345,
+            "weight_share": 0.005476103553911843
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio > Speakers > Coaxial Speakers",
+            "items": 241,
+            "item_share": 0.0038253361057760987,
+            "weight": 241,
+            "weight_share": 0.0038253361057760987
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Storage & Presentation Materials > Digital Picture Frames",
+            "items": 186,
+            "item_share": 0.0029523340899350803,
+            "weight": 186,
+            "weight_share": 0.0029523340899350803
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > RCA Cables",
+            "items": 172,
+            "item_share": 0.0027301153949937304,
+            "weight": 172,
+            "weight_share": 0.0027301153949937304
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Stereo Jack Cables",
+            "items": 158,
+            "item_share": 0.00250789670005238,
+            "weight": 158,
+            "weight_share": 0.00250789670005238
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camcorder Batteries",
+            "items": 153,
+            "item_share": 0.002428532880430469,
+            "weight": 153,
+            "weight_share": 0.002428532880430469
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Speaker Cables",
+            "items": 133,
+            "item_share": 0.002111077601942826,
+            "weight": 133,
+            "weight_share": 0.002111077601942826
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio > Subwoofers > Component Subwoofers",
+            "items": 105,
+            "item_share": 0.001666640212060126,
+            "weight": 105,
+            "weight_share": 0.001666640212060126
+          }
+        ],
+        "top_10_prefix_paths_by_weight": [
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camera Batteries",
+            "weight": 811,
+            "weight_share": 0.012872811542673926,
+            "items": 811,
+            "item_share": 0.012872811542673926
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Video Cables > HDMI Cables",
+            "weight": 713,
+            "weight_share": 0.011317280678084475,
+            "items": 713,
+            "item_share": 0.011317280678084475
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Battery Chargers > Camera",
+            "weight": 345,
+            "weight_share": 0.005476103553911843,
+            "items": 345,
+            "item_share": 0.005476103553911843
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio > Speakers > Coaxial Speakers",
+            "weight": 241,
+            "weight_share": 0.0038253361057760987,
+            "items": 241,
+            "item_share": 0.0038253361057760987
+          },
+          {
+            "path": "Electronics > Camera & Photo > Lighting & Studio > Photo Studio > Storage & Presentation Materials > Digital Picture Frames",
+            "weight": 186,
+            "weight_share": 0.0029523340899350803,
+            "items": 186,
+            "item_share": 0.0029523340899350803
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > RCA Cables",
+            "weight": 172,
+            "weight_share": 0.0027301153949937304,
+            "items": 172,
+            "item_share": 0.0027301153949937304
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Stereo Jack Cables",
+            "weight": 158,
+            "weight_share": 0.00250789670005238,
+            "items": 158,
+            "item_share": 0.00250789670005238
+          },
+          {
+            "path": "Electronics > Camera & Photo > Accessories > Batteries & Chargers > Batteries > Camcorder Batteries",
+            "weight": 153,
+            "weight_share": 0.002428532880430469,
+            "items": 153,
+            "item_share": 0.002428532880430469
+          },
+          {
+            "path": "Electronics > Accessories & Supplies > Audio & Video Accessories > Cables & Interconnects > Audio Cables > Speaker Cables",
+            "weight": 133,
+            "weight_share": 0.002111077601942826,
+            "items": 133,
+            "item_share": 0.002111077601942826
+          },
+          {
+            "path": "Electronics > Car & Vehicle Electronics > Car Electronics > Car Audio > Subwoofers > Component Subwoofers",
+            "weight": 105,
+            "weight_share": 0.001666640212060126,
+            "items": 105,
+            "item_share": 0.001666640212060126
+          }
+        ],
+        "prefix_path_item_count_quantiles": {
+          "min": 1,
+          "p25": 5.0,
+          "median": 22.0,
+          "p75": 60.0,
+          "max": 811,
+          "count_lt_5_items": 16,
+          "count_lt_20_items": 33
+        },
+        "prefix_path_weight_quantiles": {
+          "min": 1,
+          "median": 22.0,
+          "max": 811,
+          "count_lt_50_interactions": 48,
+          "count_lt_200_interactions": 65
+        }
+      }
+    }
+  },
+  "path_resolution_diagnostics_train": {
+    "first_path_non_electronics_root_top10": [
+      [
+        "Cell Phones & Accessories",
+        511
+      ],
+      [
+        "Automotive",
+        8
+      ],
+      [
+        "Clothing, Shoes & Jewelry",
+        3
+      ]
+    ],
+    "electronics_first_vs_first_diff_l1_items": 522,
+    "electronics_first_vs_first_diff_l2_items": 522,
+    "longest_vs_first_diff_l1_items": 500,
+    "longest_vs_first_diff_l2_items": 518
+  },
+  "provenance_and_leakage_classification": {
+    "strictly_historical_interaction_derived": [
+      "Train review timestamps, counts, ratings (1..5), recent 90-day counts, user activity bins"
+    ],
+    "retrospective_plausible_attribute_stability": [
+      "categories (product taxonomy paths, subject to post-cutoff catalog taxonomy edits/re-indexing)",
+      "title (product name, subject to post-cutoff merchant edits)",
+      "brand (manufacturer/brand string, missing for ~53% of items and unnormalized)",
+      "description (product text, unstandardized)"
+    ],
+    "substantial_temporal_leakage_risk_excluded": [
+      "related (also_bought, also_viewed, bought_together, buy_after_viewing \u2014 post-cutoff co-purchase/co-view graphs)",
+      "salesRank (snapshot sales rank at July 2014 crawl time)",
+      "price (snapshot price at July 2014 crawl time)",
+      "imUrl (external image URL, unversioned)"
+    ]
+  },
+  "guard_blocked_count": 0,
+  "elapsed_sec": 21.891,
+  "peak_rss_bytes": 653934592
+}

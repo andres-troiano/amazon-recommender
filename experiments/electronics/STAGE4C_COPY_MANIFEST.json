@@ -1,0 +1,1035 @@
+{
+  "stage": "4c",
+  "source_git_at_migration": "ce347521e00b4b5ad8bef6ba3958305574ba8d42",
+  "source_root": "docs/local",
+  "dest_root": "experiments/electronics",
+  "namespaces": [
+    "electronics_reformulation",
+    "electronics_demand_aware_personalization",
+    "electronics_category_to_item_headroom",
+    "electronics_contextual_feasibility",
+    "electronics_final_experimental_closure"
+  ],
+  "copied_count": 102,
+  "skipped_count": 63,
+  "copied": [
+    {
+      "path": "electronics_reformulation/declarations/stages_bcde_declaration.json",
+      "bytes": 5100,
+      "sha256_source": "d14c032aa979eb2df3c125e1afa51003adcf0fc2c13b3b4026d1355f0bd772eb",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/declarations/stage_a_declaration.json",
+      "bytes": 1049,
+      "sha256_source": "07a01ab55fba32d64a17f57b58c96257e210b68f7d9c70eaf6987b5302fb512d",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/results/stage_d_temporal_transitions.json",
+      "bytes": 435378,
+      "sha256_source": "767377d6082ca9cb6545288186cde12376c30c2d65150d664e1bc9a8fab46a96",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/results/preservation_baseline.json",
+      "bytes": 124340,
+      "sha256_source": "ae0175e1a6ed7c1f549a817a7768fe65541aa6e57f6ba4c43010fcb510c46852",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/results/category_partitions_summary.json",
+      "bytes": 39099,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "cb664566d9181258a903fd18a7277311ef32cef6a36c32aacf30755999b41876",
+      "derivative_sha256": "4aa0637088f21ebd2eb4bfff544ea9f03ba867b12fbcbdbf3f3f408ad15efc97"
+    },
+    {
+      "path": "electronics_reformulation/results/stage_e_temporal_demand.json",
+      "bytes": 124487,
+      "sha256_source": "3c34f9f223824f359bb3794a5daad1e4e286d884f40852f9288a2d86523aa0c4",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/results/preservation_verification.json",
+      "bytes": 295,
+      "sha256_source": "161d8c376bb00a057d03ddc6fff9791f0771ffb0d245e8dffd455703bdaf8ca9",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/results/stage_b_category_signal.json",
+      "bytes": 482752,
+      "sha256_source": "f45f52438275151f8f0a1adb63a1dc5dedfb431c46bc307b359989cae79b94aa",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/results/stage_a_metadata_audit.json",
+      "bytes": 123196,
+      "sha256_source": "bfcb84adb105fcf8b1962551f7603d9d2580075e96cc7352d098c5e60fd6f27d",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/results/stage_c_demand_personalization.json",
+      "bytes": 352380,
+      "sha256_source": "4a94b6ec20e95143f9e2c73052a7bee3c60e02200fd494db83389e0a743a8ddc",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/test_diagnostics.py",
+      "bytes": 9531,
+      "sha256_source": "59f6a244196c30f8babff59bf50d127a0cdb6f5d96605c3156c060b49e3249a9",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/03_make_declaration.py",
+      "bytes": 6299,
+      "sha256_source": "c478e1b88a6a5d4264d5e0dacfbbfccbe8cc33f5dabb796d49ad21f920c0eb8a",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/04_stage_b_category_signal.py",
+      "bytes": 30913,
+      "sha256_source": "65e70faa0c5ce371a6520cc5c936d6e61cf68f8b55b8744a95dacdf5f93fd2b1",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/08_make_plots.py",
+      "bytes": 20604,
+      "sha256_source": "f1ada76f3bb8f9a96943685898d1176b51858645c088b0b82de607e0f4795ff6",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/00_preservation.py",
+      "bytes": 3109,
+      "sha256_source": "c19b7f917578058d19e84ee0a403fa54704a55ab31d85c58ecf606746fbfadef",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/lib.py",
+      "bytes": 10152,
+      "sha256_source": "0d8d76ec81c3e50af19433fa92491677dd789524a166f06ec63f65595192b952",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/02_build_category_partitions.py",
+      "bytes": 9756,
+      "sha256_source": "8e6612783a4e8c88cca2d02399b8e4e958b172302cc898ce581d7e44d9a61436",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/07_stage_e_temporal_demand.py",
+      "bytes": 12929,
+      "sha256_source": "a4ab3590de60f6055ea4974404e0c0f37bd5a2edc897ddeb2c15afde26b31c01",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/05_stage_c_demand_personalization.py",
+      "bytes": 13879,
+      "sha256_source": "777d42f0914909875631bf8a52ec217268ed0a7ce4c52f47951d233a643058bd",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/ranker.py",
+      "bytes": 7309,
+      "sha256_source": "1a216f643609e22dc9e74528cf286a58accacbff6b73000c0e4f496396d1d3be",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/01_stage_a_audit.py",
+      "bytes": 25443,
+      "sha256_source": "65a379718bb7b61800b3eabc579a273095b8a8b74ab438e796be5d0545a71bfa",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/scripts/06_stage_d_temporal_transitions.py",
+      "bytes": 27535,
+      "sha256_source": "78cf226544e45f1fa73de12aff49e9749b361cc6585ff8ae75df1d83390a4faf",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/plots/fig3_stage_c_and_e_item_ranking.png",
+      "bytes": 204554,
+      "sha256_source": "d5a1db0d3108d89b76eb6d7c864757259eacb734c105b3fc7d8b5582672bd3a2",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/plots/fig1_category_structure_and_profiles.png",
+      "bytes": 204171,
+      "sha256_source": "17641c30f325bd3c9e6d8bf5d994db38e476c6a65ace4094b87127bd500db952",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/plots/fig5_stage_e_demand_forecasting.png",
+      "bytes": 114196,
+      "sha256_source": "3524c202c6cb5998ccf1f0386e2f054d851bac1146e83813cd3ceaeaa286406a",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/plots/fig2_stage_b_category_prediction.png",
+      "bytes": 165031,
+      "sha256_source": "4aab64aa81ad5bd73b334b73aa8000541dc23f35a3e7a22543417dba673e95af",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_reformulation/plots/fig4_stage_d_temporal_transitions.png",
+      "bytes": 250469,
+      "sha256_source": "c0415287bc74c97f75ba96af7ec3770e631842d70f4291169dc627628385820b",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/declarations/experimental_declaration.json",
+      "bytes": 7003,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "f6673cf72ca8bd68db63e45b32c41622217adb85b9cba438a5fc90ce6bcb77c9",
+      "derivative_sha256": "a74754d093770a8e04546af436f614a0a4bda3908f66f02e30f1ba37a0d2ae37"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/results/ablation_diagnostics.json",
+      "bytes": 56428,
+      "sha256_source": "6395eca2b9f6a0b634cffe8ab7db9fb3cc342489a5fff82c42282a9e5ba9501a",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/results/selected_config.json",
+      "bytes": 314,
+      "sha256_source": "637090bc85f227c5294136ef7a930594574211664ed514e933cf538437b71e63",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/results/preservation_baseline_source_ref.json",
+      "bytes": 124340,
+      "sha256_source": "ae0175e1a6ed7c1f549a817a7768fe65541aa6e57f6ba4c43010fcb510c46852",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/results/preservation_baseline.json",
+      "bytes": 126682,
+      "sha256_source": "fc4314fa951ebb6ac6f65891543ede3b9da473db0ade53fc38b28a5778b46267",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/results/preservation_verification.json",
+      "bytes": 295,
+      "sha256_source": "c7a72cd0b7c031b2ff6063ea5cab3a22bed329e69e2f955e92648bf326acdc05",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/results/benchmark_results.json",
+      "bytes": 319300,
+      "sha256_source": "049591e314da0f27a4afc49ac54753b3f5f7ab0517a4cec62db49fa0098c1baf",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/results/historical_robustness.json",
+      "bytes": 209238,
+      "sha256_source": "4ef3ceb8a887a43e53d53489a7f8a464aed6a0dd725ace8ef15e583e4fe2e844",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/01_make_declaration.py",
+      "bytes": 8954,
+      "sha256_source": "766ec621d1e095d0d9efe04701760b75c40db035e47120b006261de642877e57",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/02_run_benchmark.py",
+      "bytes": 19362,
+      "sha256_source": "d6d589acf5649ca079f8c2b158098a1e2d296c3662df9684b377726fcc743270",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/00_preservation.py",
+      "bytes": 3314,
+      "sha256_source": "fcdef59f4f6974e2c798f258e5e32c362949938af0c37d8c854d8d4098426f84",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/test_ranker.py",
+      "bytes": 14516,
+      "sha256_source": "dc6bcdf79e519a8affd8da74b581ceaf4d40a7e595f007b32eea7b36149bc392",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/lib.py",
+      "bytes": 11726,
+      "sha256_source": "fbb60f345d6058b027a9a5ecb5365f0ad70b8932693485c9280adc1f3d0427f6",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/05_make_plots.py",
+      "bytes": 9305,
+      "sha256_source": "e2b5adf3a81c39677c13f499f90c5902e6d838b96dfdbd45e1d33b04c0b1086b",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/04_historical_robustness.py",
+      "bytes": 14169,
+      "sha256_source": "5b673551456abd4aa7c32b1424a69477c519ec20ba3baac8be08bdb2ff8e84de",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/ranker.py",
+      "bytes": 10826,
+      "sha256_source": "afab3f8d6aac58f29bb1fe1713e3db58f9feeaf7e670a541a92e1e639e990901",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/03_ablation_diagnostics.py",
+      "bytes": 23324,
+      "sha256_source": "44317a94c6fdce85f2ac4d48254343ccf0af79b0a640ccee579bb938839596f4",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/data_ops.py",
+      "bytes": 5972,
+      "sha256_source": "5e0e5666b4fa8638a46806c53b20f2bc663db831ac26a23d00889175f8e60990",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/plots/fig3_overlap_and_hits.png",
+      "bytes": 50261,
+      "sha256_source": "c8326ba77b4c7fe29f256c54b1ec07191962c58bf10a331639240dbcc41681b4",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/plots/fig4_activity_and_tiers.png",
+      "bytes": 48910,
+      "sha256_source": "07325ee07f92137205a25721e90e74d01883cd146b02607540e180bc06cf51a9",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/plots/fig1_ranking_comparison.png",
+      "bytes": 52622,
+      "sha256_source": "320c95d7649ebae4e6a220a90793cc9cecb7d92cc0a6dbf8c01d4eaec6de9c26",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/plots/fig2_affinity_distributions.png",
+      "bytes": 56436,
+      "sha256_source": "37200e1e0037405b66f749adf0d8eb5f813035660e9165919f87b46d44e3b736",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_demand_aware_personalization/plots/fig5_historical_robustness.png",
+      "bytes": 33136,
+      "sha256_source": "7ca161ca2c1711c7c491537c0d360de99ef3c01725d6dc3882b795aa576c12c4",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/declarations/diagnostic_declaration.json",
+      "bytes": 4667,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "027b3f125dca1211b74273d6707d57a9837e21e682471dc3ae66260e0c508113",
+      "derivative_sha256": "4e6baf68cbf3cbc82e360a0299514ab29130a381b3810a2ad27850fff9239ee0"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/results/preservation_baseline.json",
+      "bytes": 129143,
+      "sha256_source": "54af168cdd813eeaffbbe779ecfb1bf91a01a4f47f35e4bf71f825c7817110b5",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/results/preservation_verification.json",
+      "bytes": 295,
+      "sha256_source": "d7061dd01f19c6b673ce8c9d1c404f00cb17e9b7186703e92482a716b03a41d8",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/results/headroom_results.json",
+      "bytes": 116185,
+      "sha256_source": "69588e7b6ad86c118e8ec57abd19155ca7c2c36b3e25bebdad2f3c0ca65cdd3d",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/01_make_declaration.py",
+      "bytes": 5756,
+      "sha256_source": "200a4ca2cb2f07257d1e1f382c4a03ad415235a78db2c365b45d848abdbb69e5",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/oracles.py",
+      "bytes": 12235,
+      "sha256_source": "b4cc9fbddb2d4fba23dec516f701fa7433e4948b6980ee1f2df312a6bc63d3bd",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/00_preservation.py",
+      "bytes": 3536,
+      "sha256_source": "a9fe9acae7c0dd546fd0f0cbd821cac5652064ab96dd2a23ce86436ab5b45932",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/lib.py",
+      "bytes": 7376,
+      "sha256_source": "4a8c12dbf3e4b01ec6ed818e80796bb178f7474bad398a24e49d6cf1645a3527",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/test_allocation.py",
+      "bytes": 4461,
+      "sha256_source": "bdb6dfbaf6da4082d1c49dbd84151648e8da7d392ee463176c32efe2fe7ce40c",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/stage_c.py",
+      "bytes": 7256,
+      "sha256_source": "17c60aaaee93aa00d5d7ee93c0da1b19063e5a712c5fb94d31113c8347cdc5b5",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/03_make_plots.py",
+      "bytes": 6462,
+      "sha256_source": "eb2f70fd83bca23d6a043f598eedb3bf5c4ce1a6c5f643fd77226ec1234c4df0",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/allocation.py",
+      "bytes": 4964,
+      "sha256_source": "b115cfca1e97aceaf62c9961c01039ebed7e46781e3b963e09a049ac39c4c5fd",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/02_run_diagnostics.py",
+      "bytes": 20556,
+      "sha256_source": "08a2c47e888c47a4586d465782578cbea82f0e88bcb1e35894c1e1178a6131fd",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/ranks.py",
+      "bytes": 12725,
+      "sha256_source": "6293ceac2931d0a0c9f0f0f2fdc76b363fa4ca91463a68e1809d307ca4558dce",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/plots/fig1_rank_distributions.png",
+      "bytes": 65983,
+      "sha256_source": "731795032633970b82470c5f20140afa107080dd50f519a69550adc041b02e62",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/plots/fig3_recall_curves_and_ceiling.png",
+      "bytes": 90277,
+      "sha256_source": "9795423681b28b838735de52bbb361b985fe91d1b50d2d3e6533509b42eee16e",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/plots/fig4_bottlenecks_by_category_size.png",
+      "bytes": 37855,
+      "sha256_source": "6d24d78d1a3a57bfb71f849c98726008b76a0ae6f850543f953dffe780091bfe",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_category_to_item_headroom/plots/fig2_feasibility_decomposition.png",
+      "bytes": 51961,
+      "sha256_source": "71ea9cf41ff47ed640014b7ebfea7207fed0bbbae2561cea66d553d10da36f1c",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/declarations/contextual_task_declaration.json",
+      "bytes": 11425,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "91dda510ceaba289ad5916d6995d48d5360f4ae74def20159cc31ff9b1289642",
+      "derivative_sha256": "53298a6cc1dfdfce6dbf05b943ccf600042e3585fd5d9d7b9a5098770d398010"
+    },
+    {
+      "path": "electronics_contextual_feasibility/results/stage_bcd_results.json",
+      "bytes": 29981,
+      "sha256_source": "047b6014cb43c40ff51837da2f91db089ba278b19b87cdc79240fbf157cb8551",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/results/preservation_baseline.json",
+      "bytes": 130551,
+      "sha256_source": "1933b6f0a9e1bcb9118847b6b051f3242b88fea73c4ebc56c990d6147219566e",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/results/stage_e_controls.json",
+      "bytes": 1081,
+      "sha256_source": "1f53582818efa3107635c0ba5d5cbefdff86de83f1dc0a73259fc702bbd7b3f5",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/results/preservation_verification.json",
+      "bytes": 295,
+      "sha256_source": "8d137ca696c8422f640dea849f22ed5ff6dfef5e6ca64edb0a097ce61ea58f89",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/results/stage_a_horizon_cohort.json",
+      "bytes": 16835,
+      "sha256_source": "3b7f81aa2f1b0b82bc510f9af716288e84ff80dc6838097312b5204b3effd20b",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/01_make_declaration.py",
+      "bytes": 14646,
+      "sha256_source": "a7e66a59af676bb2dd7a0a77881bf53c8d0d0f683293694bab0c713b53f59b58",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/00_preservation.py",
+      "bytes": 3741,
+      "sha256_source": "cb3cc16010aaf1ad4a61a6afdc4b1ce1355bfe180ce82a3d3b5f1f9f6154cda7",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/context_ops.py",
+      "bytes": 17203,
+      "sha256_source": "7b82f37ef68ab0b5cd6d7b4106d801309acb9c84546a12d92694f21af1d688a4",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/lib.py",
+      "bytes": 12152,
+      "sha256_source": "2b5816915700c9eb6bceefa120892e67d94ffe67e5d9d7ada8c906e63ae386a8",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/03_stage_bcd_signals.py",
+      "bytes": 29545,
+      "sha256_source": "ddae9c968e2eb22ac41a6d94ae082a1889cc23bd3b32b1a937d1d37da4333c3a",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/test_integrity.py",
+      "bytes": 5567,
+      "sha256_source": "af8c2e8fbc37cde37fc978003a7664d04d9d57b8cb7f034a5720c66c97d361a0",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/associations.py",
+      "bytes": 12395,
+      "sha256_source": "9120138297683f2942dfe28489154d86bf6477aadfa48d9e15102fc4e5100c00",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/05_make_plots.py",
+      "bytes": 7388,
+      "sha256_source": "5e9b062fa84a8aa1ef5c74ae4b573270d5b5f6df8ad8db11cd1d55a8952426b2",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/04_stage_e_controls.py",
+      "bytes": 2315,
+      "sha256_source": "f8ed3fbec481d46f4f8bae7c177eb0068b6fba0f32658815091f059082b0b192",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/02_stage_a_cohort.py",
+      "bytes": 22748,
+      "sha256_source": "07635bad8ee923d27a32f810e505e48f5f3f15d6fd112d47a4b8c1958d8ce622",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/plots/fig3_contextual_category_prediction.png",
+      "bytes": 45365,
+      "sha256_source": "293b7a5fb80858705c3a1aaa6aed1243d3dd4462fc2f97d8f3de4e91566df52a",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/plots/fig1_horizon_and_cohort.png",
+      "bytes": 59762,
+      "sha256_source": "7d4be39ba896ffba27b554c68533f34743b1120139678a71b1f480926efd1895",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/plots/fig4_fixed_budget_recall.png",
+      "bytes": 32281,
+      "sha256_source": "fcb8dd883ae5d156c99a7e450492309358957b8ef1b635eca060ba082737446e",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/plots/fig5_gained_lost_and_incremental.png",
+      "bytes": 62303,
+      "sha256_source": "7cdd9e7b580a890f2e483db39633f768e042e72f2ae9b3cf7cbefdb4de445b37",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_contextual_feasibility/plots/fig2_association_support_coverage.png",
+      "bytes": 45691,
+      "sha256_source": "8590860d93b0d2ec5f92e36cde18c63ff705876ac617f6c8cec838951b0586f0",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_final_experimental_closure/declarations/subsequent_round_evaluation_declaration.json",
+      "bytes": 5840,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "c3749f217efb4b5ed0925641d04b425d089af913922b150dbde286964a3e62ef",
+      "derivative_sha256": "7b0a38946a2e51562780c86fb5972bb049915118bd9f343832a446b7ce87e626"
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/methodological_verification.json",
+      "bytes": 4868,
+      "sha256_source": "4ede09b82cab155e56a1213173a427003578f31741f5ba03b5eb639e4e5af219",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/electronics_model_selection_manifest.json",
+      "bytes": 5333,
+      "sha256_source": "fb42f130360449cb26a9ed0ba1ae5d10f16087273e3148d3240438235aead62e",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/preservation_baseline.json",
+      "bytes": 134108,
+      "sha256_source": "7a1b66d6288855aacfc22b489fd0b313057ddf7b4c03e1219785bc946f1a7727",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/subsequent_round_test_summary.json",
+      "bytes": 1539,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "7c299d808ebfa76abbfd42e83dc51cd7424fcb52d5c7c9b238f767e88f310495",
+      "derivative_sha256": "e9ac3bddf6d734f8f8d5c23781119a927a0a173bdfd0b146ca0e762f2e99425e"
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/preservation_verification.json",
+      "bytes": 295,
+      "sha256_source": "95c457ec47d55e30d83b3735f8c4529ab4b4b7c39053b118d7718f2658e8d811",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/subsequent_round_test_results.json",
+      "bytes": 44059,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "e440e3cc2ebf148e2caa5c64ace1bcb947b036549af01f1b9683e6b8f59697e0",
+      "derivative_sha256": "2cdd256777f9a82bf55a35a59f338809c7a5fc61cf53e752ed2ddbec2236ddb7"
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/preservation_inventory.md",
+      "bytes": 1939,
+      "sha256_source": "4d2f1849564d4ccba1ad59a69120c1a7e2da25e45648ee5d78f188e4d010fe20",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_final_experimental_closure/scripts/01_make_declaration.py",
+      "bytes": 8423,
+      "sha256_source": "80ec497a105d38fa72358aeea5154a1e48f242172eded136853d23bd24e7c28e",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_final_experimental_closure/scripts/00_preservation.py",
+      "bytes": 5034,
+      "sha256_source": "43da903cd6ace904780f67c4d4f18346b08fc37e0e5e92799e79419b2696c8aa",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_final_experimental_closure/scripts/lib.py",
+      "bytes": 11370,
+      "sha256_source": "f92ca5596caf57011874b726cacddeccaadec7e10537be45e5052279e20de2a7",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_final_experimental_closure/scripts/02_methodological_verification.py",
+      "bytes": 8167,
+      "sha256_source": "69f354442f49273eba4eb3194a17e0689108233c8102ff31a50fd5b5b6a06daf",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "electronics_final_experimental_closure/scripts/03_run_final_evaluation.py",
+      "bytes": 16759,
+      "sha256_source": "eec88b40e2efb63370298916906378ad5ac11f932f492de1347e95938b35ba31",
+      "publication_status": "byte_identical_copy"
+    }
+  ],
+  "skipped": [
+    {
+      "path": "electronics_reformulation/.DS_Store",
+      "reason": "excluded_name:.DS_Store",
+      "bytes": 6148
+    },
+    {
+      "path": "electronics_reformulation/results/item_categories_dev.parquet",
+      "reason": "excluded_suffix:.parquet",
+      "bytes": 1096994
+    },
+    {
+      "path": "electronics_reformulation/scripts/__pycache__/ranker.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 9799
+    },
+    {
+      "path": "electronics_reformulation/scripts/__pycache__/test_diagnostics.cpython-311-pytest-8.4.2.pyc",
+      "reason": "excluded_dir",
+      "bytes": 27364
+    },
+    {
+      "path": "electronics_reformulation/scripts/__pycache__/lib.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 18652
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/snapshot_manifest.json",
+      "reason": "excluded_dir",
+      "bytes": 1346
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/history/user_history_stats.parquet",
+      "reason": "excluded_dir",
+      "bytes": 3920985
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/history/user_map.parquet",
+      "reason": "excluded_dir",
+      "bytes": 3531702
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/history/history_manifest.json",
+      "reason": "excluded_dir",
+      "bytes": 1466
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/history/item_map.parquet",
+      "reason": "excluded_dir",
+      "bytes": 897646
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/history/seen_items_csr.npz",
+      "reason": "excluded_dir",
+      "bytes": 6169752
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/history/history_interactions.parquet",
+      "reason": "excluded_dir",
+      "bytes": 7692342
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/history/history_positives.parquet",
+      "reason": "excluded_dir",
+      "bytes": 5998133
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/history/item_popularity.parquet",
+      "reason": "excluded_dir",
+      "bytes": 1791818
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/evaluation/eligibility_diagnostics.json",
+      "reason": "excluded_dir",
+      "bytes": 5477
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/evaluation/warm_rating_pairs.parquet",
+      "reason": "excluded_dir",
+      "bytes": 736725
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/evaluation/targets_rule_b_csr.npz",
+      "reason": "excluded_dir",
+      "bytes": 5648334
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/evaluation/cohorts.parquet",
+      "reason": "excluded_dir",
+      "bytes": 1630453
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/evaluation/targets_cold_users_csr.npz",
+      "reason": "excluded_dir",
+      "bytes": 793362
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_10_01/evaluation/targets_rule_a_csr.npz",
+      "reason": "excluded_dir",
+      "bytes": 5875082
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/snapshot_manifest.json",
+      "reason": "excluded_dir",
+      "bytes": 1345
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/history/user_history_stats.parquet",
+      "reason": "excluded_dir",
+      "bytes": 3755230
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/history/user_map.parquet",
+      "reason": "excluded_dir",
+      "bytes": 3391432
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/history/history_manifest.json",
+      "reason": "excluded_dir",
+      "bytes": 1465
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/history/item_map.parquet",
+      "reason": "excluded_dir",
+      "bytes": 863581
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/history/seen_items_csr.npz",
+      "reason": "excluded_dir",
+      "bytes": 5586560
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/history/history_interactions.parquet",
+      "reason": "excluded_dir",
+      "bytes": 6865575
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/history/history_positives.parquet",
+      "reason": "excluded_dir",
+      "bytes": 5407311
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/history/item_popularity.parquet",
+      "reason": "excluded_dir",
+      "bytes": 1726692
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/evaluation/eligibility_diagnostics.json",
+      "reason": "excluded_dir",
+      "bytes": 5474
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/evaluation/warm_rating_pairs.parquet",
+      "reason": "excluded_dir",
+      "bytes": 636760
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/evaluation/targets_rule_b_csr.npz",
+      "reason": "excluded_dir",
+      "bytes": 4933498
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/evaluation/cohorts.parquet",
+      "reason": "excluded_dir",
+      "bytes": 1460679
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/evaluation/targets_cold_users_csr.npz",
+      "reason": "excluded_dir",
+      "bytes": 870082
+    },
+    {
+      "path": "electronics_demand_aware_personalization/snapshots/h_2013_07_01/evaluation/targets_rule_a_csr.npz",
+      "reason": "excluded_dir",
+      "bytes": 5148422
+    },
+    {
+      "path": "electronics_demand_aware_personalization/results/selected_recs.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 1859438
+    },
+    {
+      "path": "electronics_demand_aware_personalization/results/control_recs_recent30.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 50697
+    },
+    {
+      "path": "electronics_demand_aware_personalization/results/control_recs_matched.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 102621
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/__pycache__/data_ops.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 10882
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/__pycache__/ranker.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 16330
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/__pycache__/test_ranker.cpython-311-pytest-8.4.2.pyc",
+      "reason": "excluded_dir",
+      "bytes": 44740
+    },
+    {
+      "path": "electronics_demand_aware_personalization/scripts/__pycache__/lib.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 21008
+    },
+    {
+      "path": "electronics_category_to_item_headroom/results/target_ranks_recent30.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 1103271
+    },
+    {
+      "path": "electronics_category_to_item_headroom/results/oracle_recs_recent30.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 1059710
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/__pycache__/ranks.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 20623
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/__pycache__/allocation.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 8198
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/__pycache__/oracles.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 17794
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/__pycache__/lib.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 14375
+    },
+    {
+      "path": "electronics_category_to_item_headroom/scripts/__pycache__/stage_c.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 12659
+    },
+    {
+      "path": "electronics_contextual_feasibility/results/validation_ranking_cohort_arrays.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 697391
+    },
+    {
+      "path": "electronics_contextual_feasibility/results/category_assoc.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 59924
+    },
+    {
+      "path": "electronics_contextual_feasibility/results/item_assoc_norm_user.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 1533404
+    },
+    {
+      "path": "electronics_contextual_feasibility/results/validation_ranking_cohort.parquet",
+      "reason": "excluded_suffix:.parquet",
+      "bytes": 1124799
+    },
+    {
+      "path": "electronics_contextual_feasibility/results/item_assoc_user_support.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 1406203
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/__pycache__/context_ops.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 26538
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/__pycache__/test_integrity.cpython-311-pytest-8.4.2.pyc",
+      "reason": "excluded_dir",
+      "bytes": 29036
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/__pycache__/associations.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 18184
+    },
+    {
+      "path": "electronics_contextual_feasibility/scripts/__pycache__/lib.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 21942
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/demand_scores_final.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 1012466
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/top20_recent_30d_pos.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 720610
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/top20_exp_decay_hl30d_pos.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 722495
+    },
+    {
+      "path": "electronics_final_experimental_closure/results/per_user_ndcg10.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 1478886
+    },
+    {
+      "path": "electronics_final_experimental_closure/scripts/__pycache__/lib.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 20731
+    }
+  ],
+  "publication_sanitization": {
+    "policy": "Personal absolute paths must not be published; originals retained under docs/local/.",
+    "derivatives": [
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/electronics/electronics_reformulation/results/category_partitions_summary.json",
+        "private_original_path": "docs/local/electronics_reformulation/results/category_partitions_summary.json",
+        "original_sha256": "cb664566d9181258a903fd18a7277311ef32cef6a36c32aacf30755999b41876",
+        "derivative_sha256": "4aa0637088f21ebd2eb4bfff544ea9f03ba867b12fbcbdbf3f3f408ad15efc97",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 1,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/electronics/electronics_demand_aware_personalization/declarations/experimental_declaration.json",
+        "private_original_path": "docs/local/electronics_demand_aware_personalization/declarations/experimental_declaration.json",
+        "original_sha256": "f6673cf72ca8bd68db63e45b32c41622217adb85b9cba438a5fc90ce6bcb77c9",
+        "derivative_sha256": "a74754d093770a8e04546af436f614a0a4bda3908f66f02e30f1ba37a0d2ae37",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 2,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/electronics/electronics_category_to_item_headroom/declarations/diagnostic_declaration.json",
+        "private_original_path": "docs/local/electronics_category_to_item_headroom/declarations/diagnostic_declaration.json",
+        "original_sha256": "027b3f125dca1211b74273d6707d57a9837e21e682471dc3ae66260e0c508113",
+        "derivative_sha256": "4e6baf68cbf3cbc82e360a0299514ab29130a381b3810a2ad27850fff9239ee0",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 6,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/electronics/electronics_contextual_feasibility/declarations/contextual_task_declaration.json",
+        "private_original_path": "docs/local/electronics_contextual_feasibility/declarations/contextual_task_declaration.json",
+        "original_sha256": "91dda510ceaba289ad5916d6995d48d5360f4ae74def20159cc31ff9b1289642",
+        "derivative_sha256": "53298a6cc1dfdfce6dbf05b943ccf600042e3585fd5d9d7b9a5098770d398010",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 6,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/electronics/electronics_final_experimental_closure/declarations/subsequent_round_evaluation_declaration.json",
+        "private_original_path": "docs/local/electronics_final_experimental_closure/declarations/subsequent_round_evaluation_declaration.json",
+        "original_sha256": "c3749f217efb4b5ed0925641d04b425d089af913922b150dbde286964a3e62ef",
+        "derivative_sha256": "7b0a38946a2e51562780c86fb5972bb049915118bd9f343832a446b7ce87e626",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 2,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/electronics/electronics_final_experimental_closure/results/subsequent_round_test_summary.json",
+        "private_original_path": "docs/local/electronics_final_experimental_closure/results/subsequent_round_test_summary.json",
+        "original_sha256": "7c299d808ebfa76abbfd42e83dc51cd7424fcb52d5c7c9b238f767e88f310495",
+        "derivative_sha256": "e9ac3bddf6d734f8f8d5c23781119a927a0a173bdfd0b146ca0e762f2e99425e",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 1,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/electronics/electronics_final_experimental_closure/results/subsequent_round_test_results.json",
+        "private_original_path": "docs/local/electronics_final_experimental_closure/results/subsequent_round_test_results.json",
+        "original_sha256": "e440e3cc2ebf148e2caa5c64ace1bcb947b036549af01f1b9683e6b8f59697e0",
+        "derivative_sha256": "2cdd256777f9a82bf55a35a59f338809c7a5fc61cf53e752ed2ddbec2236ddb7",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 30,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      }
+    ]
+  }
+}

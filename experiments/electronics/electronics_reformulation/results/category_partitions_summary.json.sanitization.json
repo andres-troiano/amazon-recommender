@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/electronics/electronics_reformulation/results/category_partitions_summary.json",
+  "private_original_path": "docs/local/electronics_reformulation/results/category_partitions_summary.json",
+  "original_sha256": "cb664566d9181258a903fd18a7277311ef32cef6a36c32aacf30755999b41876",
+  "derivative_sha256": "4aa0637088f21ebd2eb4bfff544ea9f03ba867b12fbcbdbf3f3f408ad15efc97",
+  "byte_identical_to_original": false,
+  "absolute_path_replacements": 1,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+  "note": "Private original under docs/local/ remains the byte-identical historical record."
+}

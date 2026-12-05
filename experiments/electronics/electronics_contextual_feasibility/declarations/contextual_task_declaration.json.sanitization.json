@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/electronics/electronics_contextual_feasibility/declarations/contextual_task_declaration.json",
+  "private_original_path": "docs/local/electronics_contextual_feasibility/declarations/contextual_task_declaration.json",
+  "original_sha256": "91dda510ceaba289ad5916d6995d48d5360f4ae74def20159cc31ff9b1289642",
+  "derivative_sha256": "53298a6cc1dfdfce6dbf05b943ccf600042e3585fd5d9d7b9a5098770d398010",
+  "byte_identical_to_original": false,
+  "absolute_path_replacements": 6,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+  "note": "Private original under docs/local/ remains the byte-identical historical record."
+}

@@ -1,0 +1,591 @@
+{
+  "stage": "A",
+  "runtime_sec": 28.548094987869263,
+  "peak_rss_bytes": 1221001216,
+  "guard_blocked_count": 0,
+  "train_internal_horizon_common_anchor_90d_complete": {
+    "7": {
+      "horizon_days": 7,
+      "n_contexts": 839622,
+      "n_distinct_users": 177127,
+      "frac_followed_by_any_review": 0.08983328211981106,
+      "frac_followed_by_positive_review": 0.07615093458723092,
+      "frac_followed_by_eligible_positive_target": 0.07615093458723092,
+      "n_contexts_with_eligible_targets": 63938,
+      "n_eligible_targets": 105230,
+      "targets_per_context_mean": 0.12533020811746237,
+      "targets_per_context_among_positive_mean": 1.6458131314711126,
+      "time_to_first_subsequent_positive_days": {
+        "name": "delay",
+        "q25": 1.0,
+        "q50": 3.0,
+        "q75": 5.0,
+        "q90": 7.0,
+        "q95": 7.0,
+        "q99": 7.0,
+        "max": 7.0,
+        "mean": 3.4712064812787387,
+        "n": 63938
+      },
+      "context_bag_size": {
+        "name": "bag_size",
+        "q25": 1.0,
+        "q50": 1.0,
+        "q75": 1.0,
+        "q90": 2.0,
+        "q95": 3.0,
+        "q99": 6.0,
+        "max": 79.0,
+        "mean": 1.4219494010399918,
+        "n": 839622
+      },
+      "historical_activity_before_anchor": {
+        "name": "hist",
+        "q25": 1.0,
+        "q50": 3.0,
+        "q75": 6.0,
+        "q90": 13.0,
+        "q95": 24.0,
+        "q99": 71.0,
+        "max": 368.0,
+        "mean": 6.421212164521654,
+        "n": 839622
+      },
+      "historical_gap_days_preceding_anchor": {
+        "name": "gap",
+        "q25": 26.0,
+        "q50": 93.0,
+        "q75": 280.0,
+        "q90": 626.0,
+        "q95": 942.0,
+        "q99": 1754.0,
+        "max": 4900.0,
+        "mean": 231.49790262568018,
+        "n": 662495
+      },
+      "category_recurrence": {
+        "eligible_targets_in_context_categories": 25855,
+        "share_of_eligible_targets": 0.24569989546707213
+      },
+      "cross_category_novelty": {
+        "eligible_targets_novel_vs_context_categories": 79375,
+        "eligible_targets_familiar_vs_context_categories": 25855,
+        "novel_share": 0.7543001045329278
+      },
+      "multi_item_context_share": 0.22007165129069986
+    },
+    "30": {
+      "horizon_days": 30,
+      "n_contexts": 839622,
+      "n_distinct_users": 177127,
+      "frac_followed_by_any_review": 0.22254300149352924,
+      "frac_followed_by_positive_review": 0.1916231351727325,
+      "frac_followed_by_eligible_positive_target": 0.1916231351727325,
+      "n_contexts_with_eligible_targets": 160891,
+      "n_eligible_targets": 320065,
+      "targets_per_context_mean": 0.3812013024908828,
+      "targets_per_context_among_positive_mean": 1.9893281787048374,
+      "time_to_first_subsequent_positive_days": {
+        "name": "delay",
+        "q25": 4.0,
+        "q50": 10.0,
+        "q75": 20.0,
+        "q90": 26.0,
+        "q95": 28.0,
+        "q99": 30.0,
+        "max": 30.0,
+        "mean": 12.194087922879465,
+        "n": 160891
+      },
+      "context_bag_size": {
+        "name": "bag_size",
+        "q25": 1.0,
+        "q50": 1.0,
+        "q75": 1.0,
+        "q90": 2.0,
+        "q95": 3.0,
+        "q99": 6.0,
+        "max": 79.0,
+        "mean": 1.4219494010399918,
+        "n": 839622
+      },
+      "historical_activity_before_anchor": {
+        "name": "hist",
+        "q25": 1.0,
+        "q50": 3.0,
+        "q75": 6.0,
+        "q90": 13.0,
+        "q95": 24.0,
+        "q99": 71.0,
+        "max": 368.0,
+        "mean": 6.421212164521654,
+        "n": 839622
+      },
+      "historical_gap_days_preceding_anchor": {
+        "name": "gap",
+        "q25": 26.0,
+        "q50": 93.0,
+        "q75": 280.0,
+        "q90": 626.0,
+        "q95": 942.0,
+        "q99": 1754.0,
+        "max": 4900.0,
+        "mean": 231.49790262568018,
+        "n": 662495
+      },
+      "category_recurrence": {
+        "eligible_targets_in_context_categories": 70796,
+        "share_of_eligible_targets": 0.2211925702591661
+      },
+      "cross_category_novelty": {
+        "eligible_targets_novel_vs_context_categories": 249269,
+        "eligible_targets_familiar_vs_context_categories": 70796,
+        "novel_share": 0.778807429740834
+      },
+      "multi_item_context_share": 0.22007165129069986
+    },
+    "90": {
+      "horizon_days": 90,
+      "n_contexts": 839622,
+      "n_distinct_users": 177127,
+      "frac_followed_by_any_review": 0.4043212302679063,
+      "frac_followed_by_positive_review": 0.35577438418716995,
+      "frac_followed_by_eligible_positive_target": 0.35577438418716995,
+      "n_contexts_with_eligible_targets": 298716,
+      "n_eligible_targets": 771947,
+      "targets_per_context_mean": 0.9193982530233843,
+      "targets_per_context_among_positive_mean": 2.5842171159228164,
+      "time_to_first_subsequent_positive_days": {
+        "name": "delay",
+        "q25": 9.0,
+        "q50": 27.0,
+        "q75": 53.0,
+        "q90": 74.0,
+        "q95": 82.0,
+        "q99": 89.0,
+        "max": 90.0,
+        "mean": 32.69713038471324,
+        "n": 298716
+      },
+      "context_bag_size": {
+        "name": "bag_size",
+        "q25": 1.0,
+        "q50": 1.0,
+        "q75": 1.0,
+        "q90": 2.0,
+        "q95": 3.0,
+        "q99": 6.0,
+        "max": 79.0,
+        "mean": 1.4219494010399918,
+        "n": 839622
+      },
+      "historical_activity_before_anchor": {
+        "name": "hist",
+        "q25": 1.0,
+        "q50": 3.0,
+        "q75": 6.0,
+        "q90": 13.0,
+        "q95": 24.0,
+        "q99": 71.0,
+        "max": 368.0,
+        "mean": 6.421212164521654,
+        "n": 839622
+      },
+      "historical_gap_days_preceding_anchor": {
+        "name": "gap",
+        "q25": 26.0,
+        "q50": 93.0,
+        "q75": 280.0,
+        "q90": 626.0,
+        "q95": 942.0,
+        "q99": 1754.0,
+        "max": 4900.0,
+        "mean": 231.49790262568018,
+        "n": 662495
+      },
+      "category_recurrence": {
+        "eligible_targets_in_context_categories": 147839,
+        "share_of_eligible_targets": 0.19151444334909004
+      },
+      "cross_category_novelty": {
+        "eligible_targets_novel_vs_context_categories": 624108,
+        "eligible_targets_familiar_vs_context_categories": 147839,
+        "novel_share": 0.8084855566509099
+      },
+      "multi_item_context_share": 0.22007165129069986
+    }
+  },
+  "train_internal_horizon_specific_populations": {
+    "7": {
+      "horizon_days": 7,
+      "n_contexts": 919535,
+      "n_distinct_users": 182859,
+      "frac_followed_by_any_review": 0.09132768192619095,
+      "frac_followed_by_positive_review": 0.07757616621444534,
+      "frac_followed_by_eligible_positive_target": 0.07757616621444534,
+      "n_contexts_with_eligible_targets": 71334,
+      "n_eligible_targets": 119087,
+      "targets_per_context_mean": 0.1295078490758916,
+      "targets_per_context_among_positive_mean": 1.6694283230997842,
+      "time_to_first_subsequent_positive_days": {
+        "name": "delay",
+        "q25": 1.0,
+        "q50": 3.0,
+        "q75": 5.0,
+        "q90": 7.0,
+        "q95": 7.0,
+        "q99": 7.0,
+        "max": 7.0,
+        "mean": 3.4777665629293186,
+        "n": 71334
+      },
+      "context_bag_size": {
+        "name": "bag_size",
+        "q25": 1.0,
+        "q50": 1.0,
+        "q75": 1.0,
+        "q90": 2.0,
+        "q95": 4.0,
+        "q99": 6.0,
+        "max": 79.0,
+        "mean": 1.4491541920644673,
+        "n": 919535
+      },
+      "historical_activity_before_anchor": {
+        "name": "hist",
+        "q25": 1.0,
+        "q50": 3.0,
+        "q75": 6.0,
+        "q90": 14.0,
+        "q95": 25.0,
+        "q99": 74.0,
+        "max": 397.0,
+        "mean": 6.747399500834661,
+        "n": 919535
+      },
+      "historical_gap_days_preceding_anchor": {
+        "name": "gap",
+        "q25": 26.0,
+        "q50": 93.0,
+        "q75": 274.0,
+        "q90": 614.0,
+        "q95": 924.0,
+        "q99": 1738.0,
+        "max": 5087.0,
+        "mean": 227.87312061204653,
+        "n": 736676
+      },
+      "category_recurrence": {
+        "eligible_targets_in_context_categories": 29328,
+        "share_of_eligible_targets": 0.24627373264923963
+      },
+      "cross_category_novelty": {
+        "eligible_targets_novel_vs_context_categories": 89759,
+        "eligible_targets_familiar_vs_context_categories": 29328,
+        "novel_share": 0.7537262673507603
+      },
+      "multi_item_context_share": 0.23045669822247114
+    },
+    "30": {
+      "horizon_days": 30,
+      "n_contexts": 893908,
+      "n_distinct_users": 181067,
+      "frac_followed_by_any_review": 0.2259292902625326,
+      "frac_followed_by_positive_review": 0.19481982485893404,
+      "frac_followed_by_eligible_positive_target": 0.19481982485893404,
+      "n_contexts_with_eligible_targets": 174151,
+      "n_eligible_targets": 351501,
+      "targets_per_context_mean": 0.3932183177687189,
+      "targets_per_context_among_positive_mean": 2.0183691164564084,
+      "time_to_first_subsequent_positive_days": {
+        "name": "delay",
+        "q25": 4.0,
+        "q50": 10.0,
+        "q75": 20.0,
+        "q90": 26.0,
+        "q95": 28.0,
+        "q99": 30.0,
+        "max": 30.0,
+        "mean": 12.224535029945278,
+        "n": 174151
+      },
+      "context_bag_size": {
+        "name": "bag_size",
+        "q25": 1.0,
+        "q50": 1.0,
+        "q75": 1.0,
+        "q90": 2.0,
+        "q95": 3.0,
+        "q99": 6.0,
+        "max": 79.0,
+        "mean": 1.4393002411881313,
+        "n": 893908
+      },
+      "historical_activity_before_anchor": {
+        "name": "hist",
+        "q25": 1.0,
+        "q50": 3.0,
+        "q75": 6.0,
+        "q90": 14.0,
+        "q95": 25.0,
+        "q99": 73.0,
+        "max": 389.0,
+        "mean": 6.657522921821933,
+        "n": 893908
+      },
+      "historical_gap_days_preceding_anchor": {
+        "name": "gap",
+        "q25": 26.0,
+        "q50": 93.0,
+        "q75": 275.0,
+        "q90": 618.0,
+        "q95": 930.0,
+        "q99": 1742.0,
+        "max": 5087.0,
+        "mean": 228.93619755317104,
+        "n": 712841
+      },
+      "category_recurrence": {
+        "eligible_targets_in_context_categories": 77750,
+        "share_of_eligible_targets": 0.22119424980298777
+      },
+      "cross_category_novelty": {
+        "eligible_targets_novel_vs_context_categories": 273751,
+        "eligible_targets_familiar_vs_context_categories": 77750,
+        "novel_share": 0.7788057501970123
+      },
+      "multi_item_context_share": 0.22668104547671572
+    },
+    "90": {
+      "horizon_days": 90,
+      "n_contexts": 839622,
+      "n_distinct_users": 177127,
+      "frac_followed_by_any_review": 0.4043212302679063,
+      "frac_followed_by_positive_review": 0.35577438418716995,
+      "frac_followed_by_eligible_positive_target": 0.35577438418716995,
+      "n_contexts_with_eligible_targets": 298716,
+      "n_eligible_targets": 771947,
+      "targets_per_context_mean": 0.9193982530233843,
+      "targets_per_context_among_positive_mean": 2.5842171159228164,
+      "time_to_first_subsequent_positive_days": {
+        "name": "delay",
+        "q25": 9.0,
+        "q50": 27.0,
+        "q75": 53.0,
+        "q90": 74.0,
+        "q95": 82.0,
+        "q99": 89.0,
+        "max": 90.0,
+        "mean": 32.69713038471324,
+        "n": 298716
+      },
+      "context_bag_size": {
+        "name": "bag_size",
+        "q25": 1.0,
+        "q50": 1.0,
+        "q75": 1.0,
+        "q90": 2.0,
+        "q95": 3.0,
+        "q99": 6.0,
+        "max": 79.0,
+        "mean": 1.4219494010399918,
+        "n": 839622
+      },
+      "historical_activity_before_anchor": {
+        "name": "hist",
+        "q25": 1.0,
+        "q50": 3.0,
+        "q75": 6.0,
+        "q90": 13.0,
+        "q95": 24.0,
+        "q99": 71.0,
+        "max": 368.0,
+        "mean": 6.421212164521654,
+        "n": 839622
+      },
+      "historical_gap_days_preceding_anchor": {
+        "name": "gap",
+        "q25": 26.0,
+        "q50": 93.0,
+        "q75": 280.0,
+        "q90": 626.0,
+        "q95": 942.0,
+        "q99": 1754.0,
+        "max": 4900.0,
+        "mean": 231.49790262568018,
+        "n": 662495
+      },
+      "category_recurrence": {
+        "eligible_targets_in_context_categories": 147839,
+        "share_of_eligible_targets": 0.19151444334909004
+      },
+      "cross_category_novelty": {
+        "eligible_targets_novel_vs_context_categories": 624108,
+        "eligible_targets_familiar_vs_context_categories": 147839,
+        "novel_share": 0.8084855566509099
+      },
+      "multi_item_context_share": 0.22007165129069986
+    }
+  },
+  "validation_cohort": {
+    "all_selected_anchors": {
+      "n": 49817,
+      "unique_users": 49817,
+      "known_users": 45756,
+      "new_users": 4061,
+      "context_products_known": 92339,
+      "context_products_unknown": 1734,
+      "eligible_target_products": 19676,
+      "unique_eligible_target_products": 9616,
+      "bag_size": {
+        "name": "bag_size",
+        "q25": 1.0,
+        "q50": 1.0,
+        "q75": 2.0,
+        "q90": 4.0,
+        "q95": 5.0,
+        "q99": 8.0,
+        "max": 36.0,
+        "mean": 1.8883714394684545,
+        "n": 49817
+      },
+      "single_item_context_share": 0.6069815524820844,
+      "multi_item_context_share": 0.3930184475179156,
+      "gap_days": {
+        "name": "gap",
+        "q25": 63.0,
+        "q50": 148.0,
+        "q75": 314.0,
+        "q90": 557.0,
+        "q95": 834.0,
+        "q99": 1624.8999999999942,
+        "max": 4625.0,
+        "mean": 249.4440291983565,
+        "n": 45756
+      },
+      "historical_activity_through_t": {
+        "name": "hist",
+        "q25": 5.0,
+        "q50": 6.0,
+        "q75": 10.0,
+        "q90": 16.0,
+        "q95": 24.0,
+        "q99": 56.0,
+        "max": 400.0,
+        "mean": 9.17182889375113,
+        "n": 49817
+      },
+      "targets_per_context": {
+        "name": "targets",
+        "q25": 0.0,
+        "q50": 0.0,
+        "q75": 0.0,
+        "q90": 1.0,
+        "q95": 2.0,
+        "q99": 5.0,
+        "max": 30.0,
+        "mean": 0.3949655740008431,
+        "n": 49817
+      },
+      "bag_rating_types": {
+        "positive_only": 35308,
+        "mixed": 6970,
+        "nonpositive_only": 7539
+      },
+      "target_popularity_tiers": {
+        "head": 8483,
+        "mid_tail": 5258,
+        "tail": 5935
+      },
+      "novel_vs_history_target_cats": 10120,
+      "novel_vs_context_target_cats": 14899,
+      "unsupported_contexts_all_unknown_products": 943,
+      "mean_candidate_catalog_after_mask": 61185.82817110625
+    },
+    "conditional_ranking_cohort": {
+      "n": 9502,
+      "unique_users": 9502,
+      "known_users": 8215,
+      "new_users": 1287,
+      "context_products_known": 17545,
+      "context_products_unknown": 396,
+      "eligible_target_products": 19676,
+      "unique_eligible_target_products": 9616,
+      "bag_size": {
+        "name": "bag_size",
+        "q25": 1.0,
+        "q50": 1.0,
+        "q75": 2.0,
+        "q90": 4.0,
+        "q95": 5.0,
+        "q99": 9.0,
+        "max": 36.0,
+        "mean": 1.8881288149863187,
+        "n": 9502
+      },
+      "single_item_context_share": 0.6092401599663229,
+      "multi_item_context_share": 0.39075984003367714,
+      "gap_days": {
+        "name": "gap",
+        "q25": 48.0,
+        "q50": 113.0,
+        "q75": 282.0,
+        "q90": 518.0,
+        "q95": 805.0,
+        "q99": 1683.319999999996,
+        "max": 4590.0,
+        "mean": 224.48520998174072,
+        "n": 8215
+      },
+      "historical_activity_through_t": {
+        "name": "hist",
+        "q25": 4.0,
+        "q50": 6.0,
+        "q75": 12.0,
+        "q90": 24.0,
+        "q95": 39.0,
+        "q99": 100.0,
+        "max": 400.0,
+        "mean": 11.774047568932856,
+        "n": 9502
+      },
+      "targets_per_context": {
+        "name": "targets",
+        "q25": 1.0,
+        "q50": 1.0,
+        "q75": 2.0,
+        "q90": 4.0,
+        "q95": 5.0,
+        "q99": 10.0,
+        "max": 30.0,
+        "mean": 2.070721953272995,
+        "n": 9502
+      },
+      "bag_rating_types": {
+        "positive_only": 6943,
+        "mixed": 1231,
+        "nonpositive_only": 1328
+      },
+      "target_popularity_tiers": {
+        "head": 8483,
+        "mid_tail": 5258,
+        "tail": 5935
+      },
+      "novel_vs_history_target_cats": 10120,
+      "novel_vs_context_target_cats": 14899,
+      "unsupported_contexts_all_unknown_products": 207,
+      "mean_candidate_catalog_after_mask": 61183.225952431065
+    },
+    "funnel": {
+      "users_active_during_validation": 64954,
+      "users_with_valid_full_horizon_context": 49817,
+      "selected_first_eligible_anchors": 49817,
+      "last_eligible_anchor_unix": 1393718400,
+      "contexts_followed_by_future_reviews": 11237,
+      "contexts_followed_by_positive_reviews": 9798,
+      "contexts_with_at_least_one_eligible_positive_target": 9502,
+      "conditional_ranking_cohort_size": 9502
+    }
+  },
+  "population_sufficient": true
+}

@@ -1,0 +1,49 @@
+{
+  "declaration_sha256": "5cd7ec29154c43b7e4b568909a659d35849b93b3cd3f3adea04e1cf0c306e097",
+  "snapshot_id": "final_trainval_to_test",
+  "primary_metric": "rule_b_macro_binary_ndcg_at_10",
+  "headline_rule_b_ndcg_at_10": {
+    "recent_30d_pos": 0.02111296451562481,
+    "exp_decay_hl30d_pos": 0.02047406856783606,
+    "recent_90d_pos_m2b_preserved": 0.020475092902819538
+  },
+  "paired_rule_b": {
+    "recent_30d_pos__vs__recent_90d_pos": {
+      "obs_diff": 0.000637871612805273,
+      "obs_rel_diff": 0.03115353936769852,
+      "ci95_diff": [
+        0.000274773916242142,
+        0.0009929286575329763
+      ],
+      "ci95_rel_diff": [
+        0.013451143596548651,
+        0.04867627332963251
+      ]
+    },
+    "exp_decay_hl30d_pos__vs__recent_90d_pos": {
+      "obs_diff": -1.0243349834783744e-06,
+      "obs_rel_diff": -5.00283436241365e-05,
+      "ci95_diff": [
+        -4.530231026717378e-05,
+        4.0472068094604325e-05
+      ],
+      "ci95_rel_diff": [
+        -0.002208714153334879,
+        0.00198787044591372
+      ]
+    },
+    "recent_30d_pos__vs__exp_decay_hl30d_pos": {
+      "obs_diff": 0.0006388959477887515,
+      "obs_rel_diff": 0.03120512885223171,
+      "ci95_diff": [
+        0.000281526707968093,
+        0.00101186693936997
+      ],
+      "ci95_rel_diff": [
+        0.01366389917499717,
+        0.04970365266990481
+      ]
+    }
+  },
+  "full_results_path": "docs/local/electronics_final_experimental_closure/results/subsequent_round_test_results.json"
+}

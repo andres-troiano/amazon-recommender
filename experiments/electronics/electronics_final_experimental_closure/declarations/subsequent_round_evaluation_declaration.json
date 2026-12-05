@@ -1,0 +1,143 @@
+{
+  "schema_version": "1.0",
+  "study": "Amazon Electronics — Final Experimental Closure (Subsequent-Round Test)",
+  "created_at_utc": "2026-12-04T23:54:13Z",
+  "frozen_before_final_scoring": true,
+  "owner_decision": {
+    "exploratory_modeling_phase_closed": true,
+    "movielens_authorized_in_this_milestone": false,
+    "no_new_models": true,
+    "no_post_hoc_selection_on_test": true
+  },
+  "snapshot_id": "final_trainval_to_test",
+  "cutoff_utc": "2014-04-01T00:00:00Z",
+  "cutoff_unix": 1396310400,
+  "mapping_version": "84f8ecef49741a864bac49092a680eea8a8052dfa024812a9a8543e62ccbb56d",
+  "git_at_declaration": {
+    "git_revision": "99a2a3d76ec2019217b29ca8d6720c3e04090b9c",
+    "git_dirty": false,
+    "porcelain": ""
+  },
+  "protocol": {
+    "name": "Protocol v1",
+    "invariants": [
+      "global_temporal_cutoff",
+      "historical_candidate_catalog",
+      "all_rating_seen_item_masking",
+      "positive_relevance_rating_ge_4",
+      "rule_a_rule_b_cohort_semantics",
+      "cold_user_cohort",
+      "exact_full_catalog_ranking",
+      "existing_ranking_metric_definitions",
+      "macro_binary_ndcg_at_10_rule_b_primary",
+      "deterministic_tie_breaking"
+    ],
+    "positive_target_definition": "rating >= 4",
+    "seen_item_masking": "all historical ratings (1-5)",
+    "candidate_universe": "I_H excluding S_u"
+  },
+  "holdout_status": {
+    "label": "subsequent_round_on_previously_used_test_split",
+    "description": "This evaluation uses the same final_trainval_to_test split previously scored in M2b. It is NOT a previously unseen independent holdout for the overall Electronics research program. The two new demand estimators were developed and selected using Train+Validation only."
+  },
+  "immutable_m2b_record": {
+    "benchmark_id": "M2B_20261204T061340Z_f00e2aba",
+    "selected_ranking_model": "recent_90d_pos / Recent Popularity 90d",
+    "selected_rating_model": "user_item_bias_lambda_5",
+    "test_rule_b_ndcg_at_10": 0.020475092902819538,
+    "ranking_metrics_path": "artifacts/protocol_v1/runs/final_trainval_to_test/recent_popularity/20261204T061937Z_7def3e68/ranking_metrics.json",
+    "ranking_metrics_sha256": "8bb18c26dc9ba09ec5676b8699277be967427537fab415935a3f3de061a997ee",
+    "per_user_rule_b_path": "artifacts/protocol_v1/final_eval/final_trainval_to_test/M2B_20261204T061340Z_f00e2aba/per_user_rule_b.npz",
+    "per_user_rule_b_sha256": "4c771d5e5574011d2e48b5774ea479190f933be392df726b53726b2367aefcb9",
+    "must_remain_unchanged": true
+  },
+  "subsequent_round_selection": {
+    "primary_item_ranking_model": {
+      "id": "recent_30d_pos",
+      "definition": "positive review counts in [cutoff-30d, cutoff)",
+      "selection_basis": "best_global_rule_b_validation_ndcg_at_10_among_temporal_demand_estimators",
+      "validation_rule_b_ndcg_at_10": 0.025233924691213397,
+      "validation_relative_lift_vs_recent_90d": 0.059585013499980244
+    },
+    "secondary_temporal_demand_alternative": {
+      "id": "exp_decay_hl30d_pos",
+      "definition": "sum over history positives of 2^(-(cutoff-t_days)/30)",
+      "selection_basis": [
+        "second_best_rule_b_validation_ndcg_at_10",
+        "stronger_aggregate_future_review_volume_association",
+        "broader_nonzero_score_support",
+        "historical_robustness_july_2013",
+        "incrementally_maintainable_demand_score"
+      ],
+      "validation_rule_b_ndcg_at_10": 0.02492764463042977,
+      "validation_relative_lift_vs_recent_90d": 0.04672416183653705
+    },
+    "historical_reference": {
+      "id": "recent_90d_pos",
+      "role": "original_m2b_selected_ranking_model",
+      "validation_rule_b_ndcg_at_10": 0.02381491279105739,
+      "test_rule_b_ndcg_at_10_preserved": 0.020475092902819538
+    },
+    "explicitly_not_selected_for_final_scoring": [
+      "P4_damped_category_affinity",
+      "other_category_conditioned_models",
+      "contextual_associations",
+      "als_explicit",
+      "als_implicit",
+      "itemknn",
+      "hybrid"
+    ],
+    "no_retuning_on_test": true,
+    "selection_frozen_before_test_access_for_new_estimators": true
+  },
+  "score_construction": {
+    "history_source": "Train + Validation interactions preceding Final cutoff",
+    "recent_30d_window": "[cutoff_unix - 30*86400, cutoff_unix)",
+    "exp_decay_half_life_days": 30.0,
+    "positive_only_counts": true,
+    "tie_break": "(-D_i, -hist_pos_count[i], item_idx[i])"
+  },
+  "evaluation": {
+    "cohorts": [
+      "rule_a",
+      "rule_b",
+      "cold_users"
+    ],
+    "primary_cohort": "rule_b",
+    "primary_metric": "macro_binary_ndcg_at_10",
+    "k_values": [
+      5,
+      10,
+      20
+    ],
+    "report": [
+      "precision_recall_ndcg_at_5_10_20",
+      "catalog_coverage_at_10",
+      "user_activity_segments",
+      "target_recall_by_item_popularity_tier",
+      "recommendation_slot_allocation_by_item_popularity_tier"
+    ],
+    "paired_comparisons": [
+      "recent_30d_pos vs preserved recent_90d_pos (M2b per-user Rule B)",
+      "exp_decay_hl30d_pos vs preserved recent_90d_pos (M2b per-user Rule B)",
+      "recent_30d_pos vs exp_decay_hl30d_pos (newly computed per-user)"
+    ],
+    "bootstrap": {
+      "n_replicates": 2000,
+      "seed": 20261204,
+      "interval_label": "exploratory_individual_unadjusted"
+    },
+    "rating_prediction": {
+      "rerun": false,
+      "preserved_selected_model": "user_item_bias_lambda_5",
+      "preserved_test_rmse": 1.0926
+    }
+  },
+  "write_policy": {
+    "results_namespace": "docs/local/electronics_final_experimental_closure/",
+    "do_not_overwrite_m2b_artifacts": true,
+    "do_not_modify_movielens": true,
+    "do_not_modify_protocol_v1_runs": true
+  },
+  "declaration_sha256": "5cd7ec29154c43b7e4b568909a659d35849b93b3cd3f3adea04e1cf0c306e097"
+}

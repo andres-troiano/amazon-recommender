@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/electronics/electronics_final_experimental_closure/results/subsequent_round_test_results.json",
+  "private_original_path": "docs/local/electronics_final_experimental_closure/results/subsequent_round_test_results.json",
+  "original_sha256": "e440e3cc2ebf148e2caa5c64ace1bcb947b036549af01f1b9683e6b8f59697e0",
+  "derivative_sha256": "2cdd256777f9a82bf55a35a59f338809c7a5fc61cf53e752ed2ddbec2236ddb7",
+  "byte_identical_to_original": false,
+  "absolute_path_replacements": 30,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+  "note": "Private original under docs/local/ remains the byte-identical historical record."
+}

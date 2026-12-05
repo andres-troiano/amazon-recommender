@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0",
+  "study": "Amazon Electronics — Category-to-Item Predictive Headroom Analysis",
+  "created_at_utc": "2026-12-04T23:17:21Z",
+  "frozen_before_diagnostics": true,
+  "nature": "oracle_and_diagnostic_analysis_not_model_development",
+  "snapshot_id": "dev_train_to_val",
+  "cutoff_utc": "2014-01-01T00:00:00Z",
+  "cutoff_unix": 1388534400,
+  "snapshot_dir": "data/processed/protocol_v1/snapshots/dev_train_to_val",
+  "git_at_declaration": {
+    "git_revision": "99a2a3d76ec2019217b29ca8d6720c3e04090b9c",
+    "git_dirty": false,
+    "porcelain": ""
+  },
+  "primary_population": {
+    "cohort": "rule_b",
+    "expected_users": 49584,
+    "expected_targets": 109884,
+    "relevance": "rating >= 4, unseen, in historical catalog"
+  },
+  "taxonomy": {
+    "partition": "L2_pooled",
+    "num_categories": 67,
+    "item_categories_parquet": "docs/local/electronics_reformulation/results/item_categories_dev.parquet",
+    "item_categories_parquet_sha256": "16cb97d71b7a97fc6938ccd42ed6be383c5ab7da76ec94254b24542b624c7c20",
+    "partitions_summary": "docs/local/electronics_reformulation/results/category_partitions_summary.json"
+  },
+  "demand_estimators": {
+    "authorized": [
+      "recent_30d_pos",
+      "exp_decay_hl30d_pos"
+    ],
+    "primary": "recent_30d_pos",
+    "no_additional_estimators": true,
+    "reference_rule_b_ndcg_at_10": {
+      "recent_30d_pos": 0.025233924691213397,
+      "exp_decay_hl30d_pos": 0.02492764463042977,
+      "P4": 0.025256597441394607
+    }
+  },
+  "p4_reference": {
+    "id": "P4",
+    "demand": "recent_30d_pos",
+    "profile": "all_interactions",
+    "kappa": 50.0,
+    "beta": 0.25,
+    "source_namespace": "docs/local/electronics_demand_aware_personalization",
+    "note": "Comparison baseline only; not re-tuned in this milestone"
+  },
+  "protocol_invariants": [
+    "global_temporal_cutoff",
+    "historical_candidate_catalog",
+    "all_rating_seen_item_masking",
+    "positive_relevance_rating_ge_4",
+    "rule_a_rule_b_cohort_semantics",
+    "existing_metric_definitions",
+    "deterministic_item_ranking_and_tie_breaking",
+    "no_electronics_test_access",
+    "no_movielens_access"
+  ],
+  "stages": {
+    "A_target_rank_decomposition": {
+      "ranks": [
+        "r_global",
+        "r_within_category"
+      ],
+      "one_based_after_seen_mask": true,
+      "within_category_equiv_to_filtered_global": true,
+      "K_values": [
+        5,
+        10,
+        20,
+        50,
+        100
+      ],
+      "feasibility_groups_at": [
+        10,
+        20
+      ]
+    },
+    "B_future_informed_oracles": {
+      "warning": "Deliberately future-informed; not deployable models",
+      "B1_perfect_category_membership": {
+        "policy": "Restrict to C_u*; rank by global temporal demand order"
+      },
+      "B2_perfect_category_frequency": {
+        "score": "s_ui = q_u*(c_i) * D_i / D_c",
+        "candidate_pool": "oracle-relevant categories only",
+        "no_epsilon_demand": true
+      },
+      "optional_familiar_membership": {
+        "policy": "Restrict to C_u* intersect historically observed categories",
+        "demand": "recent_30d_pos"
+      },
+      "eval_K": [
+        5,
+        10,
+        20
+      ]
+    },
+    "C_optimal_category_allocation_ceiling": {
+      "objective": "maximize hit count (Recall), not NDCG",
+      "method": "exact dynamic programming over category hit curves",
+      "K_values": [
+        5,
+        10,
+        20,
+        50,
+        100
+      ],
+      "ndcg_relaxation": "optimistic placement of H*(K) hits in first positions"
+    },
+    "D_bottleneck_characterization": {
+      "between_category": true,
+      "within_category": true
+    }
+  },
+  "exclusions": [
+    "no_new_model_training",
+    "no_tuning_of_damped_category_affinity",
+    "no_additional_category_granularities",
+    "no_content_features_or_embeddings",
+    "no_learning_to_rank",
+    "no_contextual_or_sequential_benchmark",
+    "no_additional_historical_snapshots",
+    "no_electronics_test",
+    "no_movielens",
+    "no_modification_of_prior_canonical_artifacts"
+  ],
+  "prior_namespaces_read_only": {
+    "reformulation": "docs/local/electronics_reformulation",
+    "demand_aware_personalization": "docs/local/electronics_demand_aware_personalization"
+  },
+  "declaration_sha256": "4dba45ee29b027a5e88f06ab94488641e6bea6f6216f178e6217fa8afe30881b"
+}

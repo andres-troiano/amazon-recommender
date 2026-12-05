@@ -1,0 +1,29 @@
+{
+  "stage": "Stage A — Product metadata feasibility audit",
+  "snapshot_id": "dev_train_to_val",
+  "cutoff_utc": "2014-01-01T00:00:00Z",
+  "cutoff_unix": 1388534400,
+  "inputs_allowed": [
+    "data/raw/meta_Electronics.json.gz",
+    "data/processed/item_map.parquet",
+    "data/processed/protocol_v1/snapshots/dev_train_to_val/history/*"
+  ],
+  "inputs_forbidden": [
+    "data/processed/protocol_v1/snapshots/dev_train_to_val/evaluation/*",
+    "data/processed/protocol_v1/snapshots/final_trainval_to_test/*",
+    "data/processed/protocol_v1/splits/g1/val.parquet",
+    "data/processed/protocol_v1/splits/g1/test.parquet",
+    "data/processed/movielens_1m/*"
+  ],
+  "excluded_metadata_fields": [
+    "related",
+    "also_bought",
+    "also_viewed",
+    "bought_together",
+    "buy_after_viewing",
+    "salesRank",
+    "price",
+    "imUrl"
+  ],
+  "decision_constraint": "Select at most two category granularities and deterministic assignment/pooling rules using ONLY metadata structure and Train support; zero Validation evaluation inspection."
+}

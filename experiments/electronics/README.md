@@ -1,10 +1,12 @@
 # Electronics experiments (public research tree)
 
-Stage 4b migration of the foundation and collaborative-filtering chain from the private `docs/local/` archive.
+Public copies of Electronics research assets migrated from the private `docs/local/` archive (Stages 4b–4c).
 
 Public availability of these scripts and aggregates is **not** verified end-to-end reproduction.
 
 ## Namespaces
+
+### Foundation and collaborative filtering (Stage 4b)
 
 | Namespace | Role |
 |---|---|
@@ -18,54 +20,75 @@ Public availability of these scripts and aggregates is **not** verified end-to-e
 | `m2a_4` | Hybrid reranking |
 | `m2b` | Frozen Final / Test evaluation |
 
-Later Electronics reformulation studies and MovieLens are **not** in this tree yet.
+### Reformulation through experimental closure (Stage 4c)
+
+Dependency order: **reformulation → demand-aware → (headroom ∥ contextual) → final closure**.
+
+| Namespace | Role |
+|---|---|
+| `electronics_reformulation` | Category / temporal / demand signal discovery |
+| `electronics_demand_aware_personalization` | Temporal demand rankers vs category affinity |
+| `electronics_category_to_item_headroom` | Structural category→item retrieval limits |
+| `electronics_contextual_feasibility` | Short-horizon contextual association feasibility |
+| `electronics_final_experimental_closure` | Subsequent-round Final Test of selected Recent Popularity 30d |
+
+Selected Electronics ranking policy (frozen): **`recent_30d_pos`**. Subsequent-round Test Rule B NDCG@10 ≈ **0.021113** vs RP90 ≈ **0.020475** (historical evidence; not re-run here).
+
+MovieLens is **not** in this tree yet.
 
 ## Publication sanitization
 
-Most copied assets are **byte-identical** to the private originals.
+Most copied assets are **byte-identical** to private originals.
 
-A small number of JSON files contained personal absolute filesystem paths. For those files:
+Where JSON contained personal absolute filesystem paths:
 
-- The **private original** remains unchanged under `docs/local/` (historical digest).
-- The **public file** at the corresponding `experiments/electronics/...` path is a **sanitized derivative**.
-- Each derivative has a sibling `*.sanitization.json` recording original SHA-256, derivative SHA-256, and the nature of the edits.
-- Sanitized derivatives must **not** be cited as having the original file digest.
-- Scientific metrics, experiment IDs, and relative historical commands were preserved; only personal absolute path prefixes were rewritten to repository-relative paths.
+- Private originals remain under `docs/local/` (historical digests).
+- Public files are **sanitized derivatives** with sibling `*.sanitization.json` provenance.
+- Derivatives must **not** be cited as having the original file digest.
 
-See `STAGE4B_COPY_MANIFEST.json` → `publication_sanitization`.
+See `STAGE4B_COPY_MANIFEST.json` and `STAGE4C_COPY_MANIFEST.json`.
 
 ## Output protection (actual behavior)
 
-| Class | Meaning | Stage 4b status |
+| Class | Meaning | Status |
 |---|---|---|
-| **A. New output roots** | Script accepts an alternate output directory for fresh runs | **Not implemented** (0 scripts) |
-| **B. Fail-closed on frozen paths** | Refuses to overwrite existing declarations/results/plots/tables | **Implemented** via `_refuse_overwrite` and/or exclusive `open(..., "x")` / `write_json_once` |
-| **C. Needs more work for fresh reproduction** | Would require output-root wiring and/or private inputs | Most runners |
+| **A. New output roots** | Alternate output directory for fresh runs | **Not implemented** |
+| **B. Fail-closed on frozen paths** | Refuse overwrite of existing evidence | **Implemented** (`_refuse_overwrite`, exclusive create, early checks on key entrypoints) |
+| **C. Fresh reproduction incomplete** | Needs output-root wiring and/or private inputs | Most runners |
 
-README text and error-message mentions of `artifacts/experiment_runtime/...` are **guidance only**, not implemented redirection.
-
-Several expensive entrypoints also refuse early when frozen outputs already exist (for example `m2a_1/run_diagnostics.py`, `m2a_1/make_plots.py`, `m2b/analyze_m2b.py`, and existing M2b Stage C guards).
+Mentions of `artifacts/experiment_runtime/...` are **guidance only**, not implemented redirection.
 
 ## Historical replay vs fresh reproduction
 
-1. **Historical replay** — reuse pinned run IDs and retained local `artifacts/` + `data/processed/` trees; use **private** `docs/local/` originals when verifying historical declaration/file digests.
+1. **Historical replay** — pinned run IDs + local `artifacts/` + `data/processed/`; use **private** `docs/local/` originals for historical file digests; regenerate or restore omitted NPZ/Parquet/snapshots as needed.
 2. **Fresh reproduction** — not fully wired; scripts fail closed rather than overwrite frozen public evidence.
 
-### Historical fingerprint scripts
+## Private generated dependencies (Stage 4c)
 
-Frozen fingerprint JSON under `m2b/results/` (and related) records the **original execution layout** (`docs/local/...` paths and original script bytes).
+These were **not** copied into the public tree:
 
-The adapted public `fingerprint_originals.py` copies hash **migrated** trees under `experiments/electronics/` for *new* fingerprint writes. Those new writes are migration-era verification aids, **not** substitutes for the original fingerprint records. Do not reinterpret historical fingerprint hashes as hashes of the migrated public files.
+| Artifact class | Typical producer | Consumers | Notes |
+|---|---|---|---|
+| `item_categories_dev.parquet` / category tables | reformulation | demand, headroom, contextual | Derived; ignored via `*.parquet` |
+| Demand `snapshots/` (~81MB) | demand-aware historical robustness | demand plots/robustness | Ignored via `snapshots/` |
+| Demand/score/rec NPZ arrays | demand / headroom / final | headroom, final | Ignored via `*.npz` |
+| ItemKNN graph under `artifacts/protocol_v1/itemknn/...` | m2a_3 / m2b | contextual | Remains under ignored `artifacts/` |
+| M2b final-eval per-user arrays | m2b | final closure | Remains under ignored `artifacts/` |
+| Protocol snapshots | `prepare-data` / `build-snapshots` | all | Ignored `data/processed/` |
 
-## Private dependencies (still required for replay)
+Historical replay therefore still requires the private archive and/or local generated artifacts. Silent fallbacks to `docs/local/` were not added.
 
-- `data/processed/protocol_v1/` snapshots
-- `artifacts/protocol_v1/` factors, graphs, runs, final models
-- Private reports under `docs/local/*_completion_report.md`, `evaluation_protocol.md`
-- Some plot regeneration inputs (for example `plot_cache.npz`) intentionally omitted from the public tree
+## Private reports (later `docs/research/` publication)
+
+- `electronics_reformulation_signal_discovery_report.md`
+- `electronics_demand_aware_personalization_report.md`
+- `electronics_category_to_item_headroom_report.md`
+- `electronics_contextual_feasibility_report.md`
+- `electronics_final_experimental_closure.md`
+- plus earlier CF completion reports / `evaluation_protocol.md`
 
 ## Conventions
 
-- Original private copies remain under `docs/local/` (unchanged historical archive).
-- Public copies under `experiments/` are the maintained publication tree after Stage 4b.
-- Do not train/score through these scripts as part of ordinary documentation work without an explicit reproduction plan.
+- `docs/local/` remains the frozen private historical archive.
+- `experiments/electronics/` is the maintained public research tree.
+- Do not train/score through these scripts as routine documentation work without an explicit reproduction plan.

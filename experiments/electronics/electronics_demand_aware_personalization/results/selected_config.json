@@ -1,0 +1,16 @@
+{
+  "selected": {
+    "id": "P4",
+    "beta": 0.25,
+    "rule_b_ndcg_at_10": 0.025256597441394607,
+    "demand": "recent_30d_pos",
+    "profile": "all_interactions"
+  },
+  "full_config": {
+    "id": "P4",
+    "demand": "recent_30d_pos",
+    "profile": "all_interactions",
+    "kappa": 50.0,
+    "beta": 0.25
+  }
+}

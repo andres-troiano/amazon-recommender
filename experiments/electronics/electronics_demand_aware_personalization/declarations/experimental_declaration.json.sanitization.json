@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/electronics/electronics_demand_aware_personalization/declarations/experimental_declaration.json",
+  "private_original_path": "docs/local/electronics_demand_aware_personalization/declarations/experimental_declaration.json",
+  "original_sha256": "f6673cf72ca8bd68db63e45b32c41622217adb85b9cba438a5fc90ce6bcb77c9",
+  "derivative_sha256": "a74754d093770a8e04546af436f614a0a4bda3908f66f02e30f1ba37a0d2ae37",
+  "byte_identical_to_original": false,
+  "absolute_path_replacements": 2,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+  "note": "Private original under docs/local/ remains the byte-identical historical record."
+}

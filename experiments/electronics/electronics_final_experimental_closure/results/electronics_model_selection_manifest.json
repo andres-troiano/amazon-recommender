@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0",
+  "domain": "amazon_electronics",
+  "protocol": "protocol_v1",
+  "created_at_utc": "2026-12-04T23:55:00Z",
+  "git_revision": "99a2a3d76ec2019217b29ca8d6720c3e04090b9c",
+  "declaration_sha256": "5cd7ec29154c43b7e4b568909a659d35849b93b3cd3f3adea04e1cf0c306e097",
+  "status": "electronics_experimental_closure_complete",
+  "holdout_note": "Subsequent-round Test uses the same final_trainval_to_test split previously scored in M2b; not an independent untouched holdout for the overall Electronics program.",
+  "ranking": {
+    "primary_selected_estimator": {
+      "id": "recent_30d_pos",
+      "family": "temporal_demand",
+      "definition": "Count of positive reviews (rating >= 4) with timestamps in [cutoff - 30d, cutoff).",
+      "tie_break": "(-D_i, -hist_pos_count[i], item_idx[i])",
+      "selection_basis": "Best Rule B Validation NDCG@10 among temporal demand estimators (0.025234; +5.96% vs recent_90d).",
+      "validation_rule_b_ndcg_at_10": 0.025233924691213397,
+      "subsequent_round_test_rule_b_ndcg_at_10": 0.02111296451562481,
+      "paired_vs_preserved_recent_90d_test": {
+        "obs_diff": 0.000637871612805273,
+        "obs_rel_diff": 0.03115353936769852,
+        "ci95_diff": [0.000274773916242142, 0.0009929286575329763],
+        "ci95_rel_diff": [0.013451143596548651, 0.04867627332963251]
+      },
+      "inputs_required": [
+        "history_positives.parquet (item_idx, unix_timestamp) preceding cutoff",
+        "hist_pos_count for secondary tie-break",
+        "seen_items_csr for all-rating masking",
+        "evaluation cohorts / targets"
+      ],
+      "incremental_update": "Maintain a rolling 30-day positive-count window; remove expired events and add new positives.",
+      "serving_behavior": "Global static catalog order recomputed from demand scores; per-user list = first unseen items in that order."
+    },
+    "secondary_temporal_demand_alternative": {
+      "id": "exp_decay_hl30d_pos",
+      "family": "temporal_demand",
+      "definition": "Sum over all historical positives of 2^(-(cutoff - t) / 30 days).",
+      "tie_break": "(-D_i, -hist_pos_count[i], item_idx[i])",
+      "selection_basis": [
+        "Second-best Validation Rule B NDCG@10 (0.024928)",
+        "Stronger aggregate future review-volume association on Validation",
+        "Broader nonzero score support (~99.7% Final catalog)",
+        "Historical robustness in July 2013 window",
+        "Incrementally maintainable demand score"
+      ],
+      "validation_rule_b_ndcg_at_10": 0.02492764463042977,
+      "subsequent_round_test_rule_b_ndcg_at_10": 0.02047406856783606,
+      "paired_vs_preserved_recent_90d_test": {
+        "obs_diff": -1.0243349834783744e-06,
+        "obs_rel_diff": -5.00283436241365e-05,
+        "ci95_diff": [-4.530231026717378e-05, 4.0472068094604325e-05],
+        "ci95_rel_diff": [-0.002208714153334879, 0.00198787044591372]
+      },
+      "incremental_update": "For each new positive at time t_new with current cutoff C, add 2^(-(C-t_new)/30); optionally rescale existing scores when C advances by multiplying by 2^(-delta_days/30).",
+      "serving_behavior": "Same static-order serving pattern as recent_30d_pos."
+    },
+    "historical_reference_m2b": {
+      "id": "recent_90d_pos",
+      "role": "Original M2b selected ranking model; immutable experimental record",
+      "validation_rule_b_ndcg_at_10": 0.02381491279105739,
+      "test_rule_b_ndcg_at_10_preserved": 0.020475092902819538,
+      "artifact_paths": {
+        "ranking_metrics": "artifacts/protocol_v1/runs/final_trainval_to_test/recent_popularity/20261204T061937Z_7def3e68/ranking_metrics.json",
+        "top20": "artifacts/protocol_v1/final_eval/final_trainval_to_test/M2B_20261204T061340Z_f00e2aba/top20_recent_popularity.npz",
+        "per_user_rule_b": "artifacts/protocol_v1/final_eval/final_trainval_to_test/M2B_20261204T061340Z_f00e2aba/per_user_rule_b.npz"
+      }
+    },
+    "not_selected_for_engineering_primary": [
+      "P4_damped_category_affinity",
+      "category_conditioned_popularity",
+      "contextual_associations",
+      "als_explicit",
+      "als_implicit",
+      "itemknn",
+      "hybrid"
+    ]
+  },
+  "rating_prediction": {
+    "selected_model": "user_item_bias",
+    "lambda": 5.0,
+    "test_rmse_clipped": 1.0926,
+    "rerun_in_this_closure": false,
+    "note": "Preserved from M2b; not re-evaluated in subsequent-round demand study."
+  },
+  "reusable_infrastructure": {
+    "evaluation_protocol": "docs/local/evaluation_protocol.md",
+    "snapshot_loader": "src/evaluation/snapshots.py",
+    "static_ranking": "src/evaluation/scoring.py:recommend_static_cohort",
+    "metrics": "src/evaluation/metrics.py:evaluate_ranking",
+    "demand_score_computation": "docs/local/electronics_final_experimental_closure/scripts/lib.py:compute_final_demand_scores",
+    "subsequent_round_artifacts": "docs/local/electronics_final_experimental_closure/results/"
+  },
+  "engineering_notes": {
+    "do_not_implement_serving_changes_in_this_milestone": true,
+    "expected_catalog_coverage_at_10": "extremely low (~0.00026); lists concentrate on head items",
+    "nonzero_score_support_vs_coverage": "exp_decay has near-full nonzero support but coverage remains tiny under Top-10 serving",
+    "movielens": "Complementary domain planned later; not authorized in this milestone"
+  }
+}

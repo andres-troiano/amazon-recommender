@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/electronics/electronics_category_to_item_headroom/declarations/diagnostic_declaration.json",
+  "private_original_path": "docs/local/electronics_category_to_item_headroom/declarations/diagnostic_declaration.json",
+  "original_sha256": "027b3f125dca1211b74273d6707d57a9837e21e682471dc3ae66260e0c508113",
+  "derivative_sha256": "4e6baf68cbf3cbc82e360a0299514ab29130a381b3810a2ad27850fff9239ee0",
+  "byte_identical_to_original": false,
+  "absolute_path_replacements": 6,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+  "note": "Private original under docs/local/ remains the byte-identical historical record."
+}

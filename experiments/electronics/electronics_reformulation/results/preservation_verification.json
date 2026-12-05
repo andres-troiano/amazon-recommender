@@ -1,0 +1,14 @@
+{
+  "verified_at_utc": "2026-12-04T22:56:49Z",
+  "expected_count": 573,
+  "current_count": 573,
+  "missing": [],
+  "added": [],
+  "changed": [],
+  "all_preserved": true,
+  "git": {
+    "git_revision": "99a2a3d76ec2019217b29ca8d6720c3e04090b9c",
+    "git_dirty": false,
+    "porcelain": ""
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "created_at_utc": "2026-12-04T23:54:13Z",
+  "git": {
+    "git_revision": "99a2a3d76ec2019217b29ca8d6720c3e04090b9c",
+    "git_dirty": false,
+    "porcelain": ""
+  },
+  "scope": "targeted_verification_only_no_redesign",
+  "contextual_temporal_boundaries": {
+    "verdict": "IMPRECISE_REPORT",
+    "material_implementation_error": false,
+    "rerun_required": false,
+    "target_window": "t < t' <= t + 30d (inclusive upper bound in code)",
+    "complete_anchor_rule": "bag_day <= partition_end_exclusive - 30d",
+    "docstring_claim": "strictly before partition_end",
+    "actual_math": "For last_ok anchors, window upper day-start equals the exclusive partition boundary day. Association/validation scanners only read in-partition rows, so no cross-partition events enter statistics.",
+    "train": {
+      "partition_end_exclusive": "2014-01-01",
+      "last_ok_anchor": "cutoff - 30d",
+      "observed_events_strictly_inside_train": true,
+      "window_endpoint_may_equal_exclusive_boundary_day": true
+    },
+    "validation": {
+      "partition": "[2014-01-01, 2014-04-01)",
+      "same_complete_window_pattern": true,
+      "test_events_cannot_enter_because_val_only_scan": true
+    },
+    "association_weighting": "1 / (|B| * |R|) per directed pair instance; distinct-user support; row-normalize for scoring",
+    "multi_item_context_aggregation": "equal weight 1/|sources| over known-in-train context items; sum w_src * a_ij; rank (-score, item_idx)",
+    "combined_candidate_global_demand": "always fills from recent_30d_pos (order_recent), not exp_decay_hl30d_pos",
+    "graph_only_shortfall": "unused slots remain -1; no demand backfill (as declared)",
+    "code_refs": [
+      "docs/local/electronics_contextual_feasibility/scripts/lib.py:last_complete_anchor_unix",
+      "docs/local/electronics_contextual_feasibility/scripts/associations.py",
+      "docs/local/electronics_contextual_feasibility/scripts/03_stage_bcd_signals.py"
+    ],
+    "declaration_sha256": "a8e94ce46193794c3f997a48f708da50f3df3a389222e812c4883a6d7592a157"
+  },
+  "familiar_only_category_oracle": {
+    "verdict": "MATERIAL_REPORTING_ISSUE",
+    "requires_oracle_redesign": false,
+    "requires_substantial_rerun": false,
+    "mechanism": "Familiar-only allowed set is C_u* \u2229 C_hist. Empty allowed sets fall back to full global demand; short pools fill from global demand.",
+    "can_fill_introduce_non_familiar_relevant_targets": true,
+    "artifact_meta": {
+      "users_with_empty_pool": 23576,
+      "users_with_shortfall": 20,
+      "k_reported_for_shortfall": null
+    },
+    "reconstructed_k10_contribution_recent30": {
+      "note": "Not stored as a dedicated artifact field; reconstructed during verification from oracle_recs_recent30.npz vs demand lists.",
+      "empty_pool_users": 23576,
+      "empty_pool_share_of_rule_b": 0.4755,
+      "familiar_only_total_hit_slots": 5949,
+      "empty_pool_hit_slots": 1587,
+      "empty_pool_hit_share_of_fam_hits": 0.2668,
+      "partial_shortfall_fill_hits_at_k10": 0,
+      "interpretation": "Reported familiar-only NDCG@10 0.0425 is a hybrid policy (restricted pool + demand fallback), not pure ranking inside C_u* \u2229 C_hist. Empty-pool users match standalone demand and create no lift; all familiar-only lift comes from nonempty restricted pools. Docs claiming fill cannot create Rule B hits are incorrect for familiar-only (true for full B1 membership oracle)."
+    },
+    "qualitative_conclusion_unchanged": "Familiar-only << full membership oracle; much of oracle gain requires novel categories."
+  },
+  "reporting_consistency": {
+    "verdict": "HEADLINES_CONSISTENT",
+    "validation_rule_b_ndcg_at_10": {
+      "recent_30d_pos": 0.025233924691213397,
+      "exp_decay_hl30d_pos": 0.02492764463042977,
+      "recent_90d_pos": 0.02381491279105739,
+      "demand_aware_controls_match_stage_e": true
+    },
+    "minor_issues": [
+      "P4 CI upper bounds 0.000094 vs 0.000096 refer to two different contrasts",
+      "Occasional rounding truncations (0.02523 vs 0.025234)",
+      "Familiar-only fill-hit wording overstated (material interpretation issue above)"
+    ],
+    "conceptual_distinctions_required_in_closure": [
+      "category_prediction_vs_item_prediction",
+      "nonzero_score_support_vs_recommendation_coverage",
+      "oracle_policies_vs_exact_recall_ceilings",
+      "predictive_association_vs_causal_relationships",
+      "observed_review_activity_vs_purchases_and_actual_demand",
+      "static_vs_contextual_evaluation_tasks",
+      "exploratory_validation_vs_held_out_evaluation",
+      "no_unsupported_claims_about_absence_of_temporal_leakage_in_retrospective_metadata"
+    ]
+  },
+  "stop_conditions": {
+    "material_correctness_requiring_protocol_change": false,
+    "owner_review_required_before_continuing": false,
+    "proceed_to_frozen_selection_and_subsequent_round_test": true
+  }
+}

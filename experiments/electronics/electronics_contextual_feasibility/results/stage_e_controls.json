@@ -1,0 +1,24 @@
+{
+  "stage": "E",
+  "predeclared_gate": "Run shuffled/earlier-context controls only if contextual retrieval produces useful incremental results over updated global demand",
+  "gate_operationalization": {
+    "abs_macro_recall100_improvement_threshold": 0.01,
+    "require_positive_exploratory_paired_interval": true,
+    "observed_combined_vs_strongest_diff": -0.003253672299891402,
+    "observed_ci95_diff": [
+      -0.006745563196236043,
+      0.00018981128053132705
+    ],
+    "strongest_global": "exp_hl30d",
+    "gate_passed": false
+  },
+  "E1_shuffled_context": {
+    "executed": false,
+    "reason": "Stage D gate not passed; incremental fixed-budget retrieval not demonstrated"
+  },
+  "E2_earlier_context": {
+    "executed": false,
+    "reason": "Stage D gate not passed; incremental fixed-budget retrieval not demonstrated"
+  },
+  "note": "Skipping avoids expanding the milestone with control infrastructure that cannot alter the primary go/no-go on candidate retrieval. Category-level alignment is already assessed in Stage B against static and context-bag baselines."
+}
