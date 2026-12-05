@@ -12,19 +12,19 @@ Design rules
   * Every supplied hyper-parameter is passed to Spark and read back from the fitted model.
   * No random splits, no full-dataset statistics, no ranking metric on Spark predictions.
 
-Spark parameter semantics (Spark 4.0.1 ML ALS; verified empirically by
+Spark parameter semantics (Spark 4.0.1 ML ALS `computeFactors`; corroborated by
 `normal_equation_check`, which re-solves user factors from the exported item factors):
-  * Regularization is "weighted-lambda" (ALS-WR): the ridge term of every user/item solve is
-    `regParam * n`, with n = the number of (positive) ratings of that user/item, i.e. the
-    objective is  sum c_ui (p_ui - x_u.y_i)^2 + regParam * (sum_u n_u |x_u|^2 + sum_i m_i |y_i|^2).
-    This differs from the textbook unweighted `lambda (|X|^2 + |Y|^2)`; the same regParam is
-    therefore effectively stronger for heavy users/items.
-  * Explicit: c_ui = 1 on observed ratings only, p_ui = r_ui (unobserved pairs are ignored).
-  * Implicit: only rated pairs are passed; p_ui = 1 and confidence c_ui = 1 + alpha * |r_ui|
-    (r_ui = 1.0 here, so c_ui = 1 + alpha); all other pairs implicitly have p = 0, c = 1 through
-    the Gram-matrix trick (X^T X). `alpha` is inactive for explicit ALS and is never presented as
-    tuned there.
-  * Users/items with no training interaction receive no factor (implicit ALS: no positive).
+  * ALS-WR ridge is `regParam * numExplicits` (Spark source). For **implicit** ALS,
+    `numExplicits` counts only **strictly positive** encoded inputs (`rating > 0`), not
+    negatives or missing pairs. For **explicit** ALS, `numExplicits` counts **all** retained
+    observed ratings (including zero and negative residual values).
+  * Explicit: observed only; c_ui = 1, p_ui = r_ui; unobserved pairs ignored.
+  * Implicit: observed encoded inputs use p_ui = 1{r_ui > 0}, c_ui = 1 + alpha*|r_ui|;
+    unobserved pairs have p = 0, c = 1 via the Gram-matrix trick (Y^T Y). A negative input
+    therefore contributes a zero preference target with elevated confidence, and does **not**
+    increase the positive-count ALS-WR coefficient. `alpha` is inactive for explicit ALS.
+  * Users/items with no training rows receive no factor (implicit: no rows in the training
+    frame, including users with only negatives if those rows are supplied).
 """
 
 from __future__ import annotations
@@ -43,6 +43,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 import pandas as pd
+import pyarrow as pa
 import pyarrow.parquet as pq
 
 from src.evaluation.scoring import FactorArtifacts, ModelValidationError, validate_factors
@@ -548,14 +549,20 @@ def normal_equation_check(
     """Re-solve user factors in float64 from the exported item factors and compare to Spark.
 
     Each Spark ALS iteration updates the item factors first and the user factors second, so the
-    exported user factors must satisfy their (weighted-lambda) normal equations given the exported
-    item factors Y:
+    exported user factors must satisfy their ALS-WR normal equations given the exported item
+    factors Y (Spark 4.0.1 `computeFactors`):
 
-      explicit: (sum_i y_i y_i^T + lam * n_u I) x_u = sum_i r_ui y_i
-      implicit: (Y^T Y + sum_i alpha y_i y_i^T + lam * n_u I) x_u = sum_i (1 + alpha) y_i
+      explicit:
+        (sum_{i in O_u} y_i y_i^T + lam * n_u I) x_u = sum_{i in O_u} r_ui y_i
+        with n_u = |O_u| (all retained observations, including zero/negative residuals)
 
-    with n_u the number of training interactions of user u. The residual under the alternative
-    (unweighted lambda) hypothesis is reported as a discriminating control.
+      implicit:
+        (Y^T Y + sum_{i in O_u} alpha|r_ui| y_i y_i^T + lam * n_u^+ I) x_u
+          = sum_{i : r_ui > 0} (1 + alpha|r_ui|) y_i
+        with n_u^+ = |{i in O_u : r_ui > 0}| (positive encoded inputs only)
+
+    The residual under the alternative (unweighted lambda, or for implicit: total-obs count)
+    hypothesis is reported as a discriminating control.
     """
     rank = int(np.asarray(factors.user_factors).shape[1])
     vfac = np.asarray(factors.item_factors, dtype=np.float64)
@@ -573,38 +580,66 @@ def normal_equation_check(
     rng = np.random.default_rng(seed)
     users_with = np.asarray(factors.user_indices, dtype=np.int64)
     pool = rng.choice(users_with, size=min(n_users, users_with.size), replace=False)
-    # always include the heaviest and the lightest user
+    # always include the heaviest and the lightest user (by total training rows)
     extremes = [int(users_with[np.argmax(counts[users_with])]), int(users_with[np.argmin(counts[users_with])])]
     sample = np.unique(np.concatenate([pool, np.asarray(extremes)]))
 
     rel_weighted: List[float] = []
     rel_unweighted: List[float] = []
+    rel_wrong_count: List[float] = []  # implicit: total-obs count (incorrect Spark semantics)
     eye = np.eye(rank)
     for u in sample.tolist():
         lo, hi = int(starts[u]), int(starts[u + 1])
         y = vfac[irow[t_item[lo:hi]]]
-        n_u = hi - lo
+        vals = t_val[lo:hi]
+        n_obs = hi - lo
         x = np.asarray(factors.user_factors, dtype=np.float64)[urow[u]]
         if config.implicit_prefs:
-            conf1 = float(config.alpha) * np.abs(t_val[lo:hi])  # c - 1
+            conf1 = float(config.alpha) * np.abs(vals)  # c - 1
+            pos = vals > 0.0
+            n_reg = int(pos.sum())  # Spark numExplicits for implicit
             a_base = gram + (y * conf1[:, None]).T @ y
-            b = ((1.0 + conf1)[:, None] * y).sum(axis=0)
+            if n_reg:
+                b = ((1.0 + conf1[pos])[:, None] * y[pos]).sum(axis=0)
+            else:
+                b = np.zeros(rank, dtype=np.float64)
         else:
+            n_reg = n_obs  # Spark numExplicits for explicit: all observations
             a_base = y.T @ y
-            b = (t_val[lo:hi][:, None] * y).sum(axis=0)
-        for lam_n, bucket in ((config.reg_param * n_u, rel_weighted), (config.reg_param, rel_unweighted)):
+            b = (vals[:, None] * y).sum(axis=0)
+        for lam_n, bucket in (
+            (config.reg_param * n_reg, rel_weighted),
+            (config.reg_param, rel_unweighted),
+        ):
             resid = (a_base + lam_n * eye) @ x - b
-            bucket.append(float(np.linalg.norm(resid) / max(np.linalg.norm(b), 1e-12)))
+            denom = max(np.linalg.norm(b), 1e-12)
+            bucket.append(float(np.linalg.norm(resid) / denom))
+        if config.implicit_prefs and n_obs != n_reg:
+            resid_wrong = (a_base + (config.reg_param * n_obs) * eye) @ x - b
+            rel_wrong_count.append(float(np.linalg.norm(resid_wrong) / max(np.linalg.norm(b), 1e-12)))
     w, uw = np.asarray(rel_weighted), np.asarray(rel_unweighted)
-    return {
+    out: Dict[str, Any] = {
         "num_users_checked": int(sample.size),
         "relative_residual_weighted_lambda_max": float(w.max()),
         "relative_residual_weighted_lambda_median": float(np.median(w)),
         "relative_residual_unweighted_lambda_max": float(uw.max()),
         "relative_residual_unweighted_lambda_median": float(np.median(uw)),
         "weighted_lambda_semantics_confirmed": bool(w.max() < 1e-3 and np.median(uw) > 10 * np.median(w)),
-        "note": "residuals relative to |b|; factors are stored as float32 (expected residual ~1e-6)",
+        "implicit_positive_count_regularization": bool(config.implicit_prefs),
+        "note": (
+            "residuals relative to |b|; factors are float32 (expected residual ~1e-6). "
+            "Implicit ALS-WR uses positive-count n^+; explicit uses all observation counts."
+        ),
     }
+    if rel_wrong_count:
+        wc = np.asarray(rel_wrong_count)
+        out["relative_residual_total_obs_count_max"] = float(wc.max())
+        out["relative_residual_total_obs_count_median"] = float(np.median(wc))
+        # When negatives exist, total-obs counting should fit worse than positive-count
+        out["positive_count_fits_better_than_total_obs_count"] = bool(
+            float(np.median(w)) < float(np.median(wc))
+        )
+    return out
 
 
 def explicit_train_rmse(factors: FactorArtifacts, train: Dict[str, np.ndarray], history: HistoryArtifacts) -> Dict[str, float]:
@@ -869,6 +904,183 @@ def train_and_export_one(
     return manifest
 
 
+def train_and_export_custom(
+    spark: Any,
+    config: AlsConfig,
+    history: HistoryArtifacts,
+    snapshot_id: str,
+    benchmark_id: str,
+    factors_root: Path,
+    train_user_idx: np.ndarray,
+    train_item_idx: np.ndarray,
+    train_value: np.ndarray,
+    representation: str,
+    artifact_id: Optional[str] = None,
+    repo_root: Optional[Path] = None,
+    protocol_dir: Optional[Path] = None,
+    allow_final: bool = False,
+    staging_dir: Optional[Path] = None,
+) -> Dict[str, Any]:
+    """Train ALS from an explicit (user, item, value) matrix (Signed / residual encodings).
+
+    Does not require the matrix to match history_positives or history_interactions; indices
+    must lie in the frozen history mapping. `artifact_id` overrides the output directory name
+    when the Spark config_id would collide with another representation (e.g. Signed vs Binary).
+    """
+    from pyspark.sql import functions as F
+
+    assert_training_snapshot(snapshot_id, allow_final)
+    assert_als_namespace_isolated(snapshot_id, factors_root, protocol_dir)
+    u = np.asarray(train_user_idx, dtype=np.int64)
+    i = np.asarray(train_item_idx, dtype=np.int64)
+    v = np.asarray(train_value, dtype=np.float64)
+    if not (u.shape == i.shape == v.shape) or u.ndim != 1 or u.size == 0:
+        raise ModelValidationError("Custom training arrays must be equal-length non-empty 1-D")
+    if not np.isfinite(v).all():
+        raise ModelValidationError("Custom training values contain non-finite entries")
+    if int(u.min()) < 0 or int(u.max()) >= history.num_users or int(i.min()) < 0 or int(i.max()) >= history.num_items:
+        raise ModelValidationError("Custom training indices outside snapshot mapping")
+    keys = u * np.int64(history.num_items) + i
+    if np.unique(keys).size != keys.size:
+        raise ModelValidationError("Duplicate (user, item) pairs in custom training input")
+
+    aid = artifact_id or config.config_id
+    out_dir = Path(factors_root) / snapshot_id / benchmark_id / aid
+    out_dir.mkdir(parents=True, exist_ok=False)
+    timings: Dict[str, float] = {}
+    t_all = time.perf_counter()
+
+    train_arrays = {"user_idx": u, "item_idx": i, "value": v}
+    expected_cov = expected_factor_coverage(history, train_arrays)
+    input_summary: Dict[str, Any] = {
+        "family": config.family,
+        "representation": representation,
+        "artifact_id": aid,
+        "source": "custom_training_arrays",
+        "num_rows": int(u.size),
+        "num_users": int(np.unique(u).size),
+        "num_items": int(np.unique(i).size),
+        "value_min": float(v.min()),
+        "value_max": float(v.max()),
+        "value_mean": float(v.mean()),
+        "num_positive_values": int((v > 0).sum()),
+        "num_negative_values": int((v < 0).sum()),
+        "num_zero_values": int((v == 0).sum()),
+    }
+    timings["input_validation"] = 0.0
+
+    stage = Path(staging_dir) if staging_dir is not None else out_dir / "_spark_input"
+    stage.mkdir(parents=True, exist_ok=True)
+    pq.write_table(
+        pa.table(
+            {
+                "user_idx": pa.array(u.astype(np.int32), type=pa.int32()),
+                "item_idx": pa.array(i.astype(np.int32), type=pa.int32()),
+                "rating": pa.array(v.astype(np.float32), type=pa.float32()),
+            }
+        ),
+        stage / "part-0.parquet",
+    )
+    df = (
+        spark.read.parquet(str(stage))
+        .select(
+            F.col("user_idx").cast("int").alias("user_idx"),
+            F.col("item_idx").cast("int").alias("item_idx"),
+            F.col("rating").cast("float").alias("rating"),
+        )
+    )
+    estimator = build_als(config)
+    assert_params_respected(config, read_back_params(estimator))
+
+    t0 = time.perf_counter()
+    model = estimator.fit(df)
+    timings["fit"] = time.perf_counter() - t0
+    effective = read_back_params(model)
+    assert_params_respected(config, effective)
+    if int(model.rank) != config.rank:
+        raise ModelValidationError(f"Fitted model rank {model.rank} != configured {config.rank}")
+    res_after_fit = resource_snapshot(spark)
+
+    t0 = time.perf_counter()
+    factors = export_factors(model, history, snapshot_id, allow_final)
+    timings["export"] = time.perf_counter() - t0
+
+    t0 = time.perf_counter()
+    coverage = check_factor_coverage(factors, expected_cov)
+    spark_agreement = spark_prediction_agreement(spark, model, factors, history)
+    normal_eq = normal_equation_check(factors, config, train_arrays, history)
+    extra_diag: Dict[str, Any] = {}
+    if config.family == FAMILY_EXPLICIT:
+        extra_diag["train_fit"] = explicit_train_rmse(factors, train_arrays, history)
+    timings["verification"] = time.perf_counter() - t0
+
+    factor_path = out_dir / FACTORS_FILE
+    t0 = time.perf_counter()
+    digest = save_factors_once(factors, factor_path)
+    timings["write_factors"] = time.perf_counter() - t0
+    reloaded = load_factors(factor_path, digest)
+    round_trip_exact = bool(
+        np.array_equal(reloaded.user_indices, factors.user_indices)
+        and np.array_equal(reloaded.item_indices, factors.item_indices)
+        and np.array_equal(reloaded.user_factors, factors.user_factors)
+        and np.array_equal(reloaded.item_factors, factors.item_factors)
+    )
+    if not round_trip_exact:
+        raise ModelValidationError("Factor artifact round trip is not exact")
+    timings["total"] = time.perf_counter() - t_all
+
+    dataset_fp = None
+    if protocol_dir is not None:
+        mp = Path(protocol_dir) / "dataset_manifest.json"
+        if mp.exists():
+            dataset_fp = json.loads(mp.read_text()).get("dataset_fingerprint_sha256")
+
+    manifest = {
+        "status": "ok",
+        "benchmark_id": benchmark_id,
+        "config": {**config.to_dict(), "artifact_id": aid, "representation": representation},
+        "snapshot_id": snapshot_id,
+        "mapping_version": history.mapping_version,
+        "dataset_fingerprint": dataset_fp,
+        "cutoff_unix": history.cutoff_unix,
+        "training_input": input_summary,
+        "trained_on": "custom Train-only encoding (no evaluation/ files read)",
+        "effective_spark_params": effective,
+        "fixed_settings": FIXED_ALS_SETTINGS,
+        "factor_dimensions": {
+            "rank": int(np.asarray(factors.user_factors).shape[1]),
+            "num_user_factors": int(np.asarray(factors.user_indices).size),
+            "num_item_factors": int(np.asarray(factors.item_indices).size),
+            "dtype": "float32",
+        },
+        "factor_coverage": coverage,
+        "factor_norms": {
+            "user_norm_mean": float(np.linalg.norm(np.asarray(factors.user_factors, dtype=np.float64), axis=1).mean()),
+            "item_norm_mean": float(np.linalg.norm(np.asarray(factors.item_factors, dtype=np.float64), axis=1).mean()),
+            "user_abs_max": float(np.abs(factors.user_factors).max()),
+            "item_abs_max": float(np.abs(factors.item_factors).max()),
+            "n_exact_zero_user_factors": int(np.sum(np.all(np.asarray(factors.user_factors) == 0, axis=1))),
+            "n_exact_zero_item_factors": int(np.sum(np.all(np.asarray(factors.item_factors) == 0, axis=1))),
+        },
+        "validation": {
+            "factors_pass_validate_factors": True,
+            "spark_prediction_agreement": spark_agreement,
+            "normal_equation_check": normal_eq,
+            "artifact_round_trip_exact": round_trip_exact,
+            **extra_diag,
+        },
+        "artifact": {"factors_file": FACTORS_FILE, "factors_sha256": digest, "factors_bytes": factor_path.stat().st_size},
+        "timings_sec": {k: round(v, 3) for k, v in timings.items()},
+        "resources_after_fit": res_after_fit,
+        "resources_end": resource_snapshot(spark),
+        "environment": spark_environment(spark),
+        **_collect_git_provenance(repo_root),
+        "created_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+    }
+    write_manifest_once(out_dir / TRAIN_MANIFEST_FILE, manifest)
+    return manifest
+
+
 def record_failure(
     config: AlsConfig, snapshot_id: str, benchmark_id: str, factors_root: Path, exc: BaseException,
     elapsed: float, repo_root: Optional[Path] = None,
@@ -992,5 +1204,6 @@ __all__ = [
     "save_factors_once",
     "spark_prediction_agreement",
     "train_and_export_one",
+    "train_and_export_custom",
     "validate_training_input",
 ]
