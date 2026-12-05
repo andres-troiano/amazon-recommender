@@ -1,0 +1,629 @@
+{
+  "stage": "5",
+  "title": "Scientific report publication",
+  "source_git_at_publication": "d70959a9293fff49da628e6366d74198f0e41f47",
+  "published_at_utc": "20261205T024912Z",
+  "source_root": "docs/local",
+  "dest_root": "docs/research",
+  "policy": "Copy and lightly edit existing scientific reports; keep docs/local originals unchanged; exclude Cursor/coordination/plans/pre_* copies.",
+  "reports": [
+    {
+      "source_private_relpath": "docs/local/evaluation_protocol.md",
+      "public_relpath": "docs/research/evaluation_protocol.md",
+      "classification": "current_methodology",
+      "status": "current",
+      "source_sha256": "8f0d66d596f0db8edfa7a79b9f6b3f1520232c03febd55ce70d0603f8b878649",
+      "public_sha256": "1d69ace321b3fbad59e408cfc852329e319c49cb947efaf68924bf82045809bd",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Reframe as applicable historical protocol; strip process-only phrasing if present",
+        "Rewrite experiment links to public trees"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/movielens_1m_protocol_addendum.md",
+      "public_relpath": "docs/research/movielens_1m_protocol_addendum.md",
+      "classification": "current_methodology",
+      "status": "current",
+      "source_sha256": "2f272b6b8758bf0d84332537eab17d9eae301369895a4e95e051db1c62cb3b88",
+      "public_sha256": "c851c85257a4cfa2b4ada2b50b28992fa9b1cea68f1f968855c9e36df87a70cc",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Remove owner-approval phrasing",
+        "Rewrite links to public trees"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/electronics_final_experimental_closure.md",
+      "public_relpath": "docs/research/electronics_final_closure.md",
+      "classification": "current_closure",
+      "status": "current",
+      "source_sha256": "a8cd12c6b6dcc9258b576ea4f6a4e47ed87a87a62088a53d53de5448a3650b9a",
+      "public_sha256": "74628d30059095fa4dac30ff4b65abfa963d88adcd200791270ba3174610229e",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Remove MovieLens-unauthorized / untouched staleness",
+        "Remove Owner stop / process language",
+        "Clarify M2b vs subsequent-round / Test reuse",
+        "Rewrite links to experiments/ and sibling reports"
+      ],
+      "scientific_corrections": [
+        "Removed stale \u201cMovieLens not authorized in this milestone\u201d; pointed to public MovieLens closure.",
+        "Removed \u201cMovieLens remains untouched and unauthorized\u201d.",
+        "Clarified unevaluated-methods row regarding MovieLens.",
+        "Added publication note distinguishing M2b, subsequent round, and Test reuse."
+      ]
+    },
+    {
+      "source_private_relpath": "docs/local/movielens_final_experimental_closure.md",
+      "public_relpath": "docs/research/movielens_final_closure.md",
+      "classification": "current_closure",
+      "status": "current",
+      "source_sha256": "ed7ba132ecf328970fd5af26b46e7483fb12ca3dbbd3687a7eb5148e9d389fa2",
+      "public_sha256": "20635797281d9a7fa475b005af7632a630c8ab621b83cb44ab52d675c8451bf2",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Apply corrections 1\u20134",
+        "Remove \u00a714 owner decisions",
+        "Rewrite links to experiments/ and sibling reports"
+      ],
+      "scientific_corrections": [
+        "Correction 1: ~19 s is freeze\u2192scoring; declaration\u2192scoring \u2248102 s.",
+        "Correction 2: added refined three-seed ~35% fine-strata permutation alongside pilot ~43%.",
+        "Correction 3: added ~17.1-day median last-history\u2192first-Validation-positive gap (Rule B n=509).",
+        "Correction 4: replaced \u22120.0000 UCB with \u22120.000021 and clarified non-zero upper bound."
+      ]
+    },
+    {
+      "source_private_relpath": "docs/local/m0_1_data_audit_report.md",
+      "public_relpath": "docs/research/electronics/m0_1_data_audit_report.md",
+      "classification": "historical_scientific",
+      "status": "historical",
+      "source_sha256": "8c7386ed0e15d1d551ae4a33f2e3d1a38430614d953475a4d0d61fce12994073",
+      "public_sha256": "29f6b53d22f20888a6ed371508ed41cb0d05fe6df121840e4d0c1045a3ba35cb",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Strip env TODOs / process notes where present",
+        "Link to experiments/electronics/m0_1"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m1_2_completion_report.md",
+      "public_relpath": "docs/research/electronics/m1_2_completion_report.md",
+      "classification": "historical_scientific",
+      "status": "historical",
+      "source_sha256": "0ed64098b0edda9be398a0c6387181cd1a3f99bc5ad2b3d2d8d99fc05d2627a3",
+      "public_sha256": "c4a53fc6591a12cd48d1fd98f37898baeba403ac2e7521c49702992b27e4c238",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Public path rewrites"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m1_2/tables.md",
+      "public_relpath": "docs/research/electronics/m1_2_tables.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "515f13286415fd41d4b69151eb2576b7bc43d461add5c04a5aca8fa86c7d2437",
+      "public_sha256": "39ca9b7e1b461cdc44f656a4816ad864e1d355e7cbdcd9d5d7b66416e8e51045",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix tables; path rewrites"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_completion_report.md",
+      "public_relpath": "docs/research/electronics/m2a_completion_report.md",
+      "classification": "historical_scientific",
+      "status": "historical",
+      "source_sha256": "3da9392fcc2b9792fc6b9aefdbcd86467eb457c4c05baa6d9a0b7e591043d47d",
+      "public_sha256": "5329cc6be58cc4db31cde3150d30633b1f02c11d97e7acd532f0bce339803875",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Public path rewrites"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a/tables.md",
+      "public_relpath": "docs/research/electronics/m2a_tables.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "229b8899bd5c695bc80693fe78146ffcf5baf1dbaa3f73dd8430cbeac3b61ed7",
+      "public_sha256": "6985ad010159438e40d60be275151eb018191ef8f65fdb1df49d8893a45e4357",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix tables"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_1_completion_report.md",
+      "public_relpath": "docs/research/electronics/m2a_1_completion_report.md",
+      "classification": "historical_scientific",
+      "status": "historical",
+      "source_sha256": "67392683748d1db3a2c1a33afb1c841f8c8aa44a6ff93c52fc46a12e09db231c",
+      "public_sha256": "54cb7531819cec9c3be08136f9eb227049430067dc336a548ab71f99d9e6f418",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Public path rewrites"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2_completion_report.md",
+      "public_relpath": "docs/research/electronics/m2a_2_completion_report.md",
+      "classification": "historical_scientific",
+      "status": "historical",
+      "source_sha256": "c931791c7e5b9154b01052939dd4dfcb1f701dd93cf0a32b2907bb7487b3b863",
+      "public_sha256": "c184c6d79395162ab025370458c3f4c20a58e071e6eccb1edcbe01ed127d3b3b",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Public path rewrites"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_3_completion_report.md",
+      "public_relpath": "docs/research/electronics/m2a_3_completion_report.md",
+      "classification": "historical_scientific",
+      "status": "historical",
+      "source_sha256": "160ab5d7779482791d5778ae8015fdd7ea930600863c54126b6d2ca6a59700c7",
+      "public_sha256": "e789bbf35fdc292a284792a09c9e93a697e31076d840dd963cbdcf13f4c2b842",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Public path rewrites"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_3/tables/m2a3_tables.md",
+      "public_relpath": "docs/research/electronics/m2a_3_tables.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "91e6d6df17cdd63aa6a0b76d150ca902c5437771259fbf270adf0b6dce6df6a2",
+      "public_sha256": "ef00878ad95cb389438c207206a5fe02f4e68dc34c34b0ba17bc5c068b80532e",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix tables"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_4_completion_report.md",
+      "public_relpath": "docs/research/electronics/m2a_4_completion_report.md",
+      "classification": "historical_scientific",
+      "status": "historical",
+      "source_sha256": "4797e6c145e6d482067c0cd2ef6f91806969c7435eaf1dd2bd66660788a25762",
+      "public_sha256": "c71834eca62a4901feec32cd3e5a67247af358e1bf8b5f60b57d88dd54a39f8c",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Public path rewrites"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_4/tables/m2a4_tables.md",
+      "public_relpath": "docs/research/electronics/m2a_4_tables.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "efebee1344c4f6461c1cb024a09bb18a1bd699d4244572be1bc1b7f85bc9cd5c",
+      "public_sha256": "d87e94ca3b3393ce96e54f2bee383d44f5f4a6f2ed32aa58344ab32dbc417d48",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix tables"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2b_completion_report.md",
+      "public_relpath": "docs/research/electronics/m2b_completion_report.md",
+      "classification": "historical_scientific",
+      "status": "historical",
+      "source_sha256": "fbe56bd2b2e91a5c24d5b72b0b06504ccae4891a958039a42244ebf27c7a39d5",
+      "public_sha256": "c5074b659b03620d4288749f94f2e5257731c7a4dbe9690215ce14431feefe29",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Label as original CF Test benchmark (pre-reformulation selection context)",
+        "Remove defer-publication notes",
+        "Rewrite figure links"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2b/results/analysis_tables.md",
+      "public_relpath": "docs/research/electronics/m2b_analysis_tables.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "53c4a42ddaac16d1fc9fe01b0d844f66e1f3c6db047fe71a5212359d7f62c6a0",
+      "public_sha256": "15ca817bff98b4a54419fdb389383db6e7dfa6bf2b1b488b07624c3c2a49f919",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix tables"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/amazon_electronics_experimental_closure.md",
+      "public_relpath": "docs/research/electronics/amazon_electronics_experimental_closure.md",
+      "classification": "historical_superseded_closure",
+      "status": "historical",
+      "source_sha256": "19078a020648bdddf893633a18e9fd8e531450c67794dccb53fb36c50ebd71f7",
+      "public_sha256": "344e0ed3e9aa62572e38eff11b92472c723f6729500da9786756dc2f4306c763",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Explicit historical label: pre-reformulation 90d popularity era",
+        "Do not present as current Electronics selection"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/electronics_reformulation_signal_discovery_report.md",
+      "public_relpath": "docs/research/electronics/electronics_reformulation_signal_discovery_report.md",
+      "classification": "study_report",
+      "status": "current_chain",
+      "source_sha256": "e82cdf669e6e057d1d2b22d4c847c5612891251e21955dabbd482bade327debb",
+      "public_sha256": "c979870d3706580669642e2d04c8d8b644da8181dcc92986a25dde21767c9bba",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Rewrite figure/namespace links",
+        "Strip gitignore/process asides"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/electronics_demand_aware_personalization_report.md",
+      "public_relpath": "docs/research/electronics/electronics_demand_aware_personalization_report.md",
+      "classification": "study_report",
+      "status": "current_chain",
+      "source_sha256": "6c4a13db39576b7cdde138a06cb00f758dd1c48f9e6026754df11b1dcc820d40",
+      "public_sha256": "f353612504abcc528622bb862b2fe296d7ab1572c2bf6009ef6f0172940db476",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Rewrite figure/namespace links"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/electronics_category_to_item_headroom_report.md",
+      "public_relpath": "docs/research/electronics/electronics_category_to_item_headroom_report.md",
+      "classification": "study_report",
+      "status": "current_chain",
+      "source_sha256": "950cc7980b0f38dc7d316ff2cc87da30a57adebef96dccf34a898372f7aa755c",
+      "public_sha256": "33437e15b503dfe568b1b50e8c96cc5b3d90338e2d95dcbfbc7ffa7faa6b416c",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Rewrite figure/namespace links"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/electronics_contextual_feasibility_report.md",
+      "public_relpath": "docs/research/electronics/electronics_contextual_feasibility_report.md",
+      "classification": "study_report",
+      "status": "current_chain",
+      "source_sha256": "b8ce2ef6056156b7928d322f58d53e33e394c3915188b0d52eff91f31e2d59ec",
+      "public_sha256": "d747ffe7366f0d3ba05f08ef1bdfc08bbb12c30efb88f207df1ebec194c2570c",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Rewrite figure/namespace links"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m5_1_movielens_pilot_report.md",
+      "public_relpath": "docs/research/movielens/m5_1_movielens_pilot_report.md",
+      "classification": "historical_scientific",
+      "status": "historical",
+      "source_sha256": "159839759f99bb5af58abb91ed265fe95bf8d05b66484edd8fe70b3479c5adfa",
+      "public_sha256": "5ef69cfc647d03bfecef67868a24f084bd48ab421a5f61801d72ea1ed6723a12",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Rewrite figure and path links",
+        "Preserve pilot findings"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/movielens_feedback_representation_design_report.md",
+      "public_relpath": "docs/research/movielens/movielens_feedback_representation_design_report.md",
+      "classification": "study_report",
+      "status": "current_chain",
+      "source_sha256": "18178859893b61eb0c1db86477c392662865658f27bc26dc7f291c37dc4a65b4",
+      "public_sha256": "a01af46516496f2d5df3567cdc959058f387ededb9167da7087fb1c7646c23cd",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Remove Owner decision / Owner stop sections",
+        "Rewrite links"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/movielens_feedback_representation_benchmark_report.md",
+      "public_relpath": "docs/research/movielens/movielens_feedback_representation_benchmark_report.md",
+      "classification": "study_report",
+      "status": "current_chain",
+      "source_sha256": "35211a62d0abd893ce7530750cc14b224491b6d0d8ac7a3223aa361af15bd044",
+      "public_sha256": "a7337579e69b6310fb99ededa016a1adfb7e4472fe93849e2c77ab1ec78f1728",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Remove owner-process phrasing",
+        "Rewrite links"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/movielens_personalization_shrinkage_report.md",
+      "public_relpath": "docs/research/movielens/movielens_personalization_shrinkage_report.md",
+      "classification": "study_report",
+      "status": "current_chain",
+      "source_sha256": "ff0389d2ecc906d1ea79852ae75043fe20731362d2cf4109bce5ca668b6af222",
+      "public_sha256": "86b4e71bf700147d3345b980abc3951feef495342decaa0c1344eb16ddc19c7b",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Rewrite figure links"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/01_ranking_all_configs.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/01_ranking_all_configs.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "15d8b1bfef3338ef6598e2f4d2bcb221fda761f4f7f84eff6c3a07ec54ca81b6",
+      "public_sha256": "7e54d47d15fb98d5d5561c9a463214312ace1d09bfef72a4b3f8f62a79867323",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/02_all_metrics_k5_10_20.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/02_all_metrics_k5_10_20.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "47d4aeb37742d60759f4adabd2a79580b20d5e752c70c91b39ef45a168c3e3d9",
+      "public_sha256": "1eb613a5adae549a70e242199b37cf0fb9c391665692a2096df964973a349f01",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/03_vs_canonical_m2a.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/03_vs_canonical_m2a.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "a1b8df57b89c37c275dcc2be7e21b85a966abab798d7e77116d4481cb06042ad",
+      "public_sha256": "cacf0a066f657a0acabe8f1ab710c6cca891b2c72c9a3527c768ad75ff16bdd7",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/04_objective_decomposition.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/04_objective_decomposition.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "7853c0c90fd480e6381ac272a6faf9c15f446324fe0c8796fbc2fb3749afd8eb",
+      "public_sha256": "22c0bc331395300991112bf495c612597a052b1ee85c75ea68eb7a15d094c930",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/05_norms_and_stationarity.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/05_norms_and_stationarity.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "31b92111d879c6f75936309d117db145af5925d5b99e5ccb30b17d99015a7117",
+      "public_sha256": "f2a9babe5c5949c7b3be1f94827f97b097a22bed3b0c848840302ecaf65a4d2d",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/06_score_distribution_and_generalization.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/06_score_distribution_and_generalization.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "1931c252f8d42e2fe9aae44a08684d4f51ac7fe8667bcfe47924a9d733bbb9c8",
+      "public_sha256": "18fdb6f3d99650145bef2b25783b50b855909802b9f681c2c69a7db0d2a74fe0",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/07_convergence_and_rank_vs_anchor.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/07_convergence_and_rank_vs_anchor.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "10eac6e45cd7d2edd00f3d82a78953c7e0e574f6a0c877138e03a2733f59950c",
+      "public_sha256": "45d6acc970fa3d4cf1d9dccf021b6e717b8b12debcd70e8100e41ea1b911a94a",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/08_alpha_by_reg_ndcg10_rank64_it10.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/08_alpha_by_reg_ndcg10_rank64_it10.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "ecdb91aa2f73d751e8824b303f3ab7fd9e5888521823c63d8161cb741c5fe9dd",
+      "public_sha256": "390a322193031ba2b05c93bd1ebae40f3e10466630af90673fa7b2d937dcf41d",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/09_item_tiers_target_recall_slot_share.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/09_item_tiers_target_recall_slot_share.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "d696a6f52fbf994e105312c21fe483ac31d84e01c8f16343084f60ba3f1ecc25",
+      "public_sha256": "7e8a4518abe6d9ff5b67da6463868ba7b25d942ab1b907086c5655e1531b7e29",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/10_activity_segments_ndcg10.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/10_activity_segments_ndcg10.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "4cd801d1d3df3ceca9a71cadddee29fe93abe9b854ad1a271199d5a5587f4ef0",
+      "public_sha256": "44e28f328325af15268980f2200a3ea047a8dc537146d4a443ee89138ce26653",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/11_fallback_counts_K10.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/11_fallback_counts_K10.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "27b8a6bc33629e20649002d1ab6f900cd25fc4c60d58a3db08b2462f16d31529",
+      "public_sha256": "8828a6fe1a5cebb03972f6167ee090b8f18040d517b1f3bfa5e78e1474907fba",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/12_costs.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/12_costs.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "e09307c8cefeab7e3036349bb6f6548b45b7314d40a55695c1f4218aff82332f",
+      "public_sha256": "236d0005a63a9d75ecd5b5cd51251ff59fa57d8f3f0e5434089e84da191e39fe",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/13_numerical_verification.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/13_numerical_verification.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "3a8c6b1cf0863f3b6cfb7cb5d056cbcbcb94a2cd90967d56d3d564c11721a5f6",
+      "public_sha256": "a8d6f4ff880fb71d08c2637b048ad0048424540c8af9bc8319c0741dd8193561",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    },
+    {
+      "source_private_relpath": "docs/local/m2a_2/tables/14_exploratory_bootstrap.md",
+      "public_relpath": "docs/research/electronics/m2a_2_tables/14_exploratory_bootstrap.md",
+      "classification": "historical_appendix",
+      "status": "historical",
+      "source_sha256": "5b19ecd41cfc91932f33b3411541fbd4ae2bb80958350b77a86072f1044710cf",
+      "public_sha256": "dbe2860501078b2ba160be1b19d6975c6bc4d212a599e9b7b40c4ce6131d1d55",
+      "byte_identical": false,
+      "editorial_changes": [
+        "Appendix table pack from M2a.2"
+      ],
+      "scientific_corrections": []
+    }
+  ],
+  "excluded": [
+    {
+      "src": "m1_1_implementation_plan.md",
+      "reason": "Implementation / owner-confirmation plan"
+    },
+    {
+      "src": "repository_audit.md",
+      "reason": "Interview/repo hygiene audit; absolute paths"
+    },
+    {
+      "src": "m0_0_environment_report.md",
+      "reason": "Environment smoke; absolute paths; low scientific value"
+    },
+    {
+      "src": "m1_1a_completion_report.md",
+      "reason": "Engineering completion / coordination"
+    },
+    {
+      "src": "m1_1b_completion_report.md",
+      "reason": "Engineering completion / coordination"
+    },
+    {
+      "src": "electronics_final_experimental_closure/results/preservation_inventory.md",
+      "reason": "Hygiene inventory"
+    },
+    {
+      "src": "m2b/report_template.md",
+      "reason": "Scaffold template"
+    },
+    {
+      "src": "m1_2/pre_m2a_label_fix/m1_2_completion_report.md",
+      "reason": "Superseded pre_* incorrect copy"
+    },
+    {
+      "src": "m1_2/pre_m2a_label_fix/tables.md",
+      "reason": "Superseded pre_* incorrect copy"
+    },
+    {
+      "src": "m2a_1/pre_m2a2_corrections/m2a_1_completion_report.md",
+      "reason": "Superseded pre_* incorrect copy"
+    },
+    {
+      "src": "m2a_3/pre_m2a3_corrections/m2a_2_completion_report.md",
+      "reason": "Superseded pre_* incorrect copy"
+    }
+  ],
+  "navigation": "docs/research/README.md",
+  "scientific_corrections_summary": {
+    "movielens_final_closure": [
+      "Correction 1: ~19 s is freeze\u2192scoring; declaration\u2192scoring \u2248102 s.",
+      "Correction 2: added refined three-seed ~35% fine-strata permutation alongside pilot ~43%.",
+      "Correction 3: added ~17.1-day median last-history\u2192first-Validation-positive gap (Rule B n=509).",
+      "Correction 4: replaced \u22120.0000 UCB with \u22120.000021 and clarified non-zero upper bound."
+    ],
+    "electronics_final_closure": [
+      "Removed stale \u201cMovieLens not authorized in this milestone\u201d; pointed to public MovieLens closure.",
+      "Removed \u201cMovieLens remains untouched and unauthorized\u201d.",
+      "Clarified unevaluated-methods row regarding MovieLens.",
+      "Added publication note distinguishing M2b, subsequent round, and Test reuse."
+    ]
+  },
+  "counts": {
+    "published_reports": 40,
+    "excluded": 11,
+    "byte_identical": 0,
+    "edited": 40
+  },
+  "post_publication_link_fix": {
+    "markdown_links_checked": true,
+    "missing_links": 0,
+    "note": "Relative experiments/ links rewritten to repo-root-relative paths from each report location."
+  },
+  "updated_at_utc": "20261205T024936Z"
+}
