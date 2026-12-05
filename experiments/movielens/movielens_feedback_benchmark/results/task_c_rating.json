@@ -1,0 +1,88 @@
+{
+  "task_c": {
+    "global_mean": {
+      "snapshot_id": "ml1m_dev_train_to_val",
+      "num_pairs": 25718,
+      "clip_range": [
+        1.0,
+        5.0
+      ],
+      "rmse": 1.1046588057063234,
+      "mae": 0.915688237545141,
+      "clipped_prediction_fraction": 0.0,
+      "rmse_unclipped": 1.1046588057063234,
+      "mae_unclipped": 0.915688237545141
+    },
+    "E0": {
+      "snapshot_id": "ml1m_dev_train_to_val",
+      "num_pairs": 25718,
+      "clip_range": [
+        1.0,
+        5.0
+      ],
+      "rmse": 0.9033360203532099,
+      "mae": 0.7037747496156695,
+      "clipped_prediction_fraction": 0.001710863986313088,
+      "rmse_unclipped": 0.9034020995277315,
+      "mae_unclipped": 0.7039822014490341
+    },
+    "E1": {
+      "snapshot_id": "ml1m_dev_train_to_val",
+      "num_pairs": 25718,
+      "clip_range": [
+        1.0,
+        5.0
+      ],
+      "rmse": 0.8968641634608835,
+      "mae": 0.6989963665627628,
+      "clipped_prediction_fraction": 0.001710863986313088,
+      "rmse_unclipped": 0.8969305879188232,
+      "mae_unclipped": 0.6992006052456382
+    },
+    "E2": {
+      "snapshot_id": "ml1m_dev_train_to_val",
+      "num_pairs": 25718,
+      "clip_range": [
+        1.0,
+        5.0
+      ],
+      "rmse": 0.8966381817790825,
+      "mae": 0.6988269579509293,
+      "clipped_prediction_fraction": 0.001710863986313088,
+      "rmse_unclipped": 0.896704583792412,
+      "mae_unclipped": 0.6990310342820053
+    }
+  },
+  "bootstrap": {
+    "E1_vs_E0": {
+      "n_users": 541,
+      "n_pairs": 25718,
+      "n_replicates": 2000,
+      "seed": 42,
+      "rmse_a": 0.8968641634608835,
+      "rmse_b": 0.9033360203532099,
+      "obs_rmse_diff": -0.006471856892326433,
+      "ci95_rmse_diff": [
+        -0.010222104140573413,
+        -0.003723568923084915
+      ]
+    },
+    "E2_vs_E0": {
+      "n_users": 541,
+      "n_pairs": 25718,
+      "n_replicates": 2000,
+      "seed": 42,
+      "rmse_a": 0.8966381817790825,
+      "rmse_b": 0.9033360203532099,
+      "obs_rmse_diff": -0.006697838574127424,
+      "ci95_rmse_diff": [
+        -0.01060500976095143,
+        -0.0038330388261837074
+      ]
+    },
+    "clip_range": [
+      1.0,
+      5.0
+    ]
+  }
+}

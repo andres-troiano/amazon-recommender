@@ -1,0 +1,19 @@
+{
+  "gamma1_ndcg10": 0.1343110678554796,
+  "gamma0_ndcg10": 0.13511756691592314,
+  "gamma1_auc": 0.7631957336240417,
+  "gamma0_auc": 0.7192045421937316,
+  "hist_ndcg_S1": 0.1343110678554796,
+  "hist_ndcg_item_mean": 0.13511756691592314,
+  "hist_auc_S1": 0.7631957336240417,
+  "hist_auc_item_mean": 0.7192045421937316,
+  "ndcg_g1_abs_diff_vs_hist": 0.0,
+  "ndcg_g0_abs_diff_vs_hist": 0.0,
+  "auc_g1_abs_diff_vs_hist": 0.0,
+  "auc_g0_abs_diff_vs_hist": 0.0,
+  "list_agreement_note": "Endpoints rescored with same infrastructure; compare metrics to historical.",
+  "ndcg_endpoints_ok": true,
+  "auc_endpoints_ok": true,
+  "gamma1_user_factors_identical": true,
+  "gamma0_all_rows_equal_xbar": true
+}

@@ -1,0 +1,24 @@
+{
+  "gate": "Stage A \u2014 M5.0 Dataset Integration and Feasibility",
+  "evaluated_at_utc": "2026-12-04T21:07:17Z",
+  "gate_passed": true,
+  "checks": {
+    "data_contract_satisfied": true,
+    "temporal_partitioning_valid": true,
+    "evaluation_populations_sufficient": true,
+    "namespaces_isolated": true,
+    "audit_matches_spark_etl_exact": true,
+    "test_snapshot_untouched_by_models": true
+  },
+  "electronics_preservation": {
+    "expected_files": 406,
+    "checked_files": 406,
+    "missing": [],
+    "mismatches": [],
+    "all_unchanged": true
+  },
+  "snapshot_mapping_versions": {
+    "ml1m_dev_train_to_val": "29ba19b81fedab0b34b37a1a5f004cc50139a8a327af311e16fb9858686945fc",
+    "ml1m_final_trainval_to_test": "e3eda88e91db63dcca0b8d483e15c96a3fef914c47dd613501eb01aecc78d5ff"
+  }
+}

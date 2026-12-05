@@ -1,0 +1,19 @@
+{
+  "frozen_at_utc": "2026-12-05T01:38:16Z",
+  "experiment_id": "ML1M_FE_20261205T013653Z_df498848",
+  "artifacts": {
+    "global_mean": "artifacts/movielens_1m/final_evaluation/bias/ml1m_final_trainval_to_test/ML1M_FE_20261205T013653Z_df498848/global_mean.json",
+    "E0_bias": "artifacts/movielens_1m/final_evaluation/bias/ml1m_final_trainval_to_test/ML1M_FE_20261205T013653Z_df498848/E0_bias.npz",
+    "E0_bias_sha256": "b2a236407f6cd5cb8bac2e7f49bbb0cb83c9f7679901561b4abf99e2212aed67",
+    "residuals": "artifacts/movielens_1m/final_evaluation/residuals/ml1m_final_trainval_to_test/ML1M_FE_20261205T013653Z_df498848/trainval_residuals.parquet",
+    "S1_xbar": "artifacts/movielens_1m/final_evaluation/bias/ml1m_final_trainval_to_test/ML1M_FE_20261205T013653Z_df498848/S1_xbar.npy",
+    "factors": {
+      "B0": "c4f8272438577e9a80903a5839f8cbcd47c536a4662b0bb9f5027b139edbbffb",
+      "B1": "2d59dc1fc6978a14ccbcee3fb0c421f73e42f1ee50235f6fe67334138209da47",
+      "S1": "8aad3d5549cf7c0e3a19ee371e3c29f96995182c80bbbbfc2948a286e2e2e67a",
+      "E2": "4ce120a3ea80c080e25cd2d3fa86f425aa5d1ec24620e70c976d33da182e997f"
+    }
+  },
+  "ready_for_phase_C": true,
+  "note": "Freeze precedes Test scoring. No model parameters may change after this point."
+}

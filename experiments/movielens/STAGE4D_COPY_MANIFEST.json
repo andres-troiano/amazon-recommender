@@ -1,0 +1,783 @@
+{
+  "stage": "4d",
+  "source_git_at_migration": "9720090176cd55a3943b2787eeb82484e4ae6e5f",
+  "source_root": "docs/local",
+  "dest_root": "experiments/movielens",
+  "namespaces": [
+    "m5_1",
+    "movielens_feedback_design",
+    "movielens_feedback_benchmark",
+    "movielens_personalization_shrinkage",
+    "movielens_final_evaluation"
+  ],
+  "copied_count": 88,
+  "skipped_count": 12,
+  "copied": [
+    {
+      "path": "m5_1/collect_comparison_data.py",
+      "bytes": 11411,
+      "sha256_source": "c108196fdc5b3f66b22e4744a744d7d6b89d947d98dd252f31cf4364caef1ac4",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "62b2e5af0d938e688bac71498a0caef44a6d00432b2a14c7cccb26cb61989c05",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "m5_1/run_stage_b_als_train.py",
+      "bytes": 2329,
+      "sha256_source": "2bcacc6101e9d2e57989b00b15268726965a008e472f6f3f0ede64a8434d1e51",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "dcb4af7c9eff3a269ffa2268e113e126446bfd429e2571919ebf996d5f2a4de2",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "m5_1/run_stage_b_als_eval_and_diag.py",
+      "bytes": 14754,
+      "sha256_source": "1816bc1f93f3f33b5fa44df01c183692fd8b265db13fedb26890bdf5792d53c7",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "f4c1e7d323838e4521488d585981b4f2d0eb2a6150ad166f7bc82f3e5fe148f9",
+      "adaptation_note": "Post-copy: Path-constructed diag_lib root docs/local/m2a_1 \u2192 experiments/electronics/m2a_1; overwrite guards; public path prefixes."
+    },
+    {
+      "path": "m5_1/make_plots.py",
+      "bytes": 17227,
+      "sha256_source": "62392a5e6c3374df61b24d6108c73980a899f7ed6299f089dc311eb5271cc6f9",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "32e76fb0b8d159b4bc45cb9bf829d19b46170ff92a3cbc0a6d5fdd1e955a3f63",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "m5_1/data_audit.json",
+      "bytes": 33102,
+      "sha256_source": "3a93c0069ed38b15f6f8e1b4607f36d730ada2019771276af32e82295dd67143",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "m5_1/electronics_preservation_baseline.json",
+      "bytes": 90364,
+      "sha256_source": "00f7187384469d97c3aa52f9a2e6fac2ba332ca833c99364ac411d19b2a711ad",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "m5_1/summarize_baselines.py",
+      "bytes": 2327,
+      "sha256_source": "345d73f7ea6cbeb5aa24043f74688c4885703148444cdf8e3442c0c69645ea4e",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "8ed36ec8580cc5bee34d28e92ce51bfaa7d3e455a5f78fa73eb3e0a626d5e9cc",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "m5_1/audit_movielens.py",
+      "bytes": 24137,
+      "sha256_source": "d55c770ace2c6b3defb2b7f848de8108caa82a957281c2fd2d5b4fbc0a695509",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "6e5532f67b15a745d6ba8bef4b5a5a80fdcc86b949bdf45a39d27f75ba07a617",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "m5_1/baseline_results.json",
+      "bytes": 71609,
+      "sha256_source": "063bf9b439d99bf3765f4fa567ab3e590bee6f582f6d15e678fe8ec37fc0a4e4",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "m5_1/prepare_gate_and_declaration.py",
+      "bytes": 8591,
+      "sha256_source": "de6b0526816ec38b2d55fba0d0239fa402216c734288819c11f25ccae74b47d3",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "286839ff6a2b4c35c0d7e1f5d3614904b9e6a11155d877acf4e5b8fe2fc2549a",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "m5_1/stage_a_gate.json",
+      "bytes": 801,
+      "sha256_source": "22d22dd0ae16f2281479bc591f4f86d88cca96d1b8e09109275cec49d80e0d11",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "m5_1/als_eval_and_diag_results.json",
+      "bytes": 117733,
+      "sha256_source": "051ce585ecadd2e0712f0c7e463b8f1af1ee1baaac9436bdc43e055fbcddfb02",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "m5_1/run_stage_b_baselines.py",
+      "bytes": 3055,
+      "sha256_source": "c0d2a190accec587d01b5b7a77e21140970b6fd6b7db6fafce214808f74be6e7",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "85499edffe72bd0242c9b21ba8acf18d450c51768815538f29370a1e25750d09",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "m5_1/als_train_summary.json",
+      "bytes": 6468,
+      "sha256_source": "82909fb96f8a4f22240ecf7c2345a708fd825496ad80b1b154fa821ea02a2508",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "m5_1/pilot_declaration.json",
+      "bytes": 3669,
+      "sha256_source": "0672c471145b6b1390b6d928b26d84b8b3c1bec5676b804d67134b58686d0520",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "m5_1/plots/fig2_movielens_val_ranking.png",
+      "bytes": 154480,
+      "sha256_source": "a984ef09a9e20c0af0275939f318c572aa937a33381519ff7d86f55b5de25023",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "m5_1/plots/fig4_cross_dataset_comparison.png",
+      "bytes": 103830,
+      "sha256_source": "7ef82c6aaaf6f5f5c4631e9b46788fea854319d7e7146849d9e1ee7eed7e12a7",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "m5_1/plots/fig3_personalization_segments_tiers.png",
+      "bytes": 103682,
+      "sha256_source": "fa02c7bd52f22be25a2dfd5fd0061eecdd2272a63185634c18a24459592cb61d",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "m5_1/plots/fig1_movielens_temporal_audit.png",
+      "bytes": 124462,
+      "sha256_source": "40c8238f5acb0d0acbc624d01c238173893a8a0be8d2c2f70a7bf841a7a92835",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/results/electronics_doc_corrections.json",
+      "bytes": 958,
+      "sha256_source": "857c3c9575c30630d0f44654b66c7f31834e7c71fbdc7e1152b29629e2bdfcab",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/results/run_summary.json",
+      "bytes": 856,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "5ad7805822a7eeb30f3efc94cd3f485c710768725f341cdd31e452a425095d23",
+      "derivative_sha256": "f9329e7806e11234e2a22e982b8a768a4b563c15f75599c6ab19ba76fd9923d4"
+    },
+    {
+      "path": "movielens_feedback_design/results/spark_als_audit.json",
+      "bytes": 1924,
+      "sha256_source": "ce055cb3b10948b69c864da12b6079b93da6ba78c647cca0d635145e427df866",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/results/factor_permutation_fine_strata.json",
+      "bytes": 4386,
+      "sha256_source": "6aac55eccea00d15262d33b723601c2ea4b7d9d2cfd7d7438b0546ee0e398e5b",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/results/pilot_and_split_verification.json",
+      "bytes": 1958,
+      "sha256_source": "32406c6578d05a52e56ed0fce286c25b57b8370134191886db5b6198f0f732b9",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/results/preference_auc.json",
+      "bytes": 5264,
+      "sha256_source": "af491533c3f9a92edc90991a849fab1889f4f4de66e5c277c5cd5bed1e738969",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/results/target_count_diagnostics.json",
+      "bytes": 6384,
+      "sha256_source": "ccc6e88435cf80f931573b141db96175cec9f1c7fe26e4bb9fe5e79f693e022e",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/results/temporal_characterization.json",
+      "bytes": 3779,
+      "sha256_source": "beef6adbe572caab96215e4e86dd9b4bb194a122c755d9db3f4f32b3d3036413",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/results/rating_prediction_feasibility.json",
+      "bytes": 921,
+      "sha256_source": "1912b9f18640deb4993926f1281d7606524cd3de71765afe68c60ddc340567e1",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/results/item_mean_als_control.json",
+      "bytes": 1747,
+      "sha256_source": "152bcd2824233de8b906b7624e1c11d1d172b296b89b5b921abdb7b57a304a09",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/results/feedback_representation_coverage.json",
+      "bytes": 2047,
+      "sha256_source": "a231da5611a0058d77e509b2f660ec3443f45bef88ebd13d952dfd128906c47e",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_design/scripts/run_diagnostics.py",
+      "bytes": 36807,
+      "sha256_source": "261884f8a67d661a85abaf378fd1e81b709d249a691a75f2aeb4fae780d4da3f",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "e04c18c5aa72ebe8c72ad1bfc6828763a30538dc890a81a00cdf919b1bcb2146",
+      "adaptation_note": "Post-copy: sys.path diag_lib and m5_1 base Path parts retargeted; overwrite guards."
+    },
+    {
+      "path": "movielens_feedback_design/scripts/lib.py",
+      "bytes": 9784,
+      "sha256_source": "9cf456014db9608a9642dfc118d0a4a011037f7f2caf347ac2b8690076950336",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "cad602c90c9c869db8700383aef4548ae1b8221823b1fe1b808bd41564e570d8",
+      "adaptation_note": "Post-copy: OUT_DIR and diag_lib Path parts retargeted to experiments/; overwrite helper."
+    },
+    {
+      "path": "movielens_feedback_benchmark/declarations/benchmark_declaration.json",
+      "bytes": 5543,
+      "sha256_source": "baba5ec22104de30083d73a25cbe685f34d34d0f20bfeb99bb8f5095f43eca98",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/results/train_summary.json",
+      "bytes": 31401,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "3ea1f69a111513e9c14f4c8d5f08b7c37b3e57fd6bba8b726c86569e1185e5ac",
+      "derivative_sha256": "d5753d6f6147c086f1550a709c8f05f8ba54a4cf063a7fb0d97abab0e7595dca"
+    },
+    {
+      "path": "movielens_feedback_benchmark/results/task_b_preference.json",
+      "bytes": 192532,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "a22fd6800b9112936ba25a62ac58904f02881ef7d7d074494b60a292534ad430",
+      "derivative_sha256": "2690f5f15077f7b140e132387595b1d48836732de7271f9e923ca52083d7376b"
+    },
+    {
+      "path": "movielens_feedback_benchmark/results/preservation_after.json",
+      "bytes": 121244,
+      "sha256_source": "7ef8ceec62d10242ae2b20178a21100fac319f34e5c35e20eef1612149388b02",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/results/factor_norm_diagnostics.json",
+      "bytes": 2292,
+      "sha256_source": "a534551a0b9f606535b1ffc25687c4733bcb7567e249c4e8a2d6895900a1db39",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/results/task_c_rating.json",
+      "bytes": 2175,
+      "sha256_source": "0f35c1debfdc0cdeab0d22d0f1b441f890a8d875a11cfde79f3508e2a7a04480",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/results/task_a_ranking.json",
+      "bytes": 211029,
+      "sha256_source": "e604ae62e4abcd4926c62b6dd073111d0471101f08d45b35e0fb5cfc01847318",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/results/eval_summary.json",
+      "bytes": 450869,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "42422d6c3f3f142445b5cbab82666ea0b49484c3369de651fa12d6c11a3a1a68",
+      "derivative_sha256": "dd92e65ca51188d1e5c32fe77992c48504dff96aace807b40874477532d7ec6c"
+    },
+    {
+      "path": "movielens_feedback_benchmark/results/preservation_before.json",
+      "bytes": 121001,
+      "sha256_source": "4a8ea6f66645b0ba40a0a18b184b7728c75833dc4fccb05c5c350f3d7c350a73",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/scripts/00_preservation.py",
+      "bytes": 1606,
+      "sha256_source": "1d3ddf4189e70be2e41c3fbcd993b1de6c6cc7bc41e07654da145c6537e6f53a",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "95900294b186cf484c180ff45c73bc4ef546bc0b0d0ce3d29daf5fc0e728f2e1",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "movielens_feedback_benchmark/scripts/01_train.py",
+      "bytes": 11603,
+      "sha256_source": "beece8f1f78dff6dffeb699f16208af513c107a7a94e966d28f72154769408c0",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "1d63ddf5494c4fc25d2eb125fda7bab0c58cba98fca4efcd5593fec3263111a7",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "movielens_feedback_benchmark/scripts/lib_bench.py",
+      "bytes": 13578,
+      "sha256_source": "e3c757171b83fca9c034ec0787f44db89a95e5301368727bf393e411a6f8f966",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "49ff957170abedee04242d445d2fb6bde1ef061a7ee3bbe38170253eab01ae4b",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "movielens_feedback_benchmark/scripts/02_evaluate.py",
+      "bytes": 25176,
+      "sha256_source": "6f8c3527bfe4f2aaabd60c29946a5b92f905d0592d8b3dc33b9ef4ef3d596a3f",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "fe7fcf2616f6a6081dcbe6c3ca8ca3bb33267a94f0d1ee93697f064121f66831",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "movielens_feedback_benchmark/plots/fig2_paired_ndcg_vs_rp90.png",
+      "bytes": 36071,
+      "sha256_source": "d80d4c92282c5932600598ca97260a055349c779d3d31bee6f4b8b11e16032f6",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/plots/fig3_preference_auc.png",
+      "bytes": 35843,
+      "sha256_source": "752559ad0ff1292116873aaa463d3bbba062b92b3949d3ac90a1896ae906d65c",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/plots/fig4_rating_rmse.png",
+      "bytes": 25368,
+      "sha256_source": "6ffb69926f61a86fbcd4628715fb2e9811d1645cdc17cc7407ec1db0eb319298",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/plots/fig5_ndcg_vs_auc.png",
+      "bytes": 39463,
+      "sha256_source": "40f79297f7a253cdce66f7041649c6dd84be4b334acf572cc15e15f3144ae499",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/plots/fig1_ndcg10_rule_b.png",
+      "bytes": 38068,
+      "sha256_source": "a1b0e24706823a3fb9f4c7bf1543ae94b1695b5c6d00edc0391d4015be4c93b4",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_feedback_benchmark/plots/fig6_personalization_controls.png",
+      "bytes": 41957,
+      "sha256_source": "ee0b66bb5fa89228067ef732c35b676202463e35c30b0a9029105215becac0db",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/declarations/shrinkage_declaration.json",
+      "bytes": 4612,
+      "sha256_source": "03082848b93c5119dcaddf2645d92b35c2b7833a0cd9945ac1666ff97e0f3d07",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/results/paired_comparisons.json",
+      "bytes": 10017,
+      "sha256_source": "f353ea77a0f1219a5c74fa31e5fe71222e699b8382352f927503102acef4a189",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/results/endpoint_verification.json",
+      "bytes": 697,
+      "sha256_source": "082ba2b187d84f20f6534152810b7c114122a1006b42fa7fbbba8a14298c7fd7",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/results/preservation_after.json",
+      "bytes": 126217,
+      "sha256_source": "61b423a1e29d00462b624bea0f6f2cb9f6876e81ee1cda46bbc3c043ddc72fba",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/results/gamma_metrics.json",
+      "bytes": 52657,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "27f3c7384c3217fc83d4e3116cad144e7847bb7f0a4ad67bee7fc3bb1ec278f6",
+      "derivative_sha256": "5a2268d8a8334b78b79ed5747e1b10df66084152d3b1e70d08fcd3cc7f80bb3a"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/results/selection.json",
+      "bytes": 357,
+      "sha256_source": "4cf8f21978d5347a29e147389d752b427b84b49e0d85f903ade833dff5d4a8c0",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/results/read_only_diagnostics.json",
+      "bytes": 16612,
+      "sha256_source": "0277604d9b1c50340b4248ef1f544ef8fde92b71ec3489da360dd77475fe78c5",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/results/shrinkage_eval_summary.json",
+      "bytes": 73349,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "0e0623513a8f97ca8fefc6f2eb887b479be99bda96a8f82331d094da08e84757",
+      "derivative_sha256": "de4a7a89c2acd2d17cd4c7caf08167543e5de5cc9d035183560084fcad05c79c"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/results/preservation_before.json",
+      "bytes": 125917,
+      "sha256_source": "8f2f9c8a84a0972778458918246a37d5be0d553cfc24ad2758de5ddbe28ec97b",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/results/proposed_final_slate.json",
+      "bytes": 2005,
+      "sha256_source": "6ee759f783d3a7734d7d0d315e43fe4e91f836ed9455f8ed2b9441a6392ee95e",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/scripts/02_diagnostics.py",
+      "bytes": 14885,
+      "sha256_source": "fd2f58dd3c911e0188343157dfa30643476c8b6bac0c38cac130b170f8f71206",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "80b8071378f300adf47a93bb3f28abfe0931cc294564149ae28f6616b0245c73",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "movielens_personalization_shrinkage/scripts/lib_ps.py",
+      "bytes": 2604,
+      "sha256_source": "2e47eb6538bbb9461c9cab455bfde82b229a836d1035a2074b846d2285eaa38c",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "5f0cf3e3dc9171e65d14add175b290087965a629e20f25fca056bf58ba07cf9c",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "movielens_personalization_shrinkage/scripts/01_evaluate_shrinkage.py",
+      "bytes": 18608,
+      "sha256_source": "bee6b46976469f7bdcc3856311f40d774e2e0175660e012ea5265fe4def19f11",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "bb52dff9f4e326d53720dc5e9df72304bdf0257f06b126e5a5b582cfe1fe83fe",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "movielens_personalization_shrinkage/plots/fig4_paired_ndcg.png",
+      "bytes": 36497,
+      "sha256_source": "e7e01afa5548cb33cb0682df86197126d9097d8238cfdc0f9322359a1f3b81d2",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/plots/fig1_ndcg_vs_gamma.png",
+      "bytes": 55931,
+      "sha256_source": "3d962f57239c7cb3453f6ea1d8c5af93d8af57671389ec050153bdbf8a3ae315",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/plots/fig2_auc_vs_gamma.png",
+      "bytes": 37636,
+      "sha256_source": "df7843d511f14b3541fcbbbc8ef32d1cd63d4d257c9b54210dc399b0e15581b2",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/plots/fig3_recall_coverage_overlap.png",
+      "bytes": 54550,
+      "sha256_source": "ceba2691713745267e255e0ca3047d30a0383a536eb3505c2e622ae89adce75d",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_personalization_shrinkage/plots/fig5_residual_magnitude.png",
+      "bytes": 24428,
+      "sha256_source": "d6aecff1c465fa77c3161005e074eef99d4720bb27ec143d807d4beabda268a8",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/declarations/final_evaluation_declaration.json",
+      "bytes": 5920,
+      "sha256_source": "0d3eee00a3fa86f98038265c2100e19943f9058253751dda6fe1f65ed7fae37a",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/results/preservation_after.json",
+      "bytes": 127266,
+      "sha256_source": "87f3890e21a958ba9ed08e7cbde68d4dd371eb3731cf283a6626619b3693f0b8",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/results/artifact_freeze.json",
+      "bytes": 1472,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "a92cd8e14186fc66966d9b5b425fb85c8514b1924ff09e2755754bdedfb19d9e",
+      "derivative_sha256": "6112f8beb2e48e57069bb77eacfe2f23ee7c4d0dc8ee5502f565d4bc61dce673"
+    },
+    {
+      "path": "movielens_final_evaluation/results/primary_full_test.json",
+      "bytes": 201990,
+      "sha256_source": "a44adada81b203d5d24ff2b8d1dd5bbfb4bb8796b67af73d1eba9b7e5a8268ab",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/results/secondary_matched_28d.json",
+      "bytes": 198655,
+      "sha256_source": "3b5b852c423c78d281064ca89397aab1336da52403c80646ea8b7d6fae3ff8b7",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/results/final_eval_summary.json",
+      "bytes": 422384,
+      "sha256_source": "44eb26ef28c3a6608645cc700744c130f3b866a4b6351289864e126d144138ae",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/results/final_train_summary.json",
+      "bytes": 13759,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "18904c8cfaf0b701b16c36824ebbc7761562a13301a035a13136fa16cd3c38eb",
+      "derivative_sha256": "e2ca45c5238e184fce7c7e6656f80bf5abd754c2b3d234c90964775683d6ea28"
+    },
+    {
+      "path": "movielens_final_evaluation/results/model_selection_handoff.json",
+      "bytes": 8067,
+      "publication_status": "sanitized_derivative",
+      "original_sha256_private": "dcf04309b10193a671ecddc19c95209379ec0767c86dca90fb00dc2cc9dd9e03",
+      "derivative_sha256": "57fddc1af22a9d77a0863242a844988203481394da37de7ad2471db986d86553"
+    },
+    {
+      "path": "movielens_final_evaluation/results/preflight.json",
+      "bytes": 353,
+      "sha256_source": "37aed20b48a3e7fb2e5392b637144b8288c6890b6d230232a029a4d97a94ffbe",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/results/preservation_before.json",
+      "bytes": 127625,
+      "sha256_source": "edb3c11b5337b9f605464003194fd49aa03b0baf1ae4ee074e88d46d909bfc38",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/scripts/01_train_final.py",
+      "bytes": 9723,
+      "sha256_source": "373a401cd93cc68c61e27e6cc26ced92ff29bc00b53f8b45890514acb2ca1cdc",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "a05abd4246501037fd4a6956c9c5dc1c51dcc8871edc63152bd537b8449e205b",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "movielens_final_evaluation/scripts/lib_fe.py",
+      "bytes": 5275,
+      "sha256_source": "eca8f28e9b7bd09b01c1a04b75a82e920ca5c955eb865338bd5774b257d18808",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "bef81d24fc7e26396a655dda9df5e8b759e8b4e0561ff232f6b11042edba31f9",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "movielens_final_evaluation/scripts/02_evaluate_final.py",
+      "bytes": 17877,
+      "sha256_source": "390bf7d3680160b47a254b25bbcff28cd8bf61a1f7f6022164674f6ca0c5052b",
+      "publication_status": "path_adapted_script",
+      "public_sha256": "243aeb05a7b41a3fb95766ccc332c6a7cbd57b03374ddff666d1476ea2596434",
+      "adaptation_note": "Public path rewrites and/or fail-closed overwrite guards; not a historical execution identity."
+    },
+    {
+      "path": "movielens_final_evaluation/plots/fig1_ndcg_horizons.png",
+      "bytes": 30832,
+      "sha256_source": "4b92311ae2246b2c922964a53ad1e0e3df1a23c9b1ecf5c813e3b6615bb47c19",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/plots/fig2_g025_paired.png",
+      "bytes": 24194,
+      "sha256_source": "11624d95b9d2d7bed2fdcfd780e05513de61f4375c1466dc0819f4802b18461e",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/plots/fig6_ndcg_vs_auc.png",
+      "bytes": 30398,
+      "sha256_source": "ce4d8f338bc716155f99878861912fcd5ea4baed069b057ca47884dc9b0e5268",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/plots/fig3_binary_vs_signed.png",
+      "bytes": 19873,
+      "sha256_source": "fddc3ab536cb09a7836177caa5da7f0efcd653d7265b693eaaff13dd48505b2c",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/plots/fig4_preference_auc.png",
+      "bytes": 29634,
+      "sha256_source": "442b6b9a1d454098cde21a55f261ab14967710c114d812872e05bb339aafe1cd",
+      "publication_status": "byte_identical_copy"
+    },
+    {
+      "path": "movielens_final_evaluation/plots/fig5_rating_rmse.png",
+      "bytes": 40489,
+      "sha256_source": "3c06de89958469c617eae70d93b03bcd9c526f3273850499e47e5c63d25ec61c",
+      "publication_status": "byte_identical_copy"
+    }
+  ],
+  "skipped": [
+    {
+      "path": "m5_1/.DS_Store",
+      "reason": "excluded_name:.DS_Store",
+      "bytes": 8196
+    },
+    {
+      "path": "movielens_feedback_design/results/target_count_per_user.npz",
+      "reason": "excluded_suffix:.npz",
+      "bytes": 7987
+    },
+    {
+      "path": "movielens_feedback_design/scripts/__pycache__/lib.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 18083
+    },
+    {
+      "path": "movielens_feedback_benchmark/results/preference_common_cohort.json",
+      "reason": "excluded_name:preference_common_cohort.json",
+      "bytes": 205444
+    },
+    {
+      "path": "movielens_feedback_benchmark/scripts/__pycache__/01_train.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 14572
+    },
+    {
+      "path": "movielens_feedback_benchmark/scripts/__pycache__/lib_bench.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 24174
+    },
+    {
+      "path": "movielens_feedback_benchmark/scripts/__pycache__/00_preservation.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 2977
+    },
+    {
+      "path": "movielens_feedback_benchmark/scripts/__pycache__/02_evaluate.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 34296
+    },
+    {
+      "path": "movielens_personalization_shrinkage/scripts/__pycache__/lib_ps.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 4429
+    },
+    {
+      "path": "movielens_final_evaluation/results/preference_cohort_matched_28d.json",
+      "reason": "excluded_name:preference_cohort_matched_28d.json",
+      "bytes": 172301
+    },
+    {
+      "path": "movielens_final_evaluation/results/preference_cohort_full_test.json",
+      "reason": "excluded_name:preference_cohort_full_test.json",
+      "bytes": 806039
+    },
+    {
+      "path": "movielens_final_evaluation/scripts/__pycache__/lib_fe.cpython-311.pyc",
+      "reason": "excluded_dir",
+      "bytes": 8298
+    }
+  ],
+  "publication_sanitization": {
+    "policy": "Personal absolute paths must not be published; originals retained under docs/local/.",
+    "derivatives": [
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/movielens/movielens_feedback_design/results/run_summary.json",
+        "private_original_path": "docs/local/movielens_feedback_design/results/run_summary.json",
+        "original_sha256": "5ad7805822a7eeb30f3efc94cd3f485c710768725f341cdd31e452a425095d23",
+        "derivative_sha256": "f9329e7806e11234e2a22e982b8a768a4b563c15f75599c6ab19ba76fd9923d4",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 1,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/movielens/movielens_feedback_benchmark/results/train_summary.json",
+        "private_original_path": "docs/local/movielens_feedback_benchmark/results/train_summary.json",
+        "original_sha256": "3ea1f69a111513e9c14f4c8d5f08b7c37b3e57fd6bba8b726c86569e1185e5ac",
+        "derivative_sha256": "d5753d6f6147c086f1550a709c8f05f8ba54a4cf063a7fb0d97abab0e7595dca",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 7,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/movielens/movielens_feedback_benchmark/results/task_b_preference.json",
+        "private_original_path": "docs/local/movielens_feedback_benchmark/results/task_b_preference.json",
+        "original_sha256": "a22fd6800b9112936ba25a62ac58904f02881ef7d7d074494b60a292534ad430",
+        "derivative_sha256": "2690f5f15077f7b140e132387595b1d48836732de7271f9e923ca52083d7376b",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 1,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/movielens/movielens_feedback_benchmark/results/eval_summary.json",
+        "private_original_path": "docs/local/movielens_feedback_benchmark/results/eval_summary.json",
+        "original_sha256": "42422d6c3f3f142445b5cbab82666ea0b49484c3369de651fa12d6c11a3a1a68",
+        "derivative_sha256": "dd92e65ca51188d1e5c32fe77992c48504dff96aace807b40874477532d7ec6c",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 1,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/movielens/movielens_final_evaluation/results/artifact_freeze.json",
+        "private_original_path": "docs/local/movielens_final_evaluation/results/artifact_freeze.json",
+        "original_sha256": "a92cd8e14186fc66966d9b5b425fb85c8514b1924ff09e2755754bdedfb19d9e",
+        "derivative_sha256": "6112f8beb2e48e57069bb77eacfe2f23ee7c4d0dc8ee5502f565d4bc61dce673",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 4,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/movielens/movielens_final_evaluation/results/final_train_summary.json",
+        "private_original_path": "docs/local/movielens_final_evaluation/results/final_train_summary.json",
+        "original_sha256": "18904c8cfaf0b701b16c36824ebbc7761562a13301a035a13136fa16cd3c38eb",
+        "derivative_sha256": "e2ca45c5238e184fce7c7e6656f80bf5abd754c2b3d234c90964775683d6ea28",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 7,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/movielens/movielens_final_evaluation/results/model_selection_handoff.json",
+        "private_original_path": "docs/local/movielens_final_evaluation/results/model_selection_handoff.json",
+        "original_sha256": "dcf04309b10193a671ecddc19c95209379ec0767c86dca90fb00dc2cc9dd9e03",
+        "derivative_sha256": "57fddc1af22a9d77a0863242a844988203481394da37de7ad2471db986d86553",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 5,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/movielens/movielens_personalization_shrinkage/results/gamma_metrics.json",
+        "private_original_path": "docs/local/movielens_personalization_shrinkage/results/gamma_metrics.json",
+        "original_sha256": "27f3c7384c3217fc83d4e3116cad144e7847bb7f0a4ad67bee7fc3bb1ec278f6",
+        "derivative_sha256": "5a2268d8a8334b78b79ed5747e1b10df66084152d3b1e70d08fcd3cc7f80bb3a",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 5,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      },
+      {
+        "kind": "publication_sanitized_derivative",
+        "public_path": "experiments/movielens/movielens_personalization_shrinkage/results/shrinkage_eval_summary.json",
+        "private_original_path": "docs/local/movielens_personalization_shrinkage/results/shrinkage_eval_summary.json",
+        "original_sha256": "0e0623513a8f97ca8fefc6f2eb887b479be99bda96a8f82331d094da08e84757",
+        "derivative_sha256": "de4a7a89c2acd2d17cd4c7caf08167543e5de5cc9d035183560084fcad05c79c",
+        "byte_identical_to_original": false,
+        "absolute_path_replacements": 5,
+        "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+        "note": "Private original under docs/local/ remains the byte-identical historical record."
+      }
+    ]
+  },
+  "post_copy_path_adaptations": {
+    "note": "String rewrite of docs/local/... missed Path(\"docs\")/\"local\" constructions; corrected in public copies only.",
+    "diag_lib_retarget": "experiments/electronics/m2a_1",
+    "files_with_path_part_fixes": [
+      "m5_1/run_stage_b_als_eval_and_diag.py",
+      "movielens_feedback_design/scripts/lib.py",
+      "movielens_feedback_design/scripts/run_diagnostics.py"
+    ],
+    "documented_private_report_dependency": "movielens_feedback_benchmark/scripts/00_preservation.py still lists docs/local/m5_1_movielens_pilot_report.md (historical report; Markdown publication deferred)."
+  },
+  "verification": {
+    "verified_at_utc": "20261205T024515Z",
+    "byte_identical_frozen_copies": 59,
+    "path_adapted_scripts": 20,
+    "sanitized_derivatives": 9,
+    "remaining_personal_absolute_paths_in_public_tree": 0,
+    "original_docs_local_untouched": true,
+    "publication_status_counts": {
+      "path_adapted_script": 20,
+      "byte_identical_copy": 59,
+      "sanitized_derivative": 9
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "B0_als_implicit_r32_reg0.05_a10": {
+    "n_users": 5386,
+    "n_items": 3468,
+    "dim": 32,
+    "exact_zero_users": 0,
+    "exact_zero_items": 0,
+    "near_zero_users_tol": 0,
+    "near_zero_items_tol": 0,
+    "user_norm_mean": 1.5163527727127075,
+    "item_norm_mean": 0.6171765327453613,
+    "user_norm_p50": 1.538657307624817,
+    "item_norm_p50": 0.627387285232544
+  },
+  "B1_als_implicit_r32_reg0.2_a10": {
+    "n_users": 5386,
+    "n_items": 3468,
+    "dim": 32,
+    "exact_zero_users": 0,
+    "exact_zero_items": 0,
+    "near_zero_users_tol": 0,
+    "near_zero_items_tol": 0,
+    "user_norm_mean": 1.206221103668213,
+    "item_norm_mean": 0.7490940690040588,
+    "user_norm_p50": 1.2446885108947754,
+    "item_norm_p50": 0.8068783283233643
+  },
+  "B2_als_implicit_r32_reg0.05_a40": {
+    "n_users": 5386,
+    "n_items": 3468,
+    "dim": 32,
+    "exact_zero_users": 0,
+    "exact_zero_items": 0,
+    "near_zero_users_tol": 0,
+    "near_zero_items_tol": 0,
+    "user_norm_mean": 1.5413269996643066,
+    "item_norm_mean": 0.9251072406768799,
+    "user_norm_p50": 1.5815508365631104,
+    "item_norm_p50": 1.0190837383270264
+  },
+  "E1_als_explicit_residual_r32_reg0.2": {
+    "n_users": 5390,
+    "n_items": 3662,
+    "dim": 32,
+    "exact_zero_users": 0,
+    "exact_zero_items": 0,
+    "near_zero_users_tol": 0,
+    "near_zero_items_tol": 0,
+    "user_norm_mean": 0.15270833671092987,
+    "item_norm_mean": 0.2389100044965744,
+    "user_norm_p50": 0.11967197805643082,
+    "item_norm_p50": 0.1632746160030365
+  },
+  "E2_als_explicit_residual_r64_reg0.2": {
+    "n_users": 5390,
+    "n_items": 3662,
+    "dim": 64,
+    "exact_zero_users": 0,
+    "exact_zero_items": 0,
+    "near_zero_users_tol": 0,
+    "near_zero_items_tol": 0,
+    "user_norm_mean": 0.1554308384656906,
+    "item_norm_mean": 0.2427055686712265,
+    "user_norm_p50": 0.12164188921451569,
+    "item_norm_p50": 0.16763028502464294
+  },
+  "S1_als_signed_r32_reg0.05_a10": {
+    "n_users": 5390,
+    "n_items": 3626,
+    "dim": 32,
+    "exact_zero_users": 4,
+    "exact_zero_items": 158,
+    "near_zero_users_tol": 4,
+    "near_zero_items_tol": 158,
+    "user_norm_mean": 1.5115469694137573,
+    "item_norm_mean": 0.5635315775871277,
+    "user_norm_p50": 1.5329320430755615,
+    "item_norm_p50": 0.5427546501159668
+  }
+}

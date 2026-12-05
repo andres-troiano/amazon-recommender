@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/movielens/movielens_feedback_benchmark/results/train_summary.json",
+  "private_original_path": "docs/local/movielens_feedback_benchmark/results/train_summary.json",
+  "original_sha256": "3ea1f69a111513e9c14f4c8d5f08b7c37b3e57fd6bba8b726c86569e1185e5ac",
+  "derivative_sha256": "d5753d6f6147c086f1550a709c8f05f8ba54a4cf063a7fb0d97abab0e7595dca",
+  "byte_identical_to_original": false,
+  "absolute_path_replacements": 7,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+  "note": "Private original under docs/local/ remains the byte-identical historical record."
+}

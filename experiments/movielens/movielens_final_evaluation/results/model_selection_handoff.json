@@ -1,0 +1,211 @@
+{
+  "manifest_type": "movielens_1m_model_selection_handoff",
+  "created_at_utc": "2026-12-05T01:39:06Z",
+  "experiment_id": "ML1M_FE_20261205T013653Z_df498848",
+  "declaration_sha256": "769f0c5d61be1c5fe838830cea59627462101e0f33c9f69f333b9c09f2638671",
+  "dataset": {
+    "dataset_id": "movielens_1m",
+    "split_id": "ml1m_g1",
+    "snapshot_id": "ml1m_final_trainval_to_test",
+    "protocol_dir": "data/processed/movielens_1m",
+    "cutoff_utc": "2000-12-30T00:00:00Z",
+    "cutoff_unix": 978134400,
+    "train_rows": 797116,
+    "val_rows": 103106,
+    "test_rows": 99987,
+    "final_history_rows": 900222
+  },
+  "mapping_version": "e3eda88e91db63dcca0b8d483e15c96a3fef914c47dd613501eb01aecc78d5ff",
+  "historical_cutoff_utc": "2000-12-30T00:00:00Z",
+  "experimental_roles": {
+    "validation_selected_ranking": "S1-G025",
+    "original_personalized_reference": "S1",
+    "global_ranking_reference": "recent_popularity_90d",
+    "global_s1_diagnostic": "S1-G000",
+    "matched_binary_reference": "B0",
+    "strongest_binary_validation": "B1",
+    "bias_control": "E0",
+    "validation_selected_preference_and_rating": "E2"
+  },
+  "configurations": {
+    "S1": {
+      "family": "signed_implicit",
+      "artifact_id": "S1_als_signed_r32_reg0.05_a10",
+      "rank": 32,
+      "alpha": 10.0,
+      "reg_param": 0.05,
+      "max_iter": 10,
+      "seed": 42,
+      "encoding": "ratings 4-5 -> +1; 1-2 -> -1; 3 omitted",
+      "factors_sha256": "8aad3d5549cf7c0e3a19ee371e3c29f96995182c80bbbbfc2948a286e2e2e67a"
+    },
+    "S1-G025": {
+      "derived_from": "S1",
+      "gamma": 0.25,
+      "score": "xbar^T y + 0.25 (x_u - xbar)^T y",
+      "xtilde": "0.75*xbar + 0.25*x_u",
+      "xbar_construction": "uniform mean over final S1 factor-backed users including exact-zero rows",
+      "xbar_meta": {
+        "path": "artifacts/movielens_1m/final_evaluation/bias/ml1m_final_trainval_to_test/ML1M_FE_20261205T013653Z_df498848/S1_xbar.npy",
+        "n_factor_users": 6013,
+        "exact_zero_users_included": 4,
+        "xbar_norm": 0.9240017395870013,
+        "dim": 32
+      },
+      "precompute_or_infer": "equivalent rankings under declared tie-breaking"
+    },
+    "S1-G000": {
+      "derived_from": "S1",
+      "gamma": 0.0,
+      "role": "diagnostic_not_promotion"
+    },
+    "B0": {
+      "family": "binary_implicit",
+      "artifact_id": "B0_als_implicit_r32_reg0.05_a10",
+      "rank": 32,
+      "alpha": 10.0,
+      "reg_param": 0.05,
+      "max_iter": 10,
+      "seed": 42,
+      "encoding": "ratings 4-5 -> +1; 1-3 omitted",
+      "factors_sha256": "c4f8272438577e9a80903a5839f8cbcd47c536a4662b0bb9f5027b139edbbffb"
+    },
+    "B1": {
+      "family": "binary_implicit",
+      "artifact_id": "B1_als_implicit_r32_reg0.2_a10",
+      "rank": 32,
+      "alpha": 10.0,
+      "reg_param": 0.2,
+      "max_iter": 10,
+      "seed": 42,
+      "encoding": "ratings 4-5 -> +1; 1-3 omitted",
+      "factors_sha256": "2d59dc1fc6978a14ccbcee3fb0c421f73e42f1ee50235f6fe67334138209da47"
+    },
+    "E0": {
+      "lambda": 5.0,
+      "bias_sha256": "b2a236407f6cd5cb8bac2e7f49bbb0cb83c9f7679901561b4abf99e2212aed67",
+      "converged": true
+    },
+    "E2": {
+      "family": "explicit_residual",
+      "artifact_id": "E2_als_explicit_residual_r64_reg0.2",
+      "rank": 64,
+      "alpha": null,
+      "reg_param": 0.2,
+      "max_iter": 10,
+      "seed": 42,
+      "reconstruction": "mu+bu+bi+x·y",
+      "clip_rating_predictions": [
+        1,
+        5
+      ],
+      "unclipped_for_ranking_and_auc": true,
+      "factors_sha256": "4ce120a3ea80c080e25cd2d3fa86f425aa5d1ec24620e70c976d33da182e997f"
+    },
+    "recent_popularity_90d": {
+      "window_days": 90,
+      "positive_definition": "rating>=4",
+      "deterministic_ties": true
+    },
+    "global_mean": {
+      "mu": 3.5905920983935076
+    }
+  },
+  "policies": {
+    "seen_item_masking": "all historical ratings",
+    "missing_user_factor_implicit": "Historical Popularity fallback",
+    "missing_item_factors_implicit": "factor-backed prefix then popularity fill",
+    "exact_zero_factors": "present factors, not missing",
+    "explicit_missing_residual": "bias-only",
+    "deterministic_topk": true
+  },
+  "artifact_locations": {
+    "global_mean": "artifacts/movielens_1m/final_evaluation/bias/ml1m_final_trainval_to_test/ML1M_FE_20261205T013653Z_df498848/global_mean.json",
+    "E0_bias": "artifacts/movielens_1m/final_evaluation/bias/ml1m_final_trainval_to_test/ML1M_FE_20261205T013653Z_df498848/E0_bias.npz",
+    "E0_bias_sha256": "b2a236407f6cd5cb8bac2e7f49bbb0cb83c9f7679901561b4abf99e2212aed67",
+    "residuals": "artifacts/movielens_1m/final_evaluation/residuals/ml1m_final_trainval_to_test/ML1M_FE_20261205T013653Z_df498848/trainval_residuals.parquet",
+    "S1_xbar": "artifacts/movielens_1m/final_evaluation/bias/ml1m_final_trainval_to_test/ML1M_FE_20261205T013653Z_df498848/S1_xbar.npy",
+    "factors": {
+      "B0": "c4f8272438577e9a80903a5839f8cbcd47c536a4662b0bb9f5027b139edbbffb",
+      "B1": "2d59dc1fc6978a14ccbcee3fb0c421f73e42f1ee50235f6fe67334138209da47",
+      "S1": "8aad3d5549cf7c0e3a19ee371e3c29f96995182c80bbbbfc2948a286e2e2e67a",
+      "E2": "4ce120a3ea80c080e25cd2d3fa86f425aa5d1ec24620e70c976d33da182e997f"
+    }
+  },
+  "held_out_evidence_primary": {
+    "S1-G025_ndcg10": 0.2379074789682581,
+    "RP90_ndcg10": 0.21175920995562503,
+    "rel_lift": 0.12348114170860637,
+    "meets_plus3pct": true,
+    "paired_S1-G025_vs_RP90": {
+      "n_users": 1158,
+      "n_replicates": 2000,
+      "seed": 42,
+      "mean_a": 0.2379074789682581,
+      "mean_b": 0.21175920995562503,
+      "obs_diff": 0.026148269012633066,
+      "ci95_diff": [
+        0.020403182731268205,
+        0.03198324724850038
+      ],
+      "obs_rel_diff": 0.12348114170860638,
+      "ci95_rel_diff": [
+        0.09511307275315517,
+        0.1545829216126256
+      ],
+      "a_better_share": 0.43005181347150256,
+      "b_better_share": 0.2236614853195164,
+      "interval_label": "exploratory_individual_unadjusted"
+    }
+  },
+  "held_out_evidence_secondary_28d": {
+    "S1-G025_ndcg10": 0.12117018112406681,
+    "RP90_ndcg10": 0.11021868293235099,
+    "rel_lift": 0.09936154107772761,
+    "meets_plus3pct": true,
+    "paired_S1-G025_vs_RP90": {
+      "n_users": 504,
+      "n_replicates": 2000,
+      "seed": 42,
+      "mean_a": 0.12117018112406681,
+      "mean_b": 0.11021868293235099,
+      "obs_diff": 0.01095149819171583,
+      "ci95_diff": [
+        0.004173464275872764,
+        0.018108280283424625
+      ],
+      "obs_rel_diff": 0.09936154107772763,
+      "ci95_rel_diff": [
+        0.03618939143463597,
+        0.17320586473064523
+      ],
+      "a_better_share": 0.24206349206349206,
+      "b_better_share": 0.1626984126984127,
+      "interval_label": "exploratory_individual_unadjusted"
+    }
+  },
+  "validation_selection_evidence": {
+    "source": "ML1M_PS_20261205T005506Z_2fd70a9b",
+    "S1-G025_val_ndcg10": 0.15035322008742547,
+    "RP90_val_ndcg10": 0.13406323054906769
+  },
+  "serving_reuse": {
+    "numpy_scoring": "src/evaluation/scoring.py",
+    "shrinkage": "src/evaluation/shrinkage.py",
+    "bias_scoring": "src/evaluation/bias_scoring.py",
+    "not_implemented": "serving layer / API"
+  },
+  "known_limitations": [
+    "Rating timestamps are publication times, not consumption.",
+    "Warm Test users are a selected population.",
+    "Nested Test horizons are not independent replications.",
+    "Validation intervals were exploratory; Test confirms G025 vs RP90 on primary horizon.",
+    "E2 residual MF is two-stage, not jointly optimized biased MF.",
+    "Engineering default remains an owner decision."
+  ],
+  "owner_decisions_remaining": [
+    "Engineering serving default (G025 vs RP90 vs other)",
+    "Whether to precompute xtilde_u or compute at inference",
+    "Serving SLA / catalog refresh cadence"
+  ]
+}

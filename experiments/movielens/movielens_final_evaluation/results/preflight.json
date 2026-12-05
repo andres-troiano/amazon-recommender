@@ -1,0 +1,11 @@
+{
+  "git_head_at_start": "5bac4a5c8be73f0ab02fba156fd3fd37b7726bef",
+  "commits_99a2a3d_to_head": [
+    "1d73915 feedback encodings",
+    "5bac4a5 shrinkage"
+  ],
+  "historical_declarations_verified": true,
+  "no_prior_test_scoring_artifacts_in_feedback_or_shrinkage_namespaces": true,
+  "shrinkage_tests": "6 passed",
+  "allow_final_ml1m_patch": true
+}

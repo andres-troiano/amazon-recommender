@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/movielens/movielens_final_evaluation/results/model_selection_handoff.json",
+  "private_original_path": "docs/local/movielens_final_evaluation/results/model_selection_handoff.json",
+  "original_sha256": "dcf04309b10193a671ecddc19c95209379ec0767c86dca90fb00dc2cc9dd9e03",
+  "derivative_sha256": "57fddc1af22a9d77a0863242a844988203481394da37de7ad2471db986d86553",
+  "byte_identical_to_original": false,
+  "absolute_path_replacements": 5,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+  "note": "Private original under docs/local/ remains the byte-identical historical record."
+}

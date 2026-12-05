@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/movielens/movielens_final_evaluation/results/artifact_freeze.json",
+  "private_original_path": "docs/local/movielens_final_evaluation/results/artifact_freeze.json",
+  "original_sha256": "a92cd8e14186fc66966d9b5b425fb85c8514b1924ff09e2755754bdedfb19d9e",
+  "derivative_sha256": "6112f8beb2e48e57069bb77eacfe2f23ee7c4d0dc8ee5502f565d4bc61dce673",
+  "byte_identical_to_original": false,
+  "absolute_path_replacements": 4,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+  "note": "Private original under docs/local/ remains the byte-identical historical record."
+}

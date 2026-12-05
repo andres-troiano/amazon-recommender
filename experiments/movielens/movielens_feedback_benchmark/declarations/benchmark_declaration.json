@@ -1,0 +1,171 @@
+{
+  "based_on_design_report": "docs/local/movielens_feedback_representation_design_report.md",
+  "benchmark_id": "ML1M_FB_20261205T003552Z_2d844fe9",
+  "bias_grid": {
+    "lambda_candidates": [
+      1.0,
+      5.0,
+      10.0
+    ],
+    "selection": "Validation warm-pair clipped RMSE; exact tie -> larger lambda",
+    "task": "rating_rmse_only"
+  },
+  "created_at_utc": "2026-12-05T00:35:52Z",
+  "dataset": {
+    "cutoff_unix": 975715200,
+    "cutoff_utc": "2000-12-02T00:00:00Z",
+    "dataset_id": "movielens_1m",
+    "protocol_dir": "data/processed/movielens_1m",
+    "snapshot_id": "ml1m_dev_train_to_val",
+    "split_id": "ml1m_g1",
+    "test_rows": 99987,
+    "train_rows": 797116,
+    "val_rows": 103106
+  },
+  "declaration_sha256": "80a1f4452fa033349d6463a2ab3bfffbfc543cc3fd028c7aa70117ebce048ba6",
+  "encodings": {
+    "binary": "ratings 4-5 -> +1; 1-3 omitted",
+    "explicit_residual": "all Train ratings; residual = r - (mu+bu+bi) unclipped; Spark explicit ALS",
+    "signed": "ratings 4-5 -> +1; 1-2 -> -1; 3 omitted"
+  },
+  "environment": {
+    "platform": "Darwin arm64",
+    "python": "3.11.14"
+  },
+  "fallback_policies": {
+    "explicit_ranking_rating": "missing residual factors -> bias-only; must remain finite; no silent NaN drops",
+    "implicit_ranking": "missing user factor -> Historical Popularity; missing item factors -> popularity fill after factor-backed prefix; all-rating seen masking",
+    "zero_valued_factors": "treated as present factors (not missing); report separately"
+  },
+  "fixed_als_settings": {
+    "blockSize": 4096,
+    "checkpointInterval": 10,
+    "coldStartStrategy": "nan",
+    "nonnegative": false,
+    "numItemBlocks": 10,
+    "numUserBlocks": 10
+  },
+  "future_final_horizons_approved_not_executed": {
+    "note": "Nested horizons; same Train+Val history; not run in this milestone",
+    "primary": "full remaining Test from 2000-12-30 UTC",
+    "secondary": {
+      "days": 28,
+      "end_utc_exclusive": "2001-01-27T00:00:00Z",
+      "start_utc": "2000-12-30T00:00:00Z"
+    }
+  },
+  "git_checkpoint_at_declaration": "99a2a3d76ec2019217b29ca8d6720c3e04090b9c",
+  "metrics": {
+    "bootstrap_reps": 2000,
+    "bootstrap_seed": 42,
+    "k_values": [
+      5,
+      10,
+      20
+    ],
+    "task_a_primary": "macro binary NDCG@10 on Rule B",
+    "task_b_primary": "macro preference AUC on frozen common-scoreable cohort",
+    "task_c_primary": "clipped RMSE on warm pairs"
+  },
+  "name": "movielens_1m_feedback_representation_benchmark",
+  "namespaces": {
+    "bias_root": "artifacts/movielens_1m/feedback_benchmark/bias",
+    "docs_root": "docs/local/movielens_feedback_benchmark",
+    "factors_root": "artifacts/movielens_1m/feedback_benchmark/factors",
+    "mlflow_experiment": "movielens_1m_feedback_benchmark",
+    "pilot_factors_b0": "artifacts/movielens_1m/factors/ml1m_dev_train_to_val/ML1M_20261204T210717Z_a6c8e73e/als_implicit_r32_reg0.05_a10",
+    "residuals_root": "artifacts/movielens_1m/feedback_benchmark/residuals",
+    "runs_root": "artifacts/movielens_1m/feedback_benchmark/runs",
+    "training_inputs": "artifacts/movielens_1m/feedback_benchmark/training_inputs"
+  },
+  "new_als_fits_authorized": 5,
+  "populations": {
+    "preference_common_scoreable_expected": 291,
+    "preference_eligible_expected": 312,
+    "rule_b_targets_expected": 13792,
+    "rule_b_users_expected": 509,
+    "warm_rating_pairs_expected": 25718
+  },
+  "restrictions": {
+    "no_auto_commit": true,
+    "no_electronics_changes": true,
+    "no_serving": true,
+    "no_test_scoring": true,
+    "no_trainval_fitting": true
+  },
+  "selection_stopping": {
+    "do_not_replace_ndcg_with_auc_or_rmse": true,
+    "no_additional_hyperparameter_search": true,
+    "practical_reference": "+3% relative NDCG@10 vs Recent Popularity 90d (~0.004022 absolute at baseline 0.134063)",
+    "ranking_leader": "highest Val Rule B NDCG@10 among eligible candidates",
+    "stop_after_approved_matrix": true
+  },
+  "training_matrix": {
+    "B0": {
+      "alpha": 10.0,
+      "artifact_id": "B0_als_implicit_r32_reg0.05_a10",
+      "family": "binary_implicit",
+      "max_iter": 10,
+      "rank": 32,
+      "reg_param": 0.05,
+      "retrain": false,
+      "role": "reuse_pilot",
+      "seed": 42
+    },
+    "B1": {
+      "alpha": 10.0,
+      "artifact_id": "B1_als_implicit_r32_reg0.2_a10",
+      "family": "binary_implicit",
+      "max_iter": 10,
+      "rank": 32,
+      "reg_param": 0.2,
+      "retrain": true,
+      "role": "new_fit",
+      "seed": 42
+    },
+    "B2": {
+      "alpha": 40.0,
+      "artifact_id": "B2_als_implicit_r32_reg0.05_a40",
+      "family": "binary_implicit",
+      "max_iter": 10,
+      "rank": 32,
+      "reg_param": 0.05,
+      "retrain": true,
+      "role": "new_fit",
+      "seed": 42
+    },
+    "E1": {
+      "alpha": null,
+      "artifact_id": "E1_als_explicit_residual_r32_reg0.2",
+      "family": "explicit_residual",
+      "max_iter": 10,
+      "rank": 32,
+      "reg_param": 0.2,
+      "retrain": true,
+      "role": "new_fit",
+      "seed": 42
+    },
+    "E2": {
+      "alpha": null,
+      "artifact_id": "E2_als_explicit_residual_r64_reg0.2",
+      "family": "explicit_residual",
+      "max_iter": 10,
+      "rank": 64,
+      "reg_param": 0.2,
+      "retrain": true,
+      "role": "new_fit",
+      "seed": 42
+    },
+    "S1": {
+      "alpha": 10.0,
+      "artifact_id": "S1_als_signed_r32_reg0.05_a10",
+      "family": "signed_implicit",
+      "max_iter": 10,
+      "rank": 32,
+      "reg_param": 0.05,
+      "retrain": true,
+      "role": "new_fit",
+      "seed": 42
+    }
+  }
+}

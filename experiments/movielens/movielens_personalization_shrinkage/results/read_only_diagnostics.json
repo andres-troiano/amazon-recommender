@@ -1,0 +1,471 @@
+{
+  "created_at_utc": "2026-12-05T00:56:05Z",
+  "experiment_id": "ML1M_PS_20261205T005506Z_2fd70a9b",
+  "explicit_residual_diagnostics": {
+    "factor_norms": {
+      "E1": {
+        "user_norms": {
+          "n": 5390,
+          "mean": 0.15270833704836573,
+          "std": 0.1288735709092964,
+          "min": 0.004164359433462726,
+          "p10": 0.030052938305740316,
+          "p50": 0.11967197963577075,
+          "p90": 0.3141878413250933,
+          "max": 1.4529133614379421
+        },
+        "item_norms": {
+          "n": 3662,
+          "mean": 0.23891000649995459,
+          "std": 0.2617843914205434,
+          "min": 0.0016193780348358609,
+          "p10": 0.04959308760479605,
+          "p50": 0.16327461843491622,
+          "p90": 0.48616178138039595,
+          "max": 2.447986333286028
+        },
+        "dim": 32
+      },
+      "E2": {
+        "user_norms": {
+          "n": 5390,
+          "mean": 0.15543083290547635,
+          "std": 0.13033111880292533,
+          "min": 0.00491505230577025,
+          "p10": 0.031069547196224876,
+          "p50": 0.12164189621396118,
+          "p90": 0.31880075344267644,
+          "max": 1.4515744422785986
+        },
+        "item_norms": {
+          "n": 3662,
+          "mean": 0.2427055664258457,
+          "std": 0.2626772603530651,
+          "min": 0.0016642060573182165,
+          "p10": 0.05092053119646725,
+          "p50": 0.1676302811636419,
+          "p90": 0.491210555659444,
+          "max": 2.467578089834407
+        },
+        "dim": 64
+      }
+    },
+    "train": {
+      "n_residuals": 797116,
+      "residual_distribution": {
+        "n": 797116,
+        "mean": -0.0028434922024364764,
+        "std": 0.9000090651241346,
+        "min": -4.886542323259283,
+        "p10": -1.196504269518918,
+        "p50": 0.07112951256300115,
+        "p90": 1.07814531168514,
+        "max": 4.923156749856442
+      },
+      "latent_E1": {
+        "n": 797116,
+        "mean": 0.0034321457222450495,
+        "std": 0.03292788579702712,
+        "min": -1.795721906676717,
+        "p10": -0.021312101733878833,
+        "p50": 0.0011318931308605387,
+        "p90": 0.03206495771426551,
+        "max": 1.9275710610518657
+      },
+      "latent_E2": {
+        "n": 797116,
+        "mean": 0.0035610585463866137,
+        "std": 0.03379779799355591,
+        "min": -1.7962038322286196,
+        "p10": -0.022160673352929774,
+        "p50": 0.00118704143766025,
+        "p90": 0.03330091058531652,
+        "max": 1.9323764398568795
+      },
+      "abs_latent_E1_over_abs_residual_mean": 0.024693487989299386,
+      "abs_latent_E1_over_abs_bias_pred_mean": 0.004893675275313499,
+      "corr_latent_E1_E2": 0.9997421772228784,
+      "rmse_latent_E1_vs_residual": 0.8925752110181492,
+      "rmse_zero_vs_residual": 0.9000135569831847,
+      "rmse_latent_E2_vs_residual": 0.8923227183487734,
+      "train_residual_reconstruction_improvement_E1": 0.008264704356197305,
+      "train_residual_reconstruction_improvement_E2": 0.008545247540704626
+    },
+    "validation_warm": {
+      "n_pairs": 25718,
+      "latent_E1": {
+        "n": 25718,
+        "mean": 0.0028283145722078633,
+        "std": 0.034794845951591186,
+        "min": -0.7783226697143912,
+        "p10": -0.02610309841071981,
+        "p50": 0.001122202741027081,
+        "p90": 0.03416261740753782,
+        "max": 0.4321754487870521
+      },
+      "latent_E2": {
+        "n": 25718,
+        "mean": 0.002922984534340601,
+        "std": 0.03593668713741799,
+        "min": -0.7314481668324143,
+        "p10": -0.027105797891589206,
+        "p50": 0.001176157770028904,
+        "p90": 0.035424711332436354,
+        "max": 0.44279612489189235
+      },
+      "corr_latent_E1_E2": 0.999652764234995,
+      "corr_pred_E1_E2": 0.999997314278786,
+      "mae_pred_E1_vs_E2": 0.0008091170183967417,
+      "mae_latent_E1_vs_E2": 0.0008091170183967398,
+      "rmse_latent_E1_vs_val_residual": 0.8969305879188232,
+      "rmse_zero_vs_val_residual": 0.9034020995277315,
+      "rmse_latent_E2_vs_val_residual": 0.896704583792412,
+      "note": "Val residual = rating - unclipped bias; not jointly optimized biased MF."
+    },
+    "interpretation_limits": [
+      "Factor norms alone do not establish predictive importance of dot products.",
+      "Diagnostics characterize tested E1/E2 under declared regParam=0.2; not all explicit MF methods.",
+      "Cannot infer that regularization is definitively causal for weak ranking without further experiments (not authorized)."
+    ]
+  },
+  "previous_benchmark_completeness": {
+    "available_in_eval_summary": {
+      "rule_a_metrics": true,
+      "cold_user_metrics": true,
+      "fallback_diagnostics": true,
+      "personalization_controls": true,
+      "paired_ranking": true,
+      "paired_auc": true,
+      "target_bins": true
+    },
+    "rule_a_ndcg10": {
+      "random": 0.008788002742138201,
+      "historical_popularity": 0.1333836761243237,
+      "recent_popularity": 0.13406323054906769,
+      "B0": 0.12498078757360652,
+      "B1": 0.1278007252736932,
+      "B2": 0.09368687563681977,
+      "S1": 0.1343110678554796,
+      "E0": 0.039692401323549106,
+      "E1": 0.03862978928149592,
+      "E2": 0.03858879447053244
+    },
+    "cold_ndcg10": {
+      "random": 0.021304153974956972,
+      "historical_popularity": 0.3676313598319599,
+      "recent_popularity": 0.364337025769195,
+      "B0": 0.3676313598319599,
+      "B1": 0.3676313598319599,
+      "B2": 0.3676313598319599,
+      "S1": 0.3676313598319599,
+      "E0": 0.10426380860491172,
+      "E1": 0.10426380860491172,
+      "E2": 0.10426380860491172
+    },
+    "fallback_S1_rule_b_k10": {
+      "total_slots": 5090,
+      "model_slots": 5090,
+      "user_fallback_slots": 0,
+      "item_fallback_slots": 0,
+      "popularity_filled_slots": 0,
+      "padding_slots": 0,
+      "users_with_user_fallback": 0,
+      "users_with_item_fallback": 0
+    },
+    "personalization_S1": {
+      "model": "S1",
+      "personalized_ndcg_at_10": 0.1343110678554796,
+      "item_mean_ndcg_at_10": 0.13511756691592314,
+      "permutation": [
+        {
+          "seed": 42,
+          "ndcg_at_10": 0.08123011113963877,
+          "common_cohort_auc": 0.6315392974637372,
+          "changed_factor_rate": 1.0,
+          "perm_info": {
+            "seed": 42,
+            "total_fixed_points": 0,
+            "strata": {
+              "1-19": {
+                "size": 51,
+                "fixed_points": 0
+              },
+              "100-199": {
+                "size": 137,
+                "fixed_points": 0
+              },
+              "20-49": {
+                "size": 75,
+                "fixed_points": 0
+              },
+              "200+": {
+                "size": 122,
+                "fixed_points": 0
+              },
+              "50-99": {
+                "size": 124,
+                "fixed_points": 0
+              }
+            }
+          }
+        },
+        {
+          "seed": 43,
+          "ndcg_at_10": 0.07975291728862466,
+          "common_cohort_auc": 0.6554679714239533,
+          "changed_factor_rate": 1.0,
+          "perm_info": {
+            "seed": 43,
+            "total_fixed_points": 0,
+            "strata": {
+              "1-19": {
+                "size": 51,
+                "fixed_points": 0
+              },
+              "100-199": {
+                "size": 137,
+                "fixed_points": 0
+              },
+              "20-49": {
+                "size": 75,
+                "fixed_points": 0
+              },
+              "200+": {
+                "size": 122,
+                "fixed_points": 0
+              },
+              "50-99": {
+                "size": 124,
+                "fixed_points": 0
+              }
+            }
+          }
+        },
+        {
+          "seed": 44,
+          "ndcg_at_10": 0.07480026608413551,
+          "common_cohort_auc": 0.6393250903978244,
+          "changed_factor_rate": 1.0,
+          "perm_info": {
+            "seed": 44,
+            "total_fixed_points": 0,
+            "strata": {
+              "1-19": {
+                "size": 51,
+                "fixed_points": 0
+              },
+              "100-199": {
+                "size": 137,
+                "fixed_points": 0
+              },
+              "20-49": {
+                "size": 75,
+                "fixed_points": 0
+              },
+              "200+": {
+                "size": 122,
+                "fixed_points": 0
+              },
+              "50-99": {
+                "size": 124,
+                "fixed_points": 0
+              }
+            }
+          }
+        }
+      ],
+      "common_cohort_auc_personalized": 0.7631957336240417,
+      "common_cohort_auc_item_mean": 0.7192045421937316
+    },
+    "missing_without_rerun": [
+      "Paired bootstrap intervals for personalized vs item-mean NDCG/AUC were not persisted as dedicated paired objects (point estimates exist in personalization_controls).",
+      "Supplementary lexicographic fallback-aware preference AUC was intentionally omitted.",
+      "Some requested historical pilot paired comparisons beyond those in task_a_paired_ndcg10_rule_b / task_b_paired_auc."
+    ],
+    "recoverable_by_simple_aggregation": [
+      "Rule A / cold NDCG from task_a_ranking nested metrics",
+      "Fallback slot counts from evaluate_ranking fallback.per_k",
+      "Permutation means from personalization_controls.permutation lists"
+    ],
+    "personalized_vs_item_mean_point_estimates": {
+      "S1": {
+        "ndcg_personalized": 0.1343110678554796,
+        "ndcg_item_mean": 0.13511756691592314,
+        "ndcg_diff": -0.0008064990604435274,
+        "auc_personalized": 0.7631957336240417,
+        "auc_item_mean": 0.7192045421937316,
+        "auc_diff": 0.04399119143031005
+      },
+      "strongest_binary": {
+        "ndcg_personalized": 0.1278007252736932,
+        "ndcg_item_mean": 0.13564080719401417,
+        "ndcg_diff": -0.007840081920320957,
+        "auc_personalized": 0.7524191778782335,
+        "auc_item_mean": 0.7054656437778124,
+        "auc_diff": 0.046953534100421135
+      },
+      "strongest_explicit": {
+        "ndcg_personalized": 0.03862978928149592,
+        "ndcg_item_mean": 0.03950869468922938,
+        "ndcg_diff": -0.0008789054077334574,
+        "auc_personalized": 0.779774796749869,
+        "auc_item_mean": 0.7732731750851037,
+        "auc_diff": 0.006501621664765311
+      }
+    }
+  },
+  "training_runtime": {
+    "fits": {
+      "B0": {
+        "status": "reused",
+        "seconds_reported": null,
+        "resumed": true
+      },
+      "B1": {
+        "status": "ok",
+        "seconds_reported": 6.25,
+        "resumed": null,
+        "manifest_timings_sec": {
+          "input_validation": 0.0,
+          "fit": 4.335,
+          "export": 0.156,
+          "verification": 0.369,
+          "write_factors": 0.001,
+          "total": 6.181
+        },
+        "timing_keys_meaning": {
+          "input_validation": "pre-fit checks on training arrays",
+          "fit": "Spark ALS model.fit wall time (includes Spark job execution / materialization of the fitted model)",
+          "export": "collect factors from Spark to driver",
+          "verification": "coverage / normal-equation style checks",
+          "write_factors": "serialize factors.npz",
+          "total": "summed pipeline inside train_and_export_custom (excludes Spark session creation if session reused)"
+        }
+      },
+      "B2": {
+        "status": "ok",
+        "seconds_reported": 2.37,
+        "resumed": null,
+        "manifest_timings_sec": {
+          "input_validation": 0.0,
+          "fit": 2.04,
+          "export": 0.049,
+          "verification": 0.143,
+          "write_factors": 0.001,
+          "total": 2.311
+        },
+        "timing_keys_meaning": {
+          "input_validation": "pre-fit checks on training arrays",
+          "fit": "Spark ALS model.fit wall time (includes Spark job execution / materialization of the fitted model)",
+          "export": "collect factors from Spark to driver",
+          "verification": "coverage / normal-equation style checks",
+          "write_factors": "serialize factors.npz",
+          "total": "summed pipeline inside train_and_export_custom (excludes Spark session creation if session reused)"
+        }
+      },
+      "S1": {
+        "status": "ok",
+        "seconds_reported": 2.27,
+        "resumed": null,
+        "manifest_timings_sec": {
+          "input_validation": 0.0,
+          "fit": 1.926,
+          "export": 0.057,
+          "verification": 0.135,
+          "write_factors": 0.001,
+          "total": 2.215
+        },
+        "timing_keys_meaning": {
+          "input_validation": "pre-fit checks on training arrays",
+          "fit": "Spark ALS model.fit wall time (includes Spark job execution / materialization of the fitted model)",
+          "export": "collect factors from Spark to driver",
+          "verification": "coverage / normal-equation style checks",
+          "write_factors": "serialize factors.npz",
+          "total": "summed pipeline inside train_and_export_custom (excludes Spark session creation if session reused)"
+        }
+      },
+      "E1": {
+        "status": "ok",
+        "seconds_reported": 2.23,
+        "resumed": null,
+        "manifest_timings_sec": {
+          "input_validation": 0.0,
+          "fit": 1.858,
+          "export": 0.046,
+          "verification": 0.16,
+          "write_factors": 0.001,
+          "total": 2.167
+        },
+        "timing_keys_meaning": {
+          "input_validation": "pre-fit checks on training arrays",
+          "fit": "Spark ALS model.fit wall time (includes Spark job execution / materialization of the fitted model)",
+          "export": "collect factors from Spark to driver",
+          "verification": "coverage / normal-equation style checks",
+          "write_factors": "serialize factors.npz",
+          "total": "summed pipeline inside train_and_export_custom (excludes Spark session creation if session reused)"
+        }
+      },
+      "E2": {
+        "status": "ok",
+        "seconds_reported": 4.23,
+        "resumed": null,
+        "manifest_timings_sec": {
+          "input_validation": 0.0,
+          "fit": 3.739,
+          "export": 0.05,
+          "verification": 0.267,
+          "write_factors": 0.002,
+          "total": 4.16
+        },
+        "timing_keys_meaning": {
+          "input_validation": "pre-fit checks on training arrays",
+          "fit": "Spark ALS model.fit wall time (includes Spark job execution / materialization of the fitted model)",
+          "export": "collect factors from Spark to driver",
+          "verification": "coverage / normal-equation style checks",
+          "write_factors": "serialize factors.npz",
+          "total": "summed pipeline inside train_and_export_custom (excludes Spark session creation if session reused)"
+        }
+      }
+    },
+    "aggregate": {
+      "train_summary_total_elapsed_sec": 24.98,
+      "sum_new_fit_seconds": 17.35
+    },
+    "boundary_note": "Reported ~17s refers to summed per-fit `seconds` / manifest totals for the five new ALS exports inside an already-running Spark session in the train script, not a cold-start Spark JVM + full end-to-end Validation evaluation. Exact session-init time was not separately persisted."
+  },
+  "bias_convergence": {
+    "selected_lambda": 5.0,
+    "grid": [
+      {
+        "lambda": 1.0,
+        "val_rmse_clipped": 0.9054380226807397,
+        "converged": false,
+        "iterations": 500,
+        "final_max_abs_change": 6.2470930412561465e-06
+      },
+      {
+        "lambda": 5.0,
+        "val_rmse_clipped": 0.9033360203532099,
+        "converged": true,
+        "iterations": 173,
+        "final_max_abs_change": 9.614148855710547e-07
+      },
+      {
+        "lambda": 10.0,
+        "val_rmse_clipped": 0.9033853002376007,
+        "converged": true,
+        "iterations": 98,
+        "final_max_abs_change": 9.94297514780862e-07
+      }
+    ],
+    "note": "\u03bb=1 hit max_iter without meeting tol; \u03bb=5 (selected) and \u03bb=10 converged. No re-run."
+  },
+  "item_bias_vs_popularity": {
+    "corr_item_bias_vs_hist_pos_count": 0.4395806914964059,
+    "corr_item_bias_vs_recent_90d_pos_count": 0.4382811382308267,
+    "spearman_item_bias_vs_hist_pos": 0.4965768394909394,
+    "spearman_item_bias_vs_recent_90d": 0.5047401726028686,
+    "e0_preference_auc_common": 0.77316946077378,
+    "interpretation": "E0 ranks by b_i for a fixed user (global item-quality signal), distinct from positive-frequency Popularity. Moderate correlation with counts does not make them equivalent. High E0 AUC shows conditional preference discrimination without user-specific ranking personalization."
+  }
+}

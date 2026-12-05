@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/movielens/movielens_personalization_shrinkage/results/gamma_metrics.json",
+  "private_original_path": "docs/local/movielens_personalization_shrinkage/results/gamma_metrics.json",
+  "original_sha256": "27f3c7384c3217fc83d4e3116cad144e7847bb7f0a4ad67bee7fc3bb1ec278f6",
+  "derivative_sha256": "5a2268d8a8334b78b79ed5747e1b10df66084152d3b1e70d08fcd3cc7f80bb3a",
+  "byte_identical_to_original": false,
+  "absolute_path_replacements": 5,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+  "note": "Private original under docs/local/ remains the byte-identical historical record."
+}

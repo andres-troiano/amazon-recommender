@@ -1,0 +1,11 @@
+{
+  "kind": "publication_sanitized_derivative",
+  "public_path": "experiments/movielens/movielens_personalization_shrinkage/results/shrinkage_eval_summary.json",
+  "private_original_path": "docs/local/movielens_personalization_shrinkage/results/shrinkage_eval_summary.json",
+  "original_sha256": "0e0623513a8f97ca8fefc6f2eb887b479be99bda96a8f82331d094da08e84757",
+  "derivative_sha256": "de4a7a89c2acd2d17cd4c7caf08167543e5de5cc9d035183560084fcad05c79c",
+  "byte_identical_to_original": false,
+  "absolute_path_replacements": 5,
+  "fields_changed_summary": "Replaced personal absolute filesystem prefixes with repository-relative paths. Scientific identifiers/metrics not intentionally altered.",
+  "note": "Private original under docs/local/ remains the byte-identical historical record."
+}

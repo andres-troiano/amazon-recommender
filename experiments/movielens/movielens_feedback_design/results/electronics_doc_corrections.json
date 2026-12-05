@@ -1,0 +1,29 @@
+{
+  "category_overlap_D2": {
+    "issue": "Closure mixed target-weighted Observed (0.715) with user-macro excess (+0.089)",
+    "corrected_user_macro": {
+      "L1": {
+        "obs": 0.7225,
+        "exp": 0.6338,
+        "excess": 0.0887
+      },
+      "L2_pooled": {
+        "obs": 0.3943,
+        "exp": 0.281,
+        "excess": 0.1133
+      }
+    },
+    "target_weighted": {
+      "L1": 0.7152,
+      "L2_pooled": 0.3954
+    },
+    "source": "docs/local/electronics_reformulation/results/stage_b_category_signal.json"
+  },
+  "graph_recoverability_F": {
+    "issue": "Closure said ~9.6% of eligible targets connected; contextual report: 9.6% of users",
+    "user_level_hit_coverage": 0.0957,
+    "macro_user_target_recall": 0.053,
+    "micro_target_recall": "not separately stored; JSON frac_targets_connected_any_support equals user-hit rate (misnamed)",
+    "source": "docs/local/electronics_contextual_feasibility/results/stage_bcd_results.json"
+  }
+}

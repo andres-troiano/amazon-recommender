@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "n_factor_items": 3468,
+    "n_factor_users": 5386,
+    "xbar_norm": 0.8528361956999619
+  },
+  "preference_auc_item_mean": {
+    "auc_quantiles": {
+      "max": 1.0,
+      "mean": 0.7036939975614497,
+      "min": 0.0,
+      "n": 291,
+      "p10": 0.25,
+      "p25": 0.5886261261261261,
+      "p50": 0.7563265306122449,
+      "p75": 0.9014365624205442,
+      "p90": 1.0,
+      "p95": 1.0,
+      "p99": 1.0
+    },
+    "macro_auc": 0.7036939975614497,
+    "n_users": 291
+  },
+  "ranking_rule_b": {
+    "historical_popularity": {
+      "catalog_coverage_at_10": 0.03276897870016385,
+      "ndcg_at_10": 0.1333836761243237,
+      "precision_at_10": 0.11944990176817291,
+      "recall_at_10": 0.049317774026995304
+    },
+    "item_mean_als": {
+      "catalog_coverage_at_10": 0.030857454942654287,
+      "ndcg_at_10": 0.1352251519217842,
+      "precision_at_10": 0.12043222003929274,
+      "recall_at_10": 0.05531767497265475
+    },
+    "paired_item_mean_minus_recent_ndcg10": {
+      "ci_high": 0.005376183914287131,
+      "ci_low": -0.0029923104264456993,
+      "mean": 0.001161921372716522,
+      "n": 509
+    },
+    "paired_personal_minus_item_mean_ndcg10": {
+      "ci_high": 0.006763383386037276,
+      "ci_low": -0.02680940991391338,
+      "mean": -0.010244364348177713,
+      "n": 509
+    },
+    "personalized_als": {
+      "catalog_coverage_at_10": 0.22910977607864555,
+      "ndcg_at_10": 0.12498078757360652,
+      "precision_at_10": 0.10255402750491159,
+      "recall_at_10": 0.06622766687353625
+    },
+    "recent_popularity": {
+      "catalog_coverage_at_10": 0.031676679410158386,
+      "ndcg_at_10": 0.13406323054906769,
+      "precision_at_10": 0.118860510805501,
+      "recall_at_10": 0.05500764178185485
+    }
+  }
+}

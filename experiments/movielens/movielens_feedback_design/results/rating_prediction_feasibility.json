@@ -1,0 +1,25 @@
+{
+  "infrastructure": {
+    "explicit_als": "src/models/als_protocol.py FAMILY_EXPLICIT on history_interactions",
+    "fit_global_mean": "src/evaluation/baselines.py:fit_global_mean",
+    "fit_user_item_bias": "src/evaluation/baselines.py:fit_user_item_bias (alternating closed form, lambda)",
+    "implicit_als_rating": "not applicable \u2014 implicit scores are not calibrated ratings",
+    "predict_bias": "src/evaluation/baselines.py:predict_bias",
+    "rmse_mae": "src/evaluation/metrics.py:evaluate_rating_predictions (clip [1,5])"
+  },
+  "mean_rating": 3.4788474998055836,
+  "n_warm_user_item_pairs": 25718,
+  "note": "No rating models fitted in this milestone.",
+  "proposed_controls": [
+    "Global Mean",
+    "Regularized User+Item Bias",
+    "Bias-aware Explicit MF (two-stage residual)"
+  ],
+  "rating_distribution": {
+    "1.0": 1464,
+    "2.0": 3240,
+    "3.0": 7222,
+    "4.0": 9101,
+    "5.0": 4691
+  }
+}

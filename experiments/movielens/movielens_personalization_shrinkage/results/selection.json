@@ -1,0 +1,12 @@
+{
+  "strongest_intermediate": "S1-G025",
+  "strongest_gamma": 0.25,
+  "ndcg_at_10": 0.15035322008742547,
+  "exceeds_S1G100": true,
+  "exceeds_S1G000": true,
+  "exceeds_RP90": true,
+  "meets_plus3pct_practical": true,
+  "practical_threshold_ndcg10": 0.13808512746553972,
+  "rp90_ndcg10_observed": 0.13406323054906769,
+  "promote_shrinkage_candidate": true
+}

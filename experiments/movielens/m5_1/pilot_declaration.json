@@ -1,0 +1,123 @@
+{
+  "pilot_id": "ML1M_20261204T210717Z_a6c8e73e",
+  "declaration_sha256": "a6c8e73e8e37934f92cd421bf726cb995824f87ac7fa1079df93aac206ca2fcd",
+  "declared_at_utc": "2026-12-04T21:07:17Z",
+  "milestone": "M5.1",
+  "dataset_id": "movielens_1m",
+  "dataset_fingerprint_sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+  "split_id": "ml1m_g1",
+  "cutoffs": {
+    "t1_unix": 975715200,
+    "t1_utc": "2000-12-02T00:00:00Z",
+    "t2_unix": 978134400,
+    "t2_utc": "2000-12-30T00:00:00Z",
+    "rule": "Train: t < T1 | Val: T1 <= t < T2 | Test: t >= T2 (half-open UTC)"
+  },
+  "snapshot_id": "ml1m_dev_train_to_val",
+  "mapping_version": "29ba19b81fedab0b34b37a1a5f004cc50139a8a327af311e16fb9858686945fc",
+  "forbidden_snapshot_ids": [
+    "ml1m_final_trainval_to_test",
+    "dev_train_to_val",
+    "final_trainval_to_test"
+  ],
+  "namespaces": {
+    "protocol_dir": "data/processed/movielens_1m",
+    "artifacts_root": "artifacts/movielens_1m",
+    "factors_root": "artifacts/movielens_1m/factors",
+    "runs_root": "artifacts/movielens_1m/runs",
+    "mlflow_experiment": "movielens_1m_pilot"
+  },
+  "ranking_baselines": [
+    {
+      "model": "random",
+      "seed": 42
+    },
+    {
+      "model": "historical_popularity",
+      "metric": "count(rating >= 4 in H)"
+    },
+    {
+      "model": "recent_popularity",
+      "window_days": 90,
+      "metric": "count(rating >= 4 in [T1-90d, T1))"
+    }
+  ],
+  "als_configs": [
+    {
+      "family": "als_implicit",
+      "rank": 32,
+      "reg_param": 0.05,
+      "alpha": 10.0,
+      "max_iter": 10,
+      "seed": 42,
+      "config_id": "als_implicit_r32_reg0.05_a10",
+      "implicitPrefs": true,
+      "alpha_active": true
+    },
+    {
+      "family": "als_implicit",
+      "rank": 64,
+      "reg_param": 0.05,
+      "alpha": 40.0,
+      "max_iter": 10,
+      "seed": 42,
+      "config_id": "als_implicit_r64_reg0.05_a40",
+      "implicitPrefs": true,
+      "alpha_active": true
+    },
+    {
+      "family": "als_implicit",
+      "rank": 64,
+      "reg_param": 1.0,
+      "alpha": 40.0,
+      "max_iter": 10,
+      "seed": 42,
+      "config_id": "als_implicit_r64_reg1_a40",
+      "implicitPrefs": true,
+      "alpha_active": true
+    }
+  ],
+  "als_fixed_settings": {
+    "maxIter": 10,
+    "seed": 42,
+    "nonnegative": false,
+    "numUserBlocks": 10,
+    "numItemBlocks": 10,
+    "blockSize": 4096,
+    "checkpointInterval": 10,
+    "coldStartStrategy": "nan",
+    "intermediateStorageLevel": "MEMORY_AND_DISK",
+    "finalStorageLevel": "MEMORY_AND_DISK"
+  },
+  "spark_settings": {
+    "spark.master": "local[8]",
+    "spark.driver.memory": "4g",
+    "spark.sql.session.timeZone": "UTC",
+    "spark.ui.enabled": "false",
+    "spark.sql.execution.arrow.pyspark.enabled": "true",
+    "spark.sql.execution.arrow.pyspark.fallback.enabled": "false",
+    "spark.sql.shuffle.partitions": "10",
+    "spark.default.parallelism": "10"
+  },
+  "global_seed": 42,
+  "evaluation": {
+    "ks": [
+      5,
+      10,
+      20
+    ],
+    "primary_cohort": "rule_b",
+    "secondary_cohorts": [
+      "rule_a",
+      "cold_users"
+    ],
+    "primary_metric": "ndcg_at_10",
+    "selection_rule": "Validation Rule B macro NDCG@10; ties -> lower rank -> predeclared order",
+    "ranking_only": true,
+    "personalization_diagnostic": {
+      "target": "best Validation Implicit ALS configuration",
+      "procedure": "single within-activity-bin user-factor derangement (seed=42), preserving recipient seen-item masks, candidate universes, and targets",
+      "bootstrap": "exploratory paired-user bootstrap intervals (n_resamples=2000, seed=42) vs strongest popularity baseline and shuffled-factor control"
+    }
+  }
+}

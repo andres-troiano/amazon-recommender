@@ -1,0 +1,179 @@
+{
+  "pilot_id": "ML1M_20261204T210717Z_a6c8e73e",
+  "declaration_sha256": "a6c8e73e8e37934f92cd421bf726cb995824f87ac7fa1079df93aac206ca2fcd",
+  "snapshot_id": "ml1m_dev_train_to_val",
+  "total_wall_sec": 14.275,
+  "configs": [
+    {
+      "config_id": "als_implicit_r32_reg0.05_a10",
+      "status": "ok",
+      "timings_sec": {
+        "input_validation": 0.055,
+        "fit": 3.425,
+        "export": 0.187,
+        "verification": 0.35,
+        "write_factors": 0.012,
+        "total": 5.051
+      },
+      "factor_coverage": {
+        "users_in_training": 5386,
+        "items_in_training": 3468,
+        "users_in_history": 5390,
+        "items_in_catalog": 3662,
+        "user_factor_coverage": 0.9992578849721707,
+        "item_factor_coverage": 0.9470234844347352
+      },
+      "validation": {
+        "factors_pass_validate_factors": true,
+        "spark_prediction_agreement": {
+          "num_pairs": 5000,
+          "max_abs_diff": 2.7741788777291276e-07,
+          "mean_abs_diff": 1.2542567732898129e-08,
+          "max_rel_diff": 0.00029191373999685804,
+          "score_abs_max": 1.1845609491156328,
+          "tolerance_abs": 0.001,
+          "num_nan_spark_predictions": 0
+        },
+        "normal_equation_check": {
+          "num_users_checked": 202,
+          "relative_residual_weighted_lambda_max": 3.9500895002019684e-08,
+          "relative_residual_weighted_lambda_median": 1.1085324867461167e-08,
+          "relative_residual_unweighted_lambda_max": 0.04109325557816641,
+          "relative_residual_unweighted_lambda_median": 0.013991677638931572,
+          "weighted_lambda_semantics_confirmed": true,
+          "note": "residuals relative to |b|; factors are stored as float32 (expected residual ~1e-6)"
+        },
+        "artifact_round_trip_exact": true
+      },
+      "resources_after_fit": {
+        "jvm_pid": 26,
+        "jvm_peak_rss_mib": 1455.1,
+        "python_peak_rss_mib": 268.6,
+        "jvm_heap_max_mib": 4096.0,
+        "jvm_heap_used_mib": 207.1
+      },
+      "resources_end": {
+        "jvm_pid": 26,
+        "jvm_peak_rss_mib": 1455.1,
+        "python_peak_rss_mib": 283.0,
+        "jvm_heap_max_mib": 4096.0,
+        "jvm_heap_used_mib": 165.5
+      },
+      "factors_sha256": "13bcdf76596cc3cd92d51fe1f5d3fa7463dc9225c5d5022d63918b8dead90a08"
+    },
+    {
+      "config_id": "als_implicit_r64_reg0.05_a40",
+      "status": "ok",
+      "timings_sec": {
+        "input_validation": 0.054,
+        "fit": 2.816,
+        "export": 0.075,
+        "verification": 0.208,
+        "write_factors": 0.009,
+        "total": 3.222
+      },
+      "factor_coverage": {
+        "users_in_training": 5386,
+        "items_in_training": 3468,
+        "users_in_history": 5390,
+        "items_in_catalog": 3662,
+        "user_factor_coverage": 0.9992578849721707,
+        "item_factor_coverage": 0.9470234844347352
+      },
+      "validation": {
+        "factors_pass_validate_factors": true,
+        "spark_prediction_agreement": {
+          "num_pairs": 5000,
+          "max_abs_diff": 3.164689483803329e-07,
+          "mean_abs_diff": 2.389704064681645e-08,
+          "max_rel_diff": 0.0005228067278740132,
+          "score_abs_max": 1.3355106743505918,
+          "tolerance_abs": 0.001,
+          "num_nan_spark_predictions": 0
+        },
+        "normal_equation_check": {
+          "num_users_checked": 202,
+          "relative_residual_weighted_lambda_max": 2.6282842293968803e-08,
+          "relative_residual_weighted_lambda_median": 6.951141696269345e-09,
+          "relative_residual_unweighted_lambda_max": 0.0031485741337298964,
+          "relative_residual_unweighted_lambda_median": 0.0017989173379329654,
+          "weighted_lambda_semantics_confirmed": true,
+          "note": "residuals relative to |b|; factors are stored as float32 (expected residual ~1e-6)"
+        },
+        "artifact_round_trip_exact": true
+      },
+      "resources_after_fit": {
+        "jvm_pid": 26,
+        "jvm_peak_rss_mib": 1455.1,
+        "python_peak_rss_mib": 335.2,
+        "jvm_heap_max_mib": 4096.0,
+        "jvm_heap_used_mib": 324.9
+      },
+      "resources_end": {
+        "jvm_pid": 26,
+        "jvm_peak_rss_mib": 1455.1,
+        "python_peak_rss_mib": 342.5,
+        "jvm_heap_max_mib": 4096.0,
+        "jvm_heap_used_mib": 258.4
+      },
+      "factors_sha256": "fe802f6026107deb72b8afc26286d306a4977fbc8b90661b66f9e2459e4979f3"
+    },
+    {
+      "config_id": "als_implicit_r64_reg1_a40",
+      "status": "ok",
+      "timings_sec": {
+        "input_validation": 0.056,
+        "fit": 2.668,
+        "export": 0.054,
+        "verification": 0.171,
+        "write_factors": 0.01,
+        "total": 3.005
+      },
+      "factor_coverage": {
+        "users_in_training": 5386,
+        "items_in_training": 3468,
+        "users_in_history": 5390,
+        "items_in_catalog": 3662,
+        "user_factor_coverage": 0.9992578849721707,
+        "item_factor_coverage": 0.9470234844347352
+      },
+      "validation": {
+        "factors_pass_validate_factors": true,
+        "spark_prediction_agreement": {
+          "num_pairs": 5000,
+          "max_abs_diff": 2.916040504619133e-07,
+          "mean_abs_diff": 2.4117747555513906e-08,
+          "max_rel_diff": 0.0025465719364450028,
+          "score_abs_max": 1.0826927472209449,
+          "tolerance_abs": 0.001,
+          "num_nan_spark_predictions": 0
+        },
+        "normal_equation_check": {
+          "num_users_checked": 202,
+          "relative_residual_weighted_lambda_max": 4.0024228802898006e-08,
+          "relative_residual_weighted_lambda_median": 6.169444118178012e-09,
+          "relative_residual_unweighted_lambda_max": 0.07059782884707394,
+          "relative_residual_unweighted_lambda_median": 0.04259682331615403,
+          "weighted_lambda_semantics_confirmed": true,
+          "note": "residuals relative to |b|; factors are stored as float32 (expected residual ~1e-6)"
+        },
+        "artifact_round_trip_exact": true
+      },
+      "resources_after_fit": {
+        "jvm_pid": 26,
+        "jvm_peak_rss_mib": 1458.3,
+        "python_peak_rss_mib": 383.5,
+        "jvm_heap_max_mib": 4096.0,
+        "jvm_heap_used_mib": 137.9
+      },
+      "resources_end": {
+        "jvm_pid": 26,
+        "jvm_peak_rss_mib": 1458.3,
+        "python_peak_rss_mib": 383.5,
+        "jvm_heap_max_mib": 4096.0,
+        "jvm_heap_used_mib": 285.9
+      },
+      "factors_sha256": "b1b9fd6759dc9a00ae77c47c2924e54b5114dc0e03dbda6479f32f830b24e801"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "interpretation": "A large original-vs-shuffled gap indicates user-specific predictive information in factors. It does not by itself imply ALS beats Popularity on primary NDCG@10.",
+  "original_ndcg10": 0.12498078757360652,
+  "relative_drop_mean": 0.35125188750926883,
+  "seeds": [
+    {
+      "original_ndcg10": 0.12498078757360652,
+      "paired_original_minus_shuffled": {
+        "ci_high": 0.061128490228376235,
+        "ci_low": 0.02870042133770695,
+        "mean": 0.044624934166182996,
+        "n": 509
+      },
+      "permutation_stats": {
+        "frac_users_factor_changed": 1.0,
+        "seed": 42,
+        "strata": {
+          "1-19": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 51
+          },
+          "100-199": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 137
+          },
+          "20-49": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 75
+          },
+          "200+": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 122
+          },
+          "50-99": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 124
+          }
+        }
+      },
+      "preference_auc_shuffled": {
+        "macro_auc": 0.6248584020509377,
+        "n": 291
+      },
+      "seed": 42,
+      "shuffled_ndcg10": 0.08035585340742353
+    },
+    {
+      "original_ndcg10": 0.12498078757360652,
+      "paired_original_minus_shuffled": {
+        "ci_high": 0.0579558222561193,
+        "ci_low": 0.025097901278616067,
+        "mean": 0.04154354063811616,
+        "n": 509
+      },
+      "permutation_stats": {
+        "frac_users_factor_changed": 1.0,
+        "seed": 43,
+        "strata": {
+          "1-19": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 51
+          },
+          "100-199": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 137
+          },
+          "20-49": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 75
+          },
+          "200+": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 122
+          },
+          "50-99": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 124
+          }
+        }
+      },
+      "preference_auc_shuffled": {
+        "macro_auc": 0.6552291857875693,
+        "n": 291
+      },
+      "seed": 43,
+      "shuffled_ndcg10": 0.08343724693549036
+    },
+    {
+      "original_ndcg10": 0.12498078757360652,
+      "paired_original_minus_shuffled": {
+        "ci_high": 0.06369442293060446,
+        "ci_low": 0.028352632919555237,
+        "mean": 0.04553073780857364,
+        "n": 509
+      },
+      "permutation_stats": {
+        "frac_users_factor_changed": 1.0,
+        "seed": 44,
+        "strata": {
+          "1-19": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 51
+          },
+          "100-199": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 137
+          },
+          "20-49": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 75
+          },
+          "200+": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 122
+          },
+          "50-99": {
+            "derangement_verified": true,
+            "frac_changed": 1.0,
+            "num_users": 124
+          }
+        }
+      },
+      "preference_auc_shuffled": {
+        "macro_auc": 0.6260681808076484,
+        "n": 291
+      },
+      "seed": 44,
+      "shuffled_ndcg10": 0.07945004976503288
+    }
+  ],
+  "shuffled_ndcg10_mean": 0.08108105003598226,
+  "shuffled_ndcg10_range": [
+    0.07945004976503288,
+    0.08343724693549036
+  ],
+  "strata_definition": {
+    "basis": "historical_positive_count",
+    "labels": [
+      "1-19",
+      "20-49",
+      "50-99",
+      "100-199",
+      "200+"
+    ],
+    "sizes": {
+      "1-19": 51,
+      "100-199": 137,
+      "20-49": 75,
+      "200+": 122,
+      "50-99": 124
+    }
+  }
+}

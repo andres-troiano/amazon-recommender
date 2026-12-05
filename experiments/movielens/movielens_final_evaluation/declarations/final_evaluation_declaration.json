@@ -1,0 +1,221 @@
+{
+  "name": "movielens_1m_final_evaluation",
+  "experiment_id": "ML1M_FE_20261205T013653Z_df498848",
+  "created_at_utc": "20261205T013653Z",
+  "git_checkpoint_at_declaration": "5bac4a5c8be73f0ab02fba156fd3fd37b7726bef",
+  "source_experiments": {
+    "feedback_benchmark_id": "ML1M_FB_20261205T003552Z_2d844fe9",
+    "feedback_declaration_sha256": "80a1f4452fa033349d6463a2ab3bfffbfc543cc3fd028c7aa70117ebce048ba6",
+    "shrinkage_experiment_id": "ML1M_PS_20261205T005506Z_2fd70a9b",
+    "shrinkage_declaration_sha256": "2a359db0f579ca9bfea53b64ceb26c15705f355efe6da9f113b4f8a099326a91",
+    "selected_ranking_model": "S1-G025",
+    "selected_gamma": 0.25
+  },
+  "dataset": {
+    "dataset_id": "movielens_1m",
+    "split_id": "ml1m_g1",
+    "snapshot_id": "ml1m_final_trainval_to_test",
+    "protocol_dir": "data/processed/movielens_1m",
+    "cutoff_utc": "2000-12-30T00:00:00Z",
+    "cutoff_unix": 978134400,
+    "train_rows": 797116,
+    "val_rows": 103106,
+    "test_rows": 99987,
+    "final_history_rows": 900222
+  },
+  "horizons": {
+    "primary": {
+      "id": "full_test",
+      "start_utc": "2000-12-30T00:00:00Z",
+      "end_utc_exclusive": null,
+      "role": "primary"
+    },
+    "secondary": {
+      "id": "matched_28d",
+      "start_utc": "2000-12-30T00:00:00Z",
+      "end_utc_exclusive": "2001-01-27T00:00:00Z",
+      "end_unix_exclusive": 980553600,
+      "days": 28,
+      "role": "secondary_matched",
+      "nested": true
+    }
+  },
+  "model_slate": {
+    "recent_popularity": {
+      "tasks": [
+        "A",
+        "B"
+      ]
+    },
+    "B0": {
+      "tasks": [
+        "A",
+        "B"
+      ],
+      "fit": true
+    },
+    "B1": {
+      "tasks": [
+        "A",
+        "B"
+      ],
+      "fit": true
+    },
+    "S1": {
+      "tasks": [
+        "A",
+        "B"
+      ],
+      "fit": true
+    },
+    "S1-G000": {
+      "tasks": [
+        "A",
+        "B"
+      ],
+      "derived_from": "S1",
+      "gamma": 0.0
+    },
+    "S1-G025": {
+      "tasks": [
+        "A",
+        "B"
+      ],
+      "derived_from": "S1",
+      "gamma": 0.25,
+      "role": "validation_selected_ranking"
+    },
+    "global_mean": {
+      "tasks": [
+        "C"
+      ]
+    },
+    "E0": {
+      "tasks": [
+        "A",
+        "B",
+        "C"
+      ],
+      "fit_bias": true,
+      "lambda": 5.0
+    },
+    "E2": {
+      "tasks": [
+        "A",
+        "B",
+        "C"
+      ],
+      "fit": true,
+      "role": "validation_selected_preference_and_rating"
+    }
+  },
+  "training_matrix": {
+    "B0": {
+      "family": "binary_implicit",
+      "artifact_id": "B0_als_implicit_r32_reg0.05_a10",
+      "rank": 32,
+      "alpha": 10.0,
+      "reg_param": 0.05,
+      "max_iter": 10,
+      "seed": 42
+    },
+    "B1": {
+      "family": "binary_implicit",
+      "artifact_id": "B1_als_implicit_r32_reg0.2_a10",
+      "rank": 32,
+      "alpha": 10.0,
+      "reg_param": 0.2,
+      "max_iter": 10,
+      "seed": 42
+    },
+    "S1": {
+      "family": "signed_implicit",
+      "artifact_id": "S1_als_signed_r32_reg0.05_a10",
+      "rank": 32,
+      "alpha": 10.0,
+      "reg_param": 0.05,
+      "max_iter": 10,
+      "seed": 42
+    },
+    "E2": {
+      "family": "explicit_residual",
+      "artifact_id": "E2_als_explicit_residual_r64_reg0.2",
+      "rank": 64,
+      "alpha": null,
+      "reg_param": 0.2,
+      "max_iter": 10,
+      "seed": 42
+    }
+  },
+  "new_als_fits_authorized": 4,
+  "encodings": {
+    "binary": "ratings 4-5 -> +1; 1-3 omitted",
+    "signed": "ratings 4-5 -> +1; 1-2 -> -1; 3 omitted",
+    "explicit_residual": "all Train+Val ratings; residual = r - (mu+bu+bi) unclipped"
+  },
+  "bias": {
+    "lambda": 5.0,
+    "selection": "frozen from Development; no grid on Test"
+  },
+  "shrinkage": {
+    "gamma_selected": 0.25,
+    "gamma_controls": [
+      0.0,
+      1.0
+    ],
+    "mean_includes_exact_zero_users": true,
+    "no_additional_gamma_on_test": true
+  },
+  "fixed_als_settings": {
+    "blockSize": 4096,
+    "checkpointInterval": 10,
+    "coldStartStrategy": "nan",
+    "nonnegative": false,
+    "numItemBlocks": 10,
+    "numUserBlocks": 10
+  },
+  "metrics": {
+    "bootstrap_reps": 2000,
+    "bootstrap_seed": 42,
+    "task_a_primary": "macro binary NDCG@10 on Rule B",
+    "task_b_primary": "macro preference AUC on horizon-specific B0-common-scoreable cohort",
+    "task_c_primary": "clipped RMSE on warm pairs",
+    "practical_reference": "+3% relative NDCG@10 vs RP90 on the same Test horizon"
+  },
+  "fallback_policies": {
+    "implicit": "missing user -> Historical Popularity; missing items -> popularity fill after factor prefix; exact-zero factors present",
+    "explicit": "missing residual -> bias-only; finite warm rating predictions required"
+  },
+  "phases": {
+    "A": "history-only fitting (Train+Validation)",
+    "B": "artifact freeze before Test scoring",
+    "C": "held-out evaluation on both horizons"
+  },
+  "restrictions": {
+    "no_hyperparameter_tuning": true,
+    "no_bias_grid": true,
+    "no_extra_gamma": true,
+    "no_test_driven_selection": true,
+    "no_electronics_changes": true,
+    "no_serving": true,
+    "no_auto_commit": true,
+    "stop_exploratory_modeling": true
+  },
+  "namespaces": {
+    "docs_root": "docs/local/movielens_final_evaluation",
+    "factors_root": "artifacts/movielens_1m/final_evaluation/factors",
+    "bias_root": "artifacts/movielens_1m/final_evaluation/bias",
+    "residuals_root": "artifacts/movielens_1m/final_evaluation/residuals",
+    "runs_root": "artifacts/movielens_1m/final_evaluation/runs",
+    "horizons_root": "artifacts/movielens_1m/final_evaluation/horizons",
+    "manifests_root": "artifacts/movielens_1m/final_evaluation/manifests",
+    "mlflow_experiment": "movielens_1m_final_evaluation"
+  },
+  "principal_contrasts": [
+    "S1-G025_vs_RP90_ranking",
+    "S1-G025_vs_S1_and_G000",
+    "S1_vs_B0_feedback",
+    "E2_vs_E0_latent"
+  ],
+  "declaration_sha256": "769f0c5d61be1c5fe838830cea59627462101e0f33c9f69f333b9c09f2638671"
+}

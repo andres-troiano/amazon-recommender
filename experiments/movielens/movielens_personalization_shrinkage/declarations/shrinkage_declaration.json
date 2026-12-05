@@ -1,0 +1,134 @@
+{
+  "name": "movielens_1m_personalization_shrinkage",
+  "experiment_id": "ML1M_PS_20261205T005506Z_2fd70a9b",
+  "created_at_utc": "20261205T005506Z",
+  "git_checkpoint_at_declaration": "1d7391548f7c52b690743b71bdeb7864aac006ef",
+  "source_benchmark": {
+    "benchmark_id": "ML1M_FB_20261205T003552Z_2d844fe9",
+    "declaration_sha256": "80a1f4452fa033349d6463a2ab3bfffbfc543cc3fd028c7aa70117ebce048ba6",
+    "report": "docs/local/movielens_feedback_representation_benchmark_report.md",
+    "eval_summary": "docs/local/movielens_feedback_benchmark/results/eval_summary.json"
+  },
+  "dataset": {
+    "dataset_id": "movielens_1m",
+    "split_id": "ml1m_g1",
+    "snapshot_id": "ml1m_dev_train_to_val",
+    "protocol_dir": "data/processed/movielens_1m",
+    "cutoff_utc": "2000-12-02T00:00:00Z"
+  },
+  "source_model": {
+    "id": "S1",
+    "family": "signed_implicit",
+    "artifact_id": "S1_als_signed_r32_reg0.05_a10",
+    "factors_path": "artifacts/movielens_1m/feedback_benchmark/factors/ml1m_dev_train_to_val/ML1M_FB_20261205T003552Z_2d844fe9/S1_als_signed_r32_reg0.05_a10/factors.npz",
+    "factors_sha256": "2469c1b01ce6eb0aecfc26d62b25316d00288d23a9c02d1a8b479f6b609a85a3",
+    "rank": 32,
+    "alpha": 10.0,
+    "reg_param": 0.05,
+    "max_iter": 10,
+    "seed": 42,
+    "encoding": "ratings 4-5 -> +1; 1-2 -> -1; 3 omitted",
+    "retrain": false
+  },
+  "global_mean_definition": {
+    "formula": "xbar = mean over factor-backed Train user factor rows U_F",
+    "includes_exact_zero_user_factors": true,
+    "weighting": "uniform over |U_F| rows (same as S1 item-mean control)",
+    "no_alternative_estimators": true
+  },
+  "score_construction": {
+    "formula": "s_ui(gamma) = xbar^T y_i + gamma (x_u - xbar)^T y_i",
+    "equivalent": "xtilde_u = (1-gamma)*xbar + gamma*x_u; s = xtilde_u^T y_i",
+    "inference_time_only": true,
+    "same_latent_space": true
+  },
+  "gamma_matrix": {
+    "S1-G000": {
+      "gamma": 0.0,
+      "role": "item_mean_endpoint_control",
+      "new_experiment": false
+    },
+    "S1-G025": {
+      "gamma": 0.25,
+      "role": "weak_personalization",
+      "new_experiment": true
+    },
+    "S1-G050": {
+      "gamma": 0.5,
+      "role": "intermediate",
+      "new_experiment": true
+    },
+    "S1-G075": {
+      "gamma": 0.75,
+      "role": "strong_personalization",
+      "new_experiment": true
+    },
+    "S1-G100": {
+      "gamma": 1.0,
+      "role": "original_personalized_S1",
+      "new_experiment": false
+    }
+  },
+  "new_scoring_configurations_authorized": 3,
+  "zero_and_missing_factor_policy": {
+    "exact_zero_not_missing": true,
+    "zero_user_interpolates_to": "(1-gamma)*xbar",
+    "zero_item_latent_score": 0.0,
+    "missing_user_factor": "Historical Popularity fallback (existing implicit policy)",
+    "missing_item_factors": "factor-backed prefix then popularity fill (existing policy)"
+  },
+  "evaluation": {
+    "snapshot_id": "ml1m_dev_train_to_val",
+    "primary_population": "rule_b",
+    "rule_b_users_expected": 509,
+    "rule_b_targets_expected": 13792,
+    "preference_common_cohort_expected": 291,
+    "preference_eligible_expected": 312,
+    "primary_metric": "macro binary NDCG@10 on Rule B",
+    "preference_metric": "macro preference AUC on frozen common-scoreable cohort",
+    "no_task_c": true,
+    "bootstrap_reps": 2000,
+    "bootstrap_seed": 42,
+    "k_values": [
+      5,
+      10,
+      20
+    ]
+  },
+  "selection": {
+    "primary": "Rule B NDCG@10",
+    "intermediate_select_among": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "tie_break": "larger gamma",
+    "practical_reference": "+3% relative NDCG@10 vs Recent Popularity 90d",
+    "rp90_baseline_ndcg10": 0.13406323054906769,
+    "stop_after_matrix": true,
+    "no_additional_gamma_search": true
+  },
+  "namespaces": {
+    "docs_root": "docs/local/movielens_personalization_shrinkage",
+    "runs_root": "artifacts/movielens_1m/personalization_shrinkage/runs",
+    "mlflow_experiment": "movielens_1m_personalization_shrinkage"
+  },
+  "restrictions": {
+    "no_new_als_fits": true,
+    "no_test_scoring": true,
+    "no_trainval_fitting": true,
+    "no_electronics_changes": true,
+    "no_serving": true,
+    "no_auto_commit": true,
+    "s1_only": true
+  },
+  "endpoint_verification": {
+    "gamma0_must_match_item_mean_control": true,
+    "gamma1_must_match_personalized_S1": true,
+    "historical_ndcg10_S1": 0.1343110678554796,
+    "historical_ndcg10_item_mean": 0.13511756691592314,
+    "historical_auc_S1": 0.7631957336240417,
+    "historical_auc_item_mean": 0.7192045421937316
+  },
+  "declaration_sha256": "2a359db0f579ca9bfea53b64ceb26c15705f355efe6da9f113b4f8a099326a91"
+}

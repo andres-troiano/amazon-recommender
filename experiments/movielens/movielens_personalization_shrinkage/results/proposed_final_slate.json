@@ -1,0 +1,39 @@
+{
+  "status": "proposed_not_executed",
+  "note": "Frozen proposal for a subsequent final-evaluation milestone. No Test scoring in this milestone.",
+  "history_for_final": "Train+Validation",
+  "final_snapshot_id": "ml1m_final_trainval_to_test",
+  "cutoff_utc": "2000-12-30T00:00:00Z",
+  "horizons": {
+    "primary": "full remaining Test from 2000-12-30 UTC",
+    "secondary_matched": {
+      "start_utc": "2000-12-30T00:00:00Z",
+      "end_utc_exclusive": "2001-01-27T00:00:00Z",
+      "days": 28,
+      "nested": true
+    }
+  },
+  "candidates": [
+    {"id": "recent_popularity_90d", "purpose": "Main ranking reference", "tasks": ["A"]},
+    {"id": "B0", "purpose": "Matched Binary ALS reference for feedback representation", "tasks": ["A", "B"]},
+    {"id": "B1", "purpose": "Strongest Binary ALS by Validation NDCG", "tasks": ["A", "B"]},
+    {"id": "S1", "purpose": "Main personalized Signed ALS ranking candidate (gamma=1)", "tasks": ["A", "B"]},
+    {
+      "id": "S1-G025",
+      "purpose": "Promoted shrinkage configuration (Validation interior NDCG leader meeting +3% RP90 reference)",
+      "tasks": ["A", "B"],
+      "gamma": 0.25,
+      "promotion_justified": true,
+      "final_construction_note": "Refit S1 factors on Train+Validation; recompute xbar on final factor-backed users; keep gamma=0.25 fixed"
+    },
+    {"id": "global_mean", "purpose": "Numerical rating reference", "tasks": ["C"]},
+    {"id": "E0", "purpose": "Bias-only preference and rating control", "tasks": ["A", "B", "C"]},
+    {"id": "E2", "purpose": "Validation leader for preference AUC and RMSE (small edge over E1)", "tasks": ["B", "C"]}
+  ],
+  "task_subsets": {
+    "A_ranking": ["recent_popularity_90d", "B0", "B1", "S1", "S1-G025", "E0"],
+    "B_preference": ["recent_popularity_90d", "B0", "B1", "S1", "S1-G025", "E0", "E2"],
+    "C_rating": ["global_mean", "E0", "E2"]
+  },
+  "common_scoreable_policy": "Reconstruct from final historical snapshot consistently; do not choose users/targets by model performance"
+}

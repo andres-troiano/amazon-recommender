@@ -1,0 +1,58 @@
+{
+  "historical_catalog": {
+    "n_items": 3662,
+    "n_users": 5390
+  },
+  "items_added_vs_binary": {
+    "by_explicit_neutrals_and_negatives": 194,
+    "by_signed_negatives": 158
+  },
+  "proposed_comparison_policy": {
+    "diagnostics_common_scoreable": "Secondary tables on intersection of factor-backed populations",
+    "preference_auc": "Common eligible users with \u22651 pos and \u22651 neg; report scoreable subset and missing-factor skips explicitly",
+    "primary_ranking": "Preserve historical catalog I_H and Rule A/B eligibility; apply existing popularity fallback; report fallback rates",
+    "rating_rmse": "Warm pairs only; models must produce finite predictions (bias-only fills gaps); no silent drop"
+  },
+  "representations": {
+    "binary_implicit_pos_only": {
+      "n_items": 3468,
+      "n_obs": 461081,
+      "n_users": 5386
+    },
+    "explicit_all_ratings": {
+      "n_items": 3662,
+      "n_obs": 797116,
+      "n_users": 5390
+    },
+    "negative_only_rating12": {
+      "n_items": 3484,
+      "n_obs": 129514,
+      "n_users": 5128
+    },
+    "neutral_only_rating3": {
+      "n_items": 3434,
+      "n_obs": 206521,
+      "n_users": 5351
+    },
+    "signed_implicit_pos_neg": {
+      "n_items": 3626,
+      "n_obs": 590595,
+      "n_users": 5390
+    }
+  },
+  "rule_b_targets_item_not_in_binary_support": {
+    "frac": 0.0007250580046403712,
+    "n_missing_pos_item_factor_support": 10,
+    "n_targets": 13792
+  },
+  "scoring_pipeline_behavior": {
+    "explicit_bias_only_fallback": "Not implemented for ranking; rating predict_bias uses mu+bu+bi with 0 for unseen ids",
+    "missing_item_factor": "Scored items ranked first; factorless unseen items appended via popularity (SOURCE_ITEM_FALLBACK)",
+    "missing_user_factor": "Historical Popularity fallback for full list (SOURCE_USER_FALLBACK)",
+    "nan_predictions": "Rejected before masking in rank_users; score_pairs returns NaN for missing factors"
+  },
+  "users_added_vs_binary": {
+    "by_explicit_neutrals_and_negatives": 4,
+    "by_signed_negatives": 4
+  }
+}

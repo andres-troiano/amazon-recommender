@@ -1,0 +1,28 @@
+{
+  "expected": "4.0.1",
+  "installed_pyspark_version": "4.0.1",
+  "match": true,
+  "objective_implicit": {
+    "als_wr_regularization": "ridge = regParam * n_interactions for that user/item (weighted-lambda)",
+    "cold_start": "Users/items with no training rows receive no factors; scoring uses popularity fallback",
+    "confidence": "c_ui = 1 + alpha * |r_ui| on observed inputs; unobserved pairs get P=0, c=1 via Gram trick",
+    "effect_of_observation_count": "More observations increase both data term and effective regularization weight",
+    "missing_interactions": "Treated as P=0 with baseline confidence 1 (not ignored)",
+    "negative_input_values": "r <= 0 \u21d2 preference target P=0 with confidence 1 + alpha*|r|. A Signed ALS input of -1 is NOT a regression target of -1; it is a zero-preference observation with elevated confidence.",
+    "positive_input_values": "Increase confidence that preference target is 1",
+    "preference_target": "P_ui = 1 if rating > 0 else 0 (Spark docs); observed positives have P=1",
+    "sources": [
+      "pyspark.ml.recommendation.ALS docstring (Spark 4.0.1)",
+      "src/models/als_protocol.py module docstring + normal_equation_check (uses abs(r))",
+      "Hu et al. 2008 Collaborative Filtering for Implicit Feedback Datasets"
+    ]
+  },
+  "repo_binary_encoding": "Train on history_positives only (rating>=4), weight=1.0 \u2192 c=1+alpha",
+  "signed_vs_binary_control_differences": [
+    "Observation set changes (adds rating 1\u20132 rows; still omits 3)",
+    "Those rows contribute P=0 targets with c=1+alpha, pulling scores toward zero for disliked items",
+    "ALS-WR n_u / n_i increase for users/items with negatives \u2192 stronger effective regularization at same regParam",
+    "Factor support expands to users/items that only have negatives",
+    "Same nominal (rank, alpha, regParam, maxIter, seed) is therefore not a perfectly controlled comparison"
+  ]
+}

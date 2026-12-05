@@ -1,0 +1,226 @@
+{
+  "bins": {
+    "1": {
+      "n_users": 87,
+      "paired_als_minus_recent": {
+        "ndcg_at_10": {
+          "ci_high": 0.055687802427604426,
+          "ci_low": -0.012337794850980794,
+          "mean": 0.020572763881979882,
+          "n": 87
+        },
+        "precision_at_10": 0.004597701149425287,
+        "recall_at_10": 0.04597701149425287
+      },
+      "recent_popularity": {
+        "ndcg_at_10": 0.019624403232728214,
+        "precision_at_10": 0.004597701149425287,
+        "recall_at_10": 0.04597701149425287
+      },
+      "selected_als": {
+        "ndcg_at_10": 0.04019716711470809,
+        "precision_at_10": 0.009195402298850575,
+        "recall_at_10": 0.09195402298850575
+      },
+      "target_count": {
+        "max": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "n": 87,
+        "p10": 1.0,
+        "p25": 1.0,
+        "p50": 1.0,
+        "p75": 1.0,
+        "p90": 1.0,
+        "p95": 1.0,
+        "p99": 1.0
+      }
+    },
+    "10-19": {
+      "n_users": 78,
+      "paired_als_minus_recent": {
+        "ndcg_at_10": {
+          "ci_high": 0.06701353821486807,
+          "ci_low": 0.0016089377728497327,
+          "mean": 0.033742547952119686,
+          "n": 78
+        },
+        "precision_at_10": 0.020512820512820513,
+        "recall_at_10": 0.014660474643506317
+      },
+      "recent_popularity": {
+        "ndcg_at_10": 0.07606180035715421,
+        "precision_at_10": 0.07435897435897436,
+        "recall_at_10": 0.05424387929597504
+      },
+      "selected_als": {
+        "ndcg_at_10": 0.1098043483092739,
+        "precision_at_10": 0.09487179487179487,
+        "recall_at_10": 0.06890435393948134
+      },
+      "target_count": {
+        "max": 19.0,
+        "mean": 14.038461538461538,
+        "min": 10.0,
+        "n": 78,
+        "p10": 10.0,
+        "p25": 11.0,
+        "p50": 14.0,
+        "p75": 16.0,
+        "p90": 18.0,
+        "p95": 18.14999999999999,
+        "p99": 19.0
+      }
+    },
+    "2-4": {
+      "n_users": 123,
+      "paired_als_minus_recent": {
+        "ndcg_at_10": {
+          "ci_high": 0.04942195234933648,
+          "ci_low": -0.006467993449715306,
+          "mean": 0.020639231923406873,
+          "n": 123
+        },
+        "precision_at_10": 0.005691056910569106,
+        "recall_at_10": 0.021680216802168018
+      },
+      "recent_popularity": {
+        "ndcg_at_10": 0.03550503343498639,
+        "precision_at_10": 0.013821138211382113,
+        "recall_at_10": 0.0535230352303523
+      },
+      "selected_als": {
+        "ndcg_at_10": 0.05614426535839327,
+        "precision_at_10": 0.019512195121951223,
+        "recall_at_10": 0.07520325203252033
+      },
+      "target_count": {
+        "max": 4.0,
+        "mean": 2.7804878048780486,
+        "min": 2.0,
+        "n": 123,
+        "p10": 2.0,
+        "p25": 2.0,
+        "p50": 3.0,
+        "p75": 3.5,
+        "p90": 4.0,
+        "p95": 4.0,
+        "p99": 4.0
+      }
+    },
+    "20-49": {
+      "n_users": 76,
+      "paired_als_minus_recent": {
+        "ndcg_at_10": {
+          "ci_high": 0.02332352428805666,
+          "ci_low": -0.07291021498145821,
+          "mean": -0.025230183478046796,
+          "n": 76
+        },
+        "precision_at_10": -0.027631578947368424,
+        "recall_at_10": -0.0074043975991744185
+      },
+      "recent_popularity": {
+        "ndcg_at_10": 0.21776543517307623,
+        "precision_at_10": 0.20394736842105263,
+        "recall_at_10": 0.06443756668243036
+      },
+      "selected_als": {
+        "ndcg_at_10": 0.19253525169502939,
+        "precision_at_10": 0.1763157894736842,
+        "recall_at_10": 0.05703316908325594
+      },
+      "target_count": {
+        "max": 49.0,
+        "mean": 31.88157894736842,
+        "min": 20.0,
+        "n": 76,
+        "p10": 22.5,
+        "p25": 24.0,
+        "p50": 31.0,
+        "p75": 38.0,
+        "p90": 45.5,
+        "p95": 47.25,
+        "p99": 49.0
+      }
+    },
+    "5-9": {
+      "n_users": 65,
+      "paired_als_minus_recent": {
+        "ndcg_at_10": {
+          "ci_high": 0.02828079779869901,
+          "ci_low": -0.03647676073672685,
+          "mean": -0.004296577795001974,
+          "n": 65
+        },
+        "precision_at_10": -0.01076923076923077,
+        "recall_at_10": -0.013333333333333334
+      },
+      "recent_popularity": {
+        "ndcg_at_10": 0.06831788181804521,
+        "precision_at_10": 0.05538461538461539,
+        "recall_at_10": 0.07892551892551891
+      },
+      "selected_als": {
+        "ndcg_at_10": 0.06402130402304324,
+        "precision_at_10": 0.04461538461538462,
+        "recall_at_10": 0.06559218559218559
+      },
+      "target_count": {
+        "max": 9.0,
+        "mean": 6.661538461538462,
+        "min": 5.0,
+        "n": 65,
+        "p10": 5.0,
+        "p25": 6.0,
+        "p50": 6.0,
+        "p75": 8.0,
+        "p90": 9.0,
+        "p95": 9.0,
+        "p99": 9.0
+      }
+    },
+    "50+": {
+      "n_users": 80,
+      "paired_als_minus_recent": {
+        "ndcg_at_10": {
+          "ci_high": -0.053772758134003285,
+          "ci_low": -0.18043310610589433,
+          "mean": -0.11733208372599613,
+          "n": 80
+        },
+        "precision_at_10": -0.1025,
+        "recall_at_10": -0.008372375412380065
+      },
+      "recent_popularity": {
+        "ndcg_at_10": 0.4405010792067502,
+        "precision_at_10": 0.41875,
+        "recall_at_10": 0.03946399938151619
+      },
+      "selected_als": {
+        "ndcg_at_10": 0.32316899548075406,
+        "precision_at_10": 0.31625000000000003,
+        "recall_at_10": 0.031091623969136128
+      },
+      "target_count": {
+        "max": 658.0,
+        "mean": 117.65,
+        "min": 50.0,
+        "n": 80,
+        "p10": 55.9,
+        "p25": 68.0,
+        "p50": 96.0,
+        "p75": 140.0,
+        "p90": 188.3,
+        "p95": 241.5999999999999,
+        "p99": 381.49999999999784
+      }
+    }
+  },
+  "overall": {
+    "metric_weighting_note": "Macro Precision@10 averages hit fraction of the Top-10 slots; macro Recall@10 averages fraction of each user's targets recovered (users with few targets can still achieve high recall from one hit); macro NDCG@10 discounts lower ranks and is bounded by each user's ideal DCG, so multi-target users contribute differently than single-target users. None of these redefines the primary cohort.",
+    "n_rule_b": 509,
+    "recent_popularity_ndcg10": 0.13406323054906769,
+    "selected_als_ndcg10": 0.12498078757360652
+  }
+}
