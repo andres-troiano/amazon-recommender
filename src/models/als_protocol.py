@@ -200,11 +200,11 @@ def assert_dev_snapshot(snapshot_id: str) -> None:
 
 
 def assert_training_snapshot(snapshot_id: str, allow_final: bool = False) -> None:
-    """Training/export guard. Development by default; the Final snapshot only with `allow_final=True` (M2b refit).
+    """Training/export guard. Development by default; Final snapshots only with `allow_final=True`.
 
     Training reads history artifacts only in both cases; the opt-in changes which history is used, never what is read.
     """
-    if allow_final and snapshot_id == FINAL_SNAPSHOT_ID:
+    if allow_final and snapshot_id in (FINAL_SNAPSHOT_ID, ML1M_FINAL_SNAPSHOT_ID):
         return
     assert_dev_snapshot(snapshot_id)
 
@@ -215,7 +215,7 @@ def assert_als_namespace_isolated(
     """Prevent MovieLens ALS runs from reading/writing Electronics paths and vice versa."""
     f_parts = Path(factors_root).resolve().parts
     p_parts = Path(protocol_dir).resolve().parts if protocol_dir is not None else ()
-    if snapshot_id == ML1M_DEV_SNAPSHOT_ID:
+    if snapshot_id in (ML1M_DEV_SNAPSHOT_ID, ML1M_FINAL_SNAPSHOT_ID):
         if "protocol_v1" in f_parts or "protocol_v1" in p_parts:
             raise ValueError(
                 f"Refusing to mix MovieLens snapshot {snapshot_id!r} with protocol_v1 path"
